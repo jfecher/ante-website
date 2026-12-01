@@ -324,7 +324,7 @@ source
 Source
  Types  Maybe type Maybe t = | None | Some t source
  Range type Range t = start: t end: t source
- IO effect IO = Fs, Net A convenience alias for the set of all primitive effects. This may expand over time.
+ IO effect IO = Fs, Net, Print, Panic A convenience alias for the set of all effects main may use. This may expand over time.
 source
  Result type Result t e = | Ok t | Error e source</description>
     </item>

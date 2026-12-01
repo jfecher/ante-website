@@ -136,7 +136,7 @@ exit: fn I32 -> Never
 ## system
 
 ```ante
-system: fn String -> I32 can IO
+system: fn String -> I32 can Fs, Net
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L31)
