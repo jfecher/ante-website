@@ -35,7 +35,9 @@ Read a line from stdin, ending with (and not including) a terminating '\n'
 read_file_bytes (path: String): Vec U8 can Fs, Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L28)
+Read a line from stdin and gives a vector of bytes.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L29)
 
 ---
 
@@ -45,7 +47,10 @@ read_file_bytes (path: String): Vec U8 can Fs, Fail
 read_file (path: String): String can Fs, Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L45)
+Read the entire file at `path` into a String.
+Fails if the file can't be read or its contents aren't UTF-8.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L48)
 
 ---
 
@@ -58,7 +63,7 @@ create_dir (path: String): Unit can Fs, Fail
 Create the directory at `path`.
 Fails if it cannot be created, unless a directory already exists there.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L58)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L61)
 
 ---
 
@@ -71,5 +76,5 @@ create_dir_all (path: String): Unit can Fs, Fail
 Create each directory in `path` along with any missing parent directories.
 Fails if any of them cannot be created.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L66)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L69)
 

@@ -1135,6 +1135,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/maybeatomic/">Std.Sync.MaybeAtomic</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/mutex/">Std.Sync.Mutex</a>
             
         </li>
@@ -1235,48 +1241,48 @@ Pushing and popping from either end is O(1) amortized.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">reserve</span> <span class="p">(</span><span class="n">d</span><span class="o">:</span> <span class="k">mut</span> <span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">additional</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Panic</span><span class="p">,</span> <span class="kt">Mutate</span> <span class="n">&#39;d</span>
 </code></pre></div><p>Reserve space for at least <code>additional</code> more elements, moving the
 elements to the front of a new buffer if it must grow.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L52">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L60">source</a></p>
 <hr>
 <h2 id="push_back">push_back</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">push_back</span> <span class="p">(</span><span class="n">d</span><span class="o">:</span> <span class="k">mut</span> <span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">elem</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Panic</span><span class="p">,</span> <span class="kt">Mutate</span> <span class="n">&#39;d</span>
 </code></pre></div><p>Push an element onto the back of the deque</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L76">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L84">source</a></p>
 <hr>
 <h2 id="push_front">push_front</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">push_front</span> <span class="p">(</span><span class="n">d</span><span class="o">:</span> <span class="k">mut</span> <span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">elem</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Panic</span><span class="p">,</span> <span class="kt">Mutate</span> <span class="n">&#39;d</span>
 </code></pre></div><p>Push an element onto the front of the deque</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L83">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L91">source</a></p>
 <hr>
 <h2 id="pop_back">pop_back</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">pop_back</span> <span class="p">(</span><span class="n">d</span><span class="o">:</span> <span class="k">mut</span> <span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="kt">Maybe</span> <span class="n">t</span> <span class="k">can</span> <span class="kt">Mutate</span> <span class="n">&#39;d</span>
 </code></pre></div><p>Remove and return the last element, returning None if the deque was empty</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L91">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L99">source</a></p>
 <hr>
 <h2 id="pop_front">pop_front</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">pop_front</span> <span class="p">(</span><span class="n">d</span><span class="o">:</span> <span class="k">mut</span> <span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="kt">Maybe</span> <span class="n">t</span> <span class="k">can</span> <span class="kt">Mutate</span> <span class="n">&#39;d</span>
 </code></pre></div><p>Remove and return the first element, returning None if the deque was empty</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L98">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L106">source</a></p>
 <hr>
 <h2 id="get">get</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">get</span> <span class="p">(</span><span class="n">d</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">i</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="k">ref</span><span class="o">!</span> <span class="n">t</span> <span class="k">can</span> <span class="kt">Fail</span>
 </code></pre></div><p>Retrieves a reference to the element at the given 0-based index from the front.
 Fails if the index is out of bounds.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L108">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L116">source</a></p>
 <hr>
 <h2 id="front">front</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">front</span> <span class="p">(</span><span class="n">d</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="k">ref</span><span class="o">!</span> <span class="n">t</span> <span class="k">can</span> <span class="kt">Fail</span>
 </code></pre></div><p>A reference to the first element. Fails if the deque is empty.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L113">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L121">source</a></p>
 <hr>
 <h2 id="back">back</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">back</span> <span class="p">(</span><span class="n">d</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="k">ref</span><span class="o">!</span> <span class="n">t</span> <span class="k">can</span> <span class="kt">Fail</span>
 </code></pre></div><p>A reference to the last element. Fails if the deque is empty.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L116">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L124">source</a></p>
 <hr>
 <h2 id="clear">clear</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">clear</span> <span class="p">(</span><span class="n">d</span><span class="o">:</span> <span class="k">mut</span> <span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="n">e</span><span class="p">,</span> <span class="kt">Mutate</span> <span class="n">&#39;d</span>
 </code></pre></div><p>Remove and drop every element. The capacity is unchanged.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L122">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L130">source</a></p>
 <hr>
 <h1 id="implicits">Implicits</h1>
 <hr>
@@ -1284,35 +1290,35 @@ Fails if the index is out of bounds.</p>
 <summary>Show Implicits</summary>
 <h2 id="print_deque">print_deque</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_deque</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Display</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Display</span> <span class="p">(</span><span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L128">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L136">source</a></p>
 <hr>
 <h2 id="extract_deque">extract_deque</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">extract_deque</span><span class="o">:</span> <span class="kt">Extract</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;d</span> <span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span> <span class="kt">Usz</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;d</span><span class="o">!</span> <span class="n">t</span><span class="p">)</span> <span class="kt">Panic</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L137">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L145">source</a></p>
 <hr>
 <h2 id="insert_deque">insert_deque</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">insert_deque</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Insert</span> <span class="p">(</span><span class="k">mut</span> <span class="n">&#39;d</span> <span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span> <span class="kt">Usz</span> <span class="n">t</span> <span class="kt">Panic</span> <span class="o">&amp;</span> <span class="kt">Mutate</span> <span class="n">&#39;d</span><span class="o">!</span> <span class="o">&amp;</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L143">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L151">source</a></p>
 <hr>
 <h2 id="stream_deque">stream_deque</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_deque</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="kt">Deque</span> <span class="n">a</span><span class="p">)</span> <span class="n">a</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L148">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L156">source</a></p>
 <hr>
 <h2 id="stream_ref_deque">stream_ref_deque</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_ref_deque</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">ref</span> <span class="kt">Deque</span> <span class="n">a</span><span class="p">)</span> <span class="p">(</span><span class="k">ref</span> <span class="n">a</span><span class="p">)</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L158">source</a></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_ref_deque</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;d</span> <span class="kt">Deque</span> <span class="n">a</span><span class="p">)</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;d</span><span class="o">!</span> <span class="n">a</span><span class="p">)</span> <span class="n">pure</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L166">source</a></p>
 <hr>
 <h2 id="eq_deque">eq_deque</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">eq_deque</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Eq</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Eq</span> <span class="p">(</span><span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L163">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L171">source</a></p>
 <hr>
 <h2 id="clone_deque">clone_deque</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">clone_deque</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Clone</span> <span class="n">t</span><span class="p">}</span><span class="o">:</span> <span class="kt">Clone</span> <span class="p">(</span><span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L174">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L182">source</a></p>
 <hr>
 <h2 id="drop_deque">drop_deque</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">drop_deque</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Drop</span> <span class="p">(</span><span class="kt">Deque</span> <span class="n">t</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L183">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L191">source</a></p>
 </details>
 
                         </div>

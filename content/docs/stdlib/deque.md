@@ -119,7 +119,7 @@ reserve (d: mut Deque t) (additional: Usz): Unit can Panic, Mutate 'd
 Reserve space for at least `additional` more elements, moving the
 elements to the front of a new buffer if it must grow.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L52)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L60)
 
 ---
 
@@ -131,7 +131,7 @@ push_back (d: mut Deque t) (elem: t): Unit can Panic, Mutate 'd
 
 Push an element onto the back of the deque
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L76)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L84)
 
 ---
 
@@ -143,7 +143,7 @@ push_front (d: mut Deque t) (elem: t): Unit can Panic, Mutate 'd
 
 Push an element onto the front of the deque
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L83)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L91)
 
 ---
 
@@ -155,7 +155,7 @@ pop_back (d: mut Deque t): Maybe t can Mutate 'd
 
 Remove and return the last element, returning None if the deque was empty
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L91)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L99)
 
 ---
 
@@ -167,7 +167,7 @@ pop_front (d: mut Deque t): Maybe t can Mutate 'd
 
 Remove and return the first element, returning None if the deque was empty
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L98)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L106)
 
 ---
 
@@ -180,7 +180,7 @@ get (d: ref Deque t) (i: Usz): ref! t can Fail
 Retrieves a reference to the element at the given 0-based index from the front.
 Fails if the index is out of bounds.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L108)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L116)
 
 ---
 
@@ -192,7 +192,7 @@ front (d: ref Deque t): ref! t can Fail
 
 A reference to the first element. Fails if the deque is empty.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L113)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L121)
 
 ---
 
@@ -204,7 +204,7 @@ back (d: ref Deque t): ref! t can Fail
 
 A reference to the last element. Fails if the deque is empty.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L116)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L124)
 
 ---
 
@@ -216,7 +216,7 @@ clear (d: mut Deque t) {_: Drop t e}: Unit can e, Mutate 'd
 
 Remove and drop every element. The capacity is unchanged.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L122)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L130)
 
 ---
 
@@ -233,7 +233,7 @@ Remove and drop every element. The capacity is unchanged.
 impl print_deque {_: Display t e}: Display (Deque t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L128)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L136)
 
 ---
 
@@ -243,7 +243,7 @@ impl print_deque {_: Display t e}: Display (Deque t) e
 impl extract_deque: Extract (ref 'd Deque t) Usz (ref 'd! t) Panic
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L137)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L145)
 
 ---
 
@@ -253,7 +253,7 @@ impl extract_deque: Extract (ref 'd Deque t) Usz (ref 'd! t) Panic
 impl insert_deque {_: Drop t e}: Insert (mut 'd Deque t) Usz t Panic & Mutate 'd! & e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L143)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L151)
 
 ---
 
@@ -263,17 +263,17 @@ impl insert_deque {_: Drop t e}: Insert (mut 'd Deque t) Usz t Panic & Mutate 'd
 impl stream_deque: Stream (Deque a) a pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L148)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L156)
 
 ---
 
 ## stream_ref_deque
 
 ```ante
-impl stream_ref_deque: Stream (ref Deque a) (ref a) pure
+impl stream_ref_deque: Stream (ref 'd Deque a) (ref 'd! a) pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L158)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L166)
 
 ---
 
@@ -283,7 +283,7 @@ impl stream_ref_deque: Stream (ref Deque a) (ref a) pure
 impl eq_deque {_: Eq t e}: Eq (Deque t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L163)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L171)
 
 ---
 
@@ -293,7 +293,7 @@ impl eq_deque {_: Eq t e}: Eq (Deque t) e
 impl clone_deque {_: Clone t}: Clone (Deque t)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L174)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L182)
 
 ---
 
@@ -303,7 +303,7 @@ impl clone_deque {_: Clone t}: Clone (Deque t)
 impl drop_deque {_: Drop t e}: Drop (Deque t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L183)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Deque.an#L191)
 
 </details>
 

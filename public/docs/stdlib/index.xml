@@ -104,7 +104,7 @@ source
       
       <guid>https://antelang.org/docs/stdlib/hashmap/</guid>
       <description>import Std.Collections.HashMap Source
- Types  HashMap type HashMap k v (h = _) = hasher: Hash k h len: Usz capacity: Usz entries: Ptr (Entry k v) A linear-scan mutable HashMap using a resize factor of 2.0
+ Types  HashMap type HashMap k v (h = _) = hasher: Hash k h len: Usz tombstones: Usz capacity: Usz entries: Ptr (Entry k v) A linear-scan mutable HashMap using a resize factor of 2.0
 HashMaps store their Hash impl upon construction to ensure two HashMaps used for merging, equality, etc. use the same impl.
 source
  Entry type Entry k v = key: k value: v occupied: Bool tombstone: Bool source</description>
@@ -145,7 +145,7 @@ source
       
       <guid>https://antelang.org/docs/stdlib/seq/</guid>
       <description>import Std.Collections.Seq Source
- Types  Seq type Seq t = len: U32 data: Ptr (Data t) A persistent, contiguous, and growable sequence of elements. Performance is meant to be comparable to a mutable Vec.
+ Types  Seq type Seq t (mode = Local) = len: U32 claim_start: U32 data: Ptr (Data mode t) A persistent, contiguous, and growable sequence of elements. Performance is meant to be comparable to a mutable Vec.
 Common operations:
  push: O(1) amortized but can be O(N) with worst-case sharing patterns. pop: O(1) get: O(1) clone: O(1)  Internally, each Seq holds its length as well as a Data object shared by potentially many Seq objects.</description>
     </item>
@@ -157,7 +157,7 @@ Common operations:
       
       <guid>https://antelang.org/docs/stdlib/seqmap/</guid>
       <description>import Std.Collections.SeqMap Source
- Types  SeqMap type SeqMap k v (h = _) = hasher: Hash k h log_len: U32 count: U32 data: Ptr (Data k v) A persistent hash map based on Seq. Performance is meant to be comparable to a mutable HashMap.
+ Types  SeqMap type SeqMap k v (h = _) (mode = Local) = hasher: Hash k h log_len: U32 count: U32 data: Ptr (Data mode k v) A persistent hash map based on Seq. Performance is meant to be comparable to a mutable HashMap.
 Common operations:
  insert, remove, get: O(1) amortized but can be O(N) with worst-case sharing patterns. clone: O(1)  Internally, a SeqMap is a Seq-like append-only log of entries.</description>
     </item>
@@ -208,7 +208,8 @@ Common operations:
  Effects  Fail effect Fail = fail: fn Unit -&amp;gt; Never source
  Functions  try try (f: a can Fail, e): Maybe a can e source
  on_fail on_fail (f: a can Fail, e) (default: once fn Unit [env] -&amp;gt; a can e) {_: Drop env e}: a can e source
- assert assert (cond: Bool): Unit can Fail Fails if cond is false Note that this is the inverse of fail_if</description>
+ fail_if fail_if (cond: Bool): Unit can Fail Fails if cond is true
+source</description>
     </item>
     
     <item>
@@ -233,11 +234,9 @@ source
       <guid>https://antelang.org/docs/stdlib/file/</guid>
       <description>import Std.IO.File Source
  Types  File type File = c_file: C.File source
- Functions  open open (path: String) (mode: String): File can Fs, Fail Open the file at path with the given fopen mode. Fails if it cannot be opened.
-This function is temporary, mode will eventually become a union, and path a proper path type.
-source
- close close (file: File): Unit can Fs source
- eof eof (f: ref File): Bool can Fs Convenience function for using feof with better types</description>
+ FileMode type FileMode = | Read | Write | Append | ReadWrite | ReadBinary | WriteBinary | AppendBinary | ReadWriteBinary source
+ Functions  open open (path: String) (mode: FileMode): File can Fs, Fail Open the file at path with the given FileMode. Fails if it cannot be opened.
+path will eventually become a proper path type.</description>
     </item>
     
     <item>
@@ -264,9 +263,9 @@ source
       <description>import Std.IO Source
  Functions  read_line read_line (): String can Fs Read a line from stdin, ending with (and not including) a terminating &amp;lsquo;\n&amp;rsquo;
 source
- read_file_bytes read_file_bytes (path: String): Vec U8 can Fs, Fail source
- read_file read_file (path: String): String can Fs, Fail source
- create_dir create_dir (path: String): Unit can Fs, Fail Create the directory at path. Fails if it cannot be created, unless a directory already exists there.</description>
+ read_file_bytes read_file_bytes (path: String): Vec U8 can Fs, Fail Read a line from stdin and gives a vector of bytes.
+source
+ read_file read_file (path: String): String can Fs, Fail Read the entire file at path into a String. Fails if the file can&amp;rsquo;t be read or its contents aren&amp;rsquo;t UTF-8.</description>
     </item>
     
     <item>
@@ -407,12 +406,12 @@ This is based on the https://bjoern.</description>
       
       <guid>https://antelang.org/docs/stdlib/arc/</guid>
       <description>import Std.Sync.Arc Source
- Types  Arc type Arc t = ptr: Ptr (ArcInner t) source
+ Types  Arc type Arc t = ptr: Ptr (ArcInner t) A thread-safe version of the Rc reference counted pointer.
+source
  Functions  of of (value: t): Arc t source
  as_ref as_ref (a: ref &amp;#39;a Arc t): ref &amp;#39;a t source
  Implicits   Show Implicits clone_arc impl clone_arc: Clone (Arc t) source
- drop_arc impl drop_arc {_: Drop t e}: Drop (Arc t) e source
- </description>
+ drop_arc impl drop_arc {_: Drop t e}: Drop (Arc t) e source</description>
     </item>
     
     <item>
@@ -444,18 +443,32 @@ source
     </item>
     
     <item>
+      <title>Std.Sync.MaybeAtomic</title>
+      <link>https://antelang.org/docs/stdlib/maybeatomic/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/maybeatomic/</guid>
+      <description>import Std.Sync.MaybeAtomic Source
+ Types  MaybeAtomic type MaybeAtomic n m = value: n source
+ Local type Local = local_marker: Unit source
+ Shared type Shared = shared_marker: U8 source
+ Functions  is_shared is_shared (marker: Type m): Bool source
+ atomic_load atomic_load (p: ref n): n source
+ atomic_store atomic_store (p: ref n) (value: n): Unit source
+ atomic_add atomic_add (p: ref n) (delta: n): n source
+ atomic_sub atomic_sub (p: ref n) (delta: n): n source</description>
+    </item>
+    
+    <item>
       <title>Std.Sync.Mutex</title>
       <link>https://antelang.org/docs/stdlib/mutex/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://antelang.org/docs/stdlib/mutex/</guid>
       <description>import Std.Sync.Mutex Source
- Types  Mutex type Mutex t = raw: VoidPtr value: t source
- Functions  of of (value: t): Mutex t source
- with_lock with_lock (m: ref Mutex t) (f: once fn (mut t) [_] -&amp;gt; r): r Acquires the lock, blocking until it can be acquired, then runs f, then releases the lock, returning the result of f.
-This may deadlock
-source
- Implicits   Show Implicits drop_mutex impl drop_mutex {_: Drop t e}: Drop (Mutex t) e source</description>
+ Types  Mutex type Mutex t = raw: VoidPtr value: t A mutual exclusion primitive that is useful for protecting data shared between threads. Can be created using Mutex.of.
+When locked (e.g. via with_lock) other threads trying to acquire the lock will block until the lock has been released by the original thread.
+If the thread that locked this mutex has aborted without releasing the lock, it may leave the mutex locked, potentially continuing to block other threads forever.</description>
     </item>
     
     <item>

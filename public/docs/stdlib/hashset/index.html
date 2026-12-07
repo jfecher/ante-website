@@ -960,6 +960,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/maybeatomic/">Std.Sync.MaybeAtomic</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/mutex/">Std.Sync.Mutex</a>
             
         </li>
@@ -1074,7 +1080,7 @@ Return False if the key was not present in the HashSet</p>
 <p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L52">source</a></p>
 <hr>
 <h2 id="keys">keys</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="p">(</span><span class="n">keys</span><span class="o">:</span> <span class="k">fn</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;set</span> <span class="p">(</span><span class="kt">HashSet</span> <span class="n">k</span><span class="p">))</span> <span class="ow">-&gt;</span> <span class="p">(</span><span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="k">ref</span> <span class="n">&#39;set</span><span class="o">.</span><span class="n">inner</span> <span class="p">(</span><span class="kt">HashMap</span> <span class="n">k</span> <span class="kt">Unit</span><span class="p">)]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;set</span><span class="o">.</span><span class="n">inner</span> <span class="n">k</span><span class="p">))</span> <span class="k">is</span> <span class="n">pure</span><span class="p">)</span> <span class="p">(</span><span class="n">set</span><span class="o">:</span> <span class="k">ref</span> <span class="n">&#39;set</span> <span class="p">(</span><span class="kt">HashSet</span> <span class="n">k</span><span class="p">))</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="p">(</span><span class="n">keys</span><span class="o">:</span> <span class="k">fn</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;set</span> <span class="p">(</span><span class="kt">HashSet</span> <span class="n">k</span><span class="p">))</span> <span class="ow">-&gt;</span> <span class="p">(</span><span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="k">ref</span> <span class="n">&#39;set</span><span class="o">.</span><span class="n">inner</span> <span class="p">(</span><span class="kt">HashMap</span> <span class="n">k</span> <span class="kt">Unit</span><span class="p">)]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;set</span><span class="o">.</span><span class="n">inner</span><span class="o">!</span> <span class="n">k</span><span class="p">))</span> <span class="k">is</span> <span class="n">pure</span><span class="p">)</span> <span class="p">(</span><span class="n">set</span><span class="o">:</span> <span class="k">ref</span> <span class="n">&#39;set</span> <span class="p">(</span><span class="kt">HashSet</span> <span class="n">k</span><span class="p">))</span>
 </code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L55">source</a></p>
 <hr>
 <h1 id="implicits">Implicits</h1>
@@ -1086,7 +1092,7 @@ Return False if the key was not present in the HashSet</p>
 </code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L58">source</a></p>
 <hr>
 <h2 id="stream_ref_hashset">stream_ref_hashset</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_ref_hashset</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span> <span class="kt">HashSet</span> <span class="n">k</span><span class="p">)</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span> <span class="n">k</span><span class="p">)</span> <span class="n">pure</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_ref_hashset</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span> <span class="kt">HashSet</span> <span class="n">k</span><span class="p">)</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span><span class="o">!</span> <span class="n">k</span><span class="p">)</span> <span class="n">pure</span>
 </code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L61">source</a></p>
 <hr>
 <h2 id="clone_hashset">clone_hashset</h2>

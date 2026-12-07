@@ -1156,6 +1156,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/maybeatomic/">Std.Sync.MaybeAtomic</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/mutex/">Std.Sync.Mutex</a>
             
         </li>
@@ -1214,7 +1220,7 @@
 <h2 id="display">Display</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">trait</span> <span class="kt">Display</span> <span class="n">t</span> <span class="p">(</span><span class="n">e</span><span class="o">:</span> <span class="k">effect</span><span class="p">)</span> <span class="ow">=</span>
     <span class="n">print</span><span class="o">:</span> <span class="k">fn</span> <span class="p">(</span><span class="k">ref</span> <span class="n">t</span><span class="p">)</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Print</span><span class="p">,</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L43">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L49">source</a></p>
 <hr>
 <h1 id="effects">Effects</h1>
 <hr>
@@ -1233,29 +1239,29 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">print_to_sink</span> <span class="p">(</span><span class="n">sink</span><span class="o">:</span> <span class="k">fn</span> <span class="p">(</span><span class="kt">Ptr</span> <span class="kt">Char</span><span class="p">)</span> <span class="kt">Usz</span> <span class="p">[</span><span class="n">env</span><span class="p">]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">env</span> <span class="n">e</span><span class="p">}</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Print</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">,</span> <span class="n">e</span>
 </code></pre></div><p>Forwards each printed string to the given function expecting a string pointer
 and the length in bytes of that string pointer.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L16">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L17">source</a></p>
 <hr>
 <h2 id="print_to_stdout">print_to_stdout</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">print_to_stdout</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Print</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">,</span> <span class="n">e</span>
 </code></pre></div><p>Handles <code>Print</code> by piping to stdout</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L26">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L27">source</a></p>
 <hr>
 <h2 id="print_to_stderr">print_to_stderr</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">print_to_stderr</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Print</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">,</span> <span class="n">e</span>
 </code></pre></div><p>Handles <code>Print</code> by piping to stderr</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L30">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L31">source</a></p>
 <hr>
 <h2 id="dbg">dbg</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">dbg</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span>
-</code></pre></div><p>Display the given String to stderr without using any effects.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">dbg</span> <span class="p">(</span><span class="n">x</span><span class="o">:</span> <span class="k">ref</span> <span class="n">t</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Display</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="n">e</span>
+</code></pre></div><p>Display the given parameter to stderr without using any effects.</p>
 <p>This function is intended for debugging purposes. Because it
 appears pure to the compiler, there is no guarantee it won&rsquo;t be
 optimized out of the program.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L38">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L39">source</a></p>
 <hr>
 <h2 id="println">println</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="p">(</span><span class="n">println</span><span class="o">:</span> <span class="k">fn</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;x</span> <span class="n">t</span><span class="p">)</span> <span class="p">{</span><span class="kt">Display</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Print</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="p">(</span><span class="n">x</span><span class="o">:</span> <span class="k">ref</span> <span class="n">&#39;x</span> <span class="n">t</span><span class="p">)</span> <span class="p">{(</span><span class="n">_</span><span class="o">:</span> <span class="kt">Display</span> <span class="n">t</span> <span class="n">e</span><span class="p">)}</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L46">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L52">source</a></p>
 <hr>
 <h1 id="implicits">Implicits</h1>
 <hr>
@@ -1263,75 +1269,75 @@ optimized out of the program.</p>
 <summary>Show Implicits</summary>
 <h2 id="print_i8">print_i8</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_i8</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">I8</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L50">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L56">source</a></p>
 <hr>
 <h2 id="print_i16">print_i16</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_i16</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">I16</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L52">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L58">source</a></p>
 <hr>
 <h2 id="print_i32">print_i32</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_i32</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">I32</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L54">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L60">source</a></p>
 <hr>
 <h2 id="print_i64">print_i64</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_i64</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">I64</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L56">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L62">source</a></p>
 <hr>
 <h2 id="print_u8">print_u8</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_u8</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">U8</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L59">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L65">source</a></p>
 <hr>
 <h2 id="print_u16">print_u16</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_u16</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">U16</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L61">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L67">source</a></p>
 <hr>
 <h2 id="print_u32">print_u32</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_u32</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">U32</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L63">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L69">source</a></p>
 <hr>
 <h2 id="print_u64">print_u64</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_u64</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">U64</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L65">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L71">source</a></p>
 <hr>
 <h2 id="print_usz">print_usz</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_usz</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">Usz</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L67">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L73">source</a></p>
 <hr>
 <h2 id="print_isz">print_isz</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_isz</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">Isz</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L71">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L77">source</a></p>
 <hr>
 <h2 id="print_char">print_char</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_char</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">Char</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L74">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L80">source</a></p>
 <hr>
 <h2 id="print_f64">print_f64</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_f64</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">F64</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L77">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L83">source</a></p>
 <hr>
 <h2 id="print_f32">print_f32</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_f32</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">F32</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L79">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L85">source</a></p>
 <hr>
 <h2 id="print_pair">print_pair</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_pair</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Display</span> <span class="n">a</span> <span class="n">e</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Display</span> <span class="n">b</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Display</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L82">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L88">source</a></p>
 <hr>
 <h2 id="print_string">print_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_string</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L89">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L95">source</a></p>
 <hr>
 <h2 id="print_maybe">print_maybe</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_maybe</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Display</span> <span class="n">a</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Display</span> <span class="p">(</span><span class="kt">Maybe</span> <span class="n">a</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L92">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L98">source</a></p>
 <hr>
 <h2 id="print_bool">print_bool</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_bool</span><span class="o">:</span> <span class="kt">Display</span> <span class="kt">Bool</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L101">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L107">source</a></p>
 <hr>
 <h2 id="print_ref">print_ref</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_ref</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Display</span> <span class="n">a</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Display</span> <span class="p">(</span><span class="k">ref</span> <span class="n">a</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L106">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L112">source</a></p>
 </details>
 
                         </div>

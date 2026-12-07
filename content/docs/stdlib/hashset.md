@@ -155,7 +155,7 @@ Insert every key of `src` into `dst`.
 ## keys
 
 ```ante
-(keys: fn (ref 'set (HashSet k)) -> (fn Unit [ref 'set.inner (HashMap k Unit)] -> Unit can Emit (ref 'set.inner k)) is pure) (set: ref 'set (HashSet k))
+(keys: fn (ref 'set (HashSet k)) -> (fn Unit [ref 'set.inner (HashMap k Unit)] -> Unit can Emit (ref 'set.inner! k)) is pure) (set: ref 'set (HashSet k))
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L55)
@@ -182,7 +182,7 @@ impl stream_set: Stream (HashSet k) k pure
 ## stream_ref_hashset
 
 ```ante
-impl stream_ref_hashset: Stream (ref 'm HashSet k) (ref 'm k) pure
+impl stream_ref_hashset: Stream (ref 'm HashSet k) (ref 'm! k) pure
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L61)

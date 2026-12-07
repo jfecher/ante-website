@@ -410,6 +410,31 @@
                 
                     <ul class="toc-h1">
                 
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/file/#filemode">
+                    <li>FileMode</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
                 
                 
                 
@@ -632,6 +657,31 @@
                 
                 
                 
+                <a href="/docs/stdlib/file/#copy_filemode">
+                    <li>copy_filemode</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
                 <a href="/docs/stdlib/file/#drop_file">
                     <li>drop_file</li>
                 </a>
@@ -659,6 +709,31 @@
                 
                 <a href="/docs/stdlib/file/#stream_file">
                     <li>stream_file</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/file/#stream_file_mut">
+                    <li>stream_file_mut</li>
                 </a>
                 
                 
@@ -760,6 +835,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/maybeatomic/">Std.Sync.MaybeAtomic</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/mutex/">Std.Sync.Mutex</a>
             
         </li>
@@ -820,55 +901,76 @@
     <span class="n">c_file</span><span class="o">:</span> <span class="kt">C</span><span class="o">.</span><span class="kt">File</span>
 </code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L8">source</a></p>
 <hr>
+<h2 id="filemode">FileMode</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">type</span> <span class="kt">FileMode</span> <span class="ow">=</span>
+    <span class="o">|</span> <span class="kt">Read</span>
+    <span class="o">|</span> <span class="kt">Write</span>
+    <span class="o">|</span> <span class="kt">Append</span>
+    <span class="o">|</span> <span class="kt">ReadWrite</span>
+    <span class="o">|</span> <span class="kt">ReadBinary</span>
+    <span class="o">|</span> <span class="kt">WriteBinary</span>
+    <span class="o">|</span> <span class="kt">AppendBinary</span>
+    <span class="o">|</span> <span class="kt">ReadWriteBinary</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L10">source</a></p>
+<hr>
 <h1 id="functions">Functions</h1>
 <hr>
 <h2 id="open">open</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">open</span> <span class="p">(</span><span class="n">path</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">mode</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">File</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">,</span> <span class="kt">Fail</span>
-</code></pre></div><p>Open the file at <code>path</code> with the given <code>fopen</code> mode.
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">open</span> <span class="p">(</span><span class="n">path</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">mode</span><span class="o">:</span> <span class="kt">FileMode</span><span class="p">)</span><span class="o">:</span> <span class="kt">File</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">,</span> <span class="kt">Fail</span>
+</code></pre></div><p>Open the file at <code>path</code> with the given <code>FileMode</code>.
 Fails if it cannot be opened.</p>
-<p>This function is temporary, mode will eventually become a union, and <code>path</code> a proper path type.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L14">source</a></p>
+<p><code>path</code> will eventually become a proper path type.</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L39">source</a></p>
 <hr>
 <h2 id="close">close</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">close</span> <span class="p">(</span><span class="n">file</span><span class="o">:</span> <span class="kt">File</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Fs</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L23">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L47">source</a></p>
 <hr>
 <h2 id="eof">eof</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">eof</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">File</span><span class="p">)</span><span class="o">:</span> <span class="kt">Bool</span> <span class="k">can</span> <span class="kt">Fs</span>
 </code></pre></div><p>Convenience function for using feof with better types</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L31">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L55">source</a></p>
 <hr>
 <h2 id="write">write</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">write</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="k">mut</span> <span class="kt">File</span><span class="p">)</span> <span class="p">(</span><span class="n">text</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Fs</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L34">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L58">source</a></p>
 <hr>
 <h2 id="print_to_file">print_to_file</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">print_to_file</span> <span class="p">(</span><span class="n">file</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">File</span><span class="p">)</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Print</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">,</span> <span class="n">e</span>
 </code></pre></div><p>Handles <code>Print</code> by writing everything printed to <code>file</code></p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L39">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L63">source</a></p>
 <hr>
 <h2 id="next_char">next_char</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">next_char</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">File</span><span class="p">)</span><span class="o">:</span> <span class="kt">Char</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">,</span> <span class="kt">Fail</span>
 </code></pre></div><p>Read the next character.
 Fails if at the end of the file or on a read error.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L44">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L68">source</a></p>
 <hr>
 <h2 id="next_line">next_line</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">next_line</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="k">mut</span> <span class="kt">File</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span> <span class="k">can</span> <span class="kt">Fs</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L49">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L73">source</a></p>
 <hr>
 <h1 id="implicits">Implicits</h1>
 <hr>
 <details>
 <summary>Show Implicits</summary>
+<h2 id="copy_filemode">copy_filemode</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">copy_filemode</span><span class="o">:</span> <span class="kt">Copy</span> <span class="kt">FileMode</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L20">source</a></p>
+<hr>
 <h2 id="drop_file">drop_file</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">drop_file</span><span class="o">:</span> <span class="kt">Drop</span> <span class="kt">File</span> <span class="kt">Fs</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L26">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L50">source</a></p>
 <hr>
 <h2 id="stream_file">stream_file</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_file</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">mut</span> <span class="kt">File</span><span class="p">)</span> <span class="kt">String</span> <span class="kt">Fs</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_file</span><span class="o">:</span> <span class="kt">Stream</span> <span class="kt">File</span> <span class="kt">String</span> <span class="kt">Fs</span>
+</code></pre></div><p>Consumes the file, emitting each line. The file is closed when the stream ends.</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L99">source</a></p>
+<hr>
+<h2 id="stream_file_mut">stream_file_mut</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_file_mut</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">mut</span> <span class="kt">File</span><span class="p">)</span> <span class="kt">String</span> <span class="kt">Fs</span>
 </code></pre></div><p>Streaming a File emits each line</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L75">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L103">source</a></p>
 </details>
 
                         </div>

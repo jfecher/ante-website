@@ -1,7 +1,7 @@
 +++
 title = "Std.Sync.Thread"
 categories = ["docs"]
-weight = 32
+weight = 33
 +++
 
 ```ante

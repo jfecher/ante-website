@@ -759,6 +759,256 @@
                 
                     <ul class="toc-h1">
                 
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/atomic/#load_acquire">
+                    <li>load_acquire</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/atomic/#load_relaxed">
+                    <li>load_relaxed</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/atomic/#store_release">
+                    <li>store_release</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/atomic/#store_relaxed">
+                    <li>store_relaxed</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/atomic/#fetch_add_relaxed">
+                    <li>fetch_add_relaxed</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/atomic/#fetch_sub_release">
+                    <li>fetch_sub_release</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/atomic/#fetch_sub_acq_rel">
+                    <li>fetch_sub_acq_rel</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/atomic/#compare_and_swap_acquire">
+                    <li>compare_and_swap_acquire</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/atomic/#compare_and_swap_acq_rel">
+                    <li>compare_and_swap_acq_rel</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/atomic/#compare_and_swap_relaxed">
+                    <li>compare_and_swap_relaxed</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
                 
                 
                 
@@ -805,6 +1055,12 @@
         
         <li>
             <a href="/docs/stdlib/condvar/">Std.Sync.Condvar</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/maybeatomic/">Std.Sync.MaybeAtomic</a>
             
         </li>
         
@@ -868,52 +1124,92 @@
 <h2 id="atomic">Atomic</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">type</span> <span class="kt">Atomic</span> <span class="n">t</span> <span class="ow">=</span>
     <span class="n">value</span><span class="o">:</span> <span class="n">t</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L15">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L16">source</a></p>
 <hr>
 <h1 id="functions">Functions</h1>
 <hr>
 <h2 id="of">of</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">of</span> <span class="p">(</span><span class="n">value</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="kt">Atomic</span> <span class="n">t</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L17">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L18">source</a></p>
 <hr>
 <h2 id="load">load</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">load</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L23">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L24">source</a></p>
 <hr>
 <h2 id="store">store</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">store</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">value</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L26">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L27">source</a></p>
 <hr>
 <h2 id="swap">swap</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">swap</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">value</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
 </code></pre></div><p>Replace the value, returning the previous one.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L30">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L31">source</a></p>
 <hr>
 <h2 id="compare_and_swap">compare_and_swap</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">compare_and_swap</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">current</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">desired</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
 </code></pre></div><p>If the current value equals <code>current</code>, replace it with <code>desired</code>.
 Returns the previous value.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L35">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L36">source</a></p>
 <hr>
 <h2 id="fetch_add">fetch_add</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">fetch_add</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">delta</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L38">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L39">source</a></p>
 <hr>
 <h2 id="fetch_sub">fetch_sub</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">fetch_sub</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">delta</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L39">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L40">source</a></p>
 <hr>
 <h2 id="fetch_and">fetch_and</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">fetch_and</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">mask</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L40">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L41">source</a></p>
 <hr>
 <h2 id="fetch_or">fetch_or</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">fetch_or</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">mask</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L41">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L42">source</a></p>
 <hr>
 <h2 id="fetch_xor">fetch_xor</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">fetch_xor</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">mask</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L42">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L43">source</a></p>
+<hr>
+<h2 id="load_acquire">load_acquire</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">load_acquire</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L45">source</a></p>
+<hr>
+<h2 id="load_relaxed">load_relaxed</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">load_relaxed</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L47">source</a></p>
+<hr>
+<h2 id="store_release">store_release</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">store_release</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">value</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L49">source</a></p>
+<hr>
+<h2 id="store_relaxed">store_relaxed</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">store_relaxed</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">value</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L51">source</a></p>
+<hr>
+<h2 id="fetch_add_relaxed">fetch_add_relaxed</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">fetch_add_relaxed</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">delta</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L53">source</a></p>
+<hr>
+<h2 id="fetch_sub_release">fetch_sub_release</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">fetch_sub_release</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">delta</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L55">source</a></p>
+<hr>
+<h2 id="fetch_sub_acq_rel">fetch_sub_acq_rel</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">fetch_sub_acq_rel</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">delta</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L57">source</a></p>
+<hr>
+<h2 id="compare_and_swap_acquire">compare_and_swap_acquire</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">compare_and_swap_acquire</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">current</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">desired</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L59">source</a></p>
+<hr>
+<h2 id="compare_and_swap_acq_rel">compare_and_swap_acq_rel</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">compare_and_swap_acq_rel</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">current</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">desired</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L62">source</a></p>
+<hr>
+<h2 id="compare_and_swap_relaxed">compare_and_swap_relaxed</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">compare_and_swap_relaxed</span> <span class="p">(</span><span class="n">a</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">current</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">desired</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="n">t</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L65">source</a></p>
 <hr>
 <h1 id="implicits">Implicits</h1>
 <hr>
@@ -921,7 +1217,7 @@ Returns the previous value.</p>
 <summary>Show Implicits</summary>
 <h2 id="drop_atomic">drop_atomic</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">drop_atomic</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Drop</span> <span class="p">(</span><span class="kt">Atomic</span> <span class="n">t</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L20">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L21">source</a></p>
 </details>
 
                         </div>

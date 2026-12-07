@@ -64,6 +64,8 @@
   </url><url>
     <loc>https://antelang.org/docs/stdlib/condvar/</loc>
   </url><url>
+    <loc>https://antelang.org/docs/stdlib/maybeatomic/</loc>
+  </url><url>
     <loc>https://antelang.org/docs/stdlib/mutex/</loc>
   </url><url>
     <loc>https://antelang.org/docs/stdlib/thread/</loc>

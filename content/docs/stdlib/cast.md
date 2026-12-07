@@ -39,7 +39,7 @@ trait TryCast a b (e: effect) =
 
 Represents a failable type cast from a to b
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L227)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L226)
 
 ---
 
@@ -1086,7 +1086,7 @@ impl cast_bool_i32: Cast Bool I32 pure
 impl cast_u8_string: Cast U8 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L192)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L191)
 
 ---
 
@@ -1096,7 +1096,7 @@ impl cast_u8_string: Cast U8 String pure
 impl cast_u16_string: Cast U16 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L193)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L192)
 
 ---
 
@@ -1106,7 +1106,7 @@ impl cast_u16_string: Cast U16 String pure
 impl cast_u32_string: Cast U32 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L194)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L193)
 
 ---
 
@@ -1116,7 +1116,7 @@ impl cast_u32_string: Cast U32 String pure
 impl cast_u64_string: Cast U64 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L195)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L194)
 
 ---
 
@@ -1126,7 +1126,7 @@ impl cast_u64_string: Cast U64 String pure
 impl cast_usz_string: Cast Usz String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L196)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L195)
 
 ---
 
@@ -1136,7 +1136,7 @@ impl cast_usz_string: Cast Usz String pure
 impl cast_i8_string: Cast I8 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L197)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L196)
 
 ---
 
@@ -1146,7 +1146,7 @@ impl cast_i8_string: Cast I8 String pure
 impl cast_i16_string: Cast I16 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L198)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L197)
 
 ---
 
@@ -1156,7 +1156,7 @@ impl cast_i16_string: Cast I16 String pure
 impl cast_i32_string: Cast I32 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L199)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L198)
 
 ---
 
@@ -1166,7 +1166,7 @@ impl cast_i32_string: Cast I32 String pure
 impl cast_i64_string: Cast I64 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L200)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L199)
 
 ---
 
@@ -1176,7 +1176,7 @@ impl cast_i64_string: Cast I64 String pure
 impl cast_isz_string: Cast Isz String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L201)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L200)
 
 ---
 
@@ -1186,7 +1186,7 @@ impl cast_isz_string: Cast Isz String pure
 impl cast_char_string: Cast Char String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L203)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L202)
 
 ---
 
@@ -1196,7 +1196,7 @@ impl cast_char_string: Cast Char String pure
 impl cast_bool_string: Cast Bool String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L209)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L208)
 
 ---
 
@@ -1206,7 +1206,7 @@ impl cast_bool_string: Cast Bool String pure
 impl cast_f32_string: Cast F32 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L220)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L219)
 
 ---
 
@@ -1216,7 +1216,7 @@ impl cast_f32_string: Cast F32 String pure
 impl cast_f64_string: Cast F64 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L223)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L222)
 
 ---
 
@@ -1226,7 +1226,7 @@ impl cast_f64_string: Cast F64 String pure
 impl try_cast_from_cast {_: Cast a b e}: TryCast a b e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L230)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L229)
 
 ---
 
@@ -1236,7 +1236,7 @@ impl try_cast_from_cast {_: Cast a b e}: TryCast a b e
 impl try_cast_i64_u64: TryCast I64 U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L233)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L232)
 
 ---
 
@@ -1246,7 +1246,7 @@ impl try_cast_i64_u64: TryCast I64 U64 pure
 impl try_cast_u64: TryCast U64 I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L238)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L237)
 
 </details>
 

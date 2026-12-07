@@ -368,6 +368,31 @@
                 
                     <ul class="toc-h1">
                 
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/seq/#arcseq">
+                    <li>ArcSeq</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
                 
                 
                 
@@ -419,6 +444,31 @@
                 
                 
                 
+                <a href="/docs/stdlib/seq/#arc_empty">
+                    <li>arc_empty</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
                 <a href="/docs/stdlib/seq/#of">
                     <li>of</li>
                 </a>
@@ -444,8 +494,58 @@
                 
                 
                 
+                <a href="/docs/stdlib/seq/#arc_of">
+                    <li>arc_of</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
                 <a href="/docs/stdlib/seq/#with_capacity">
                     <li>with_capacity</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/seq/#arc_with_capacity">
+                    <li>arc_with_capacity</li>
                 </a>
                 
                 
@@ -596,6 +696,31 @@
                     <li>Implicits</li>
                 </a>
                 
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/seq/#extract_seq">
+                    <li>extract_seq</li>
+                </a>
+                
+                
+                    </ul>
                 
                     </ul>
                 
@@ -885,6 +1010,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/maybeatomic/">Std.Sync.MaybeAtomic</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/mutex/">Std.Sync.Mutex</a>
             
         </li>
@@ -941,9 +1072,10 @@
 <h1 id="types">Types</h1>
 <hr>
 <h2 id="seq">Seq</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">type</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="ow">=</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">type</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="p">(</span><span class="n">mode</span> <span class="ow">=</span> <span class="kt">Local</span><span class="p">)</span> <span class="ow">=</span>
     <span class="n">len</span><span class="o">:</span> <span class="kt">U32</span>
-    <span class="n">data</span><span class="o">:</span> <span class="kt">Ptr</span> <span class="p">(</span><span class="kt">Data</span> <span class="n">t</span><span class="p">)</span>
+    <span class="n">claim_start</span><span class="o">:</span> <span class="kt">U32</span>
+    <span class="n">data</span><span class="o">:</span> <span class="kt">Ptr</span> <span class="p">(</span><span class="kt">Data</span> <span class="n">mode</span> <span class="n">t</span><span class="p">)</span>
 </code></pre></div><p>A persistent, contiguous, and growable sequence of elements.
 Performance is meant to be comparable to a mutable Vec.</p>
 <p>Common operations:</p>
@@ -969,8 +1101,8 @@ individually and does not read past that point, we can safely push past it witho
 and our reference count is not one, we will need to reallocate (if rc is 1) or fork to a new
 array (if rc &gt; 1). When this happens, the reference count becomes one again.</p>
 <p>When forking the array, we memcpy each element and store a reference to the previous Seq before the fork,
-keeping track of the length at the fork point. The parent&rsquo;s alias RC is also incremented, letting it
-know there is one more fork referencing the same data. This removes the need to Clone each element.
+keeping track of the length at the fork point. The fork also takes over the Seq&rsquo;s reference to the parent,
+keeping its data alive. This removes the need to Clone each element.
 Note that when a fork happens, elements are still stored inline, just as a bitwise copy. Links to parent
 Seqs are only ever followed on Drop.</p>
 <p>We can exploit the above to force push to re-allocate on each push, making it O(N) due to copying.
@@ -995,76 +1127,98 @@ can be used instead. A more common usage would be for each clone to be a snapsho
 at a point in time, or for the clone to be reused - in either of these scenarios, the original
 sequence would still be O(1) amortized when pushed to.</p>
 <p>Note that Seq is not thread-safe</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L63">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L66">source</a></p>
+<hr>
+<h2 id="arcseq">ArcSeq</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">type</span> <span class="kt">ArcSeq</span> <span class="n">t</span> <span class="ow">=</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="kt">Shared</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L71">source</a></p>
 <hr>
 <h1 id="functions">Functions</h1>
 <hr>
 <h2 id="empty">empty</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">empty</span> <span class="p">()</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L83">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L92">source</a></p>
+<hr>
+<h2 id="arc_empty">arc_empty</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">arc_empty</span> <span class="p">()</span><span class="o">:</span> <span class="kt">ArcSeq</span> <span class="n">t</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L94">source</a></p>
 <hr>
 <h2 id="of">of</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">of</span> <span class="p">(</span><span class="n">stream</span><span class="o">:</span> <span class="n">s</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Stream</span> <span class="n">s</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="k">can</span> <span class="n">e</span>
-</code></pre></div><p>Create a Seq holding each item from the given stream</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L87">source</a></p>
+</code></pre></div><p>Create a sequence holding each item from the given stream</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L97">source</a></p>
+<hr>
+<h2 id="arc_of">arc_of</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">arc_of</span> <span class="p">(</span><span class="n">stream</span><span class="o">:</span> <span class="n">s</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Stream</span> <span class="n">s</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">ArcSeq</span> <span class="n">t</span> <span class="k">can</span> <span class="n">e</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L100">source</a></p>
 <hr>
 <h2 id="with_capacity">with_capacity</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">with_capacity</span> <span class="p">(</span><span class="n">capacity</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span>
-</code></pre></div><p>Create a Seq with the given initial capacity</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L92">source</a></p>
+</code></pre></div><p>Create a sequence with the given initial capacity</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L104">source</a></p>
+<hr>
+<h2 id="arc_with_capacity">arc_with_capacity</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">arc_with_capacity</span> <span class="p">(</span><span class="n">capacity</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">ArcSeq</span> <span class="n">t</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L107">source</a></p>
 <hr>
 <h2 id="push">push</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">push</span> <span class="p">(</span><span class="k">var</span> <span class="n">seq</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">elem</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="k">can</span> <span class="n">e</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">push</span> <span class="p">(</span><span class="k">var</span> <span class="n">seq</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">)</span> <span class="p">(</span><span class="n">elem</span><span class="o">:</span> <span class="n">t</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span> <span class="k">can</span> <span class="n">e</span>
 </code></pre></div><p>Push an element to this sequence, returning a new sequence.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L109">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L148">source</a></p>
 <hr>
 <h2 id="pop">pop</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">pop</span> <span class="p">(</span><span class="k">var</span> <span class="n">seq</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Copy</span> <span class="n">t</span><span class="p">}</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span><span class="p">,</span> <span class="kt">Maybe</span> <span class="n">t</span>
-</code></pre></div><p>Return a new <code>Seq t</code> without the last element.
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">pop</span> <span class="p">(</span><span class="k">var</span> <span class="n">seq</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Copy</span> <span class="n">t</span><span class="p">}</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">,</span> <span class="kt">Maybe</span> <span class="n">t</span>
+</code></pre></div><p>Return a new <code>Seq t mode</code> without the last element.
 Returns the popped element if this seq was non-empty.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L172">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L261">source</a></p>
 <hr>
 <h2 id="remove_last">remove_last</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">remove_last</span> <span class="p">(</span><span class="k">var</span> <span class="n">seq</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span><span class="p">)</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">remove_last</span> <span class="p">(</span><span class="k">var</span> <span class="n">seq</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">)</span><span class="o">:</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span>
 </code></pre></div><p>Same as <code>pop</code> but does not return the last element, and thus
 does not require a <code>Copy</code> constraint</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L182">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L271">source</a></p>
 <hr>
 <h2 id="get_copied">get_copied</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">get_copied</span> <span class="p">(</span><span class="n">seq</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Seq</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">index</span><span class="o">:</span> <span class="kt">U32</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Copy</span> <span class="n">t</span><span class="p">}</span><span class="o">:</span> <span class="kt">Maybe</span> <span class="n">t</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L187">source</a></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">get_copied</span> <span class="p">(</span><span class="n">seq</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">)</span> <span class="p">(</span><span class="n">index</span><span class="o">:</span> <span class="kt">U32</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Copy</span> <span class="n">t</span><span class="p">}</span><span class="o">:</span> <span class="kt">Maybe</span> <span class="n">t</span>
+</code></pre></div><p>Retrieve the element at the given index and copy it.</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L278">source</a></p>
 <hr>
 <h2 id="get">get</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">get</span> <span class="p">(</span><span class="n">seq</span><span class="o">:</span> <span class="n">read</span> <span class="kt">Seq</span> <span class="n">t</span><span class="p">)</span> <span class="p">(</span><span class="n">index</span><span class="o">:</span> <span class="kt">U32</span><span class="p">)</span><span class="o">:</span> <span class="kt">Maybe</span> <span class="p">(</span><span class="n">read</span> <span class="n">t</span><span class="p">)</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L192">source</a></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">get</span> <span class="p">(</span><span class="n">seq</span><span class="o">:</span> <span class="k">imm</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">)</span> <span class="p">(</span><span class="n">index</span><span class="o">:</span> <span class="kt">U32</span><span class="p">)</span><span class="o">:</span> <span class="kt">Maybe</span> <span class="p">(</span><span class="k">imm</span><span class="o">!</span> <span class="n">t</span><span class="p">)</span>
+</code></pre></div><p>Retrieve the element at the given index</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L284">source</a></p>
 <hr>
 <h1 id="implicits">Implicits</h1>
 <hr>
 <details>
 <summary>Show Implicits</summary>
+<h2 id="extract_seq">extract_seq</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">extract_seq</span><span class="o">:</span> <span class="kt">Extract</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;s</span> <span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">)</span> <span class="kt">U32</span> <span class="p">(</span><span class="k">ref</span> <span class="p">(</span><span class="k">imm</span> <span class="n">&#39;s</span><span class="o">!</span><span class="p">)</span> <span class="n">t</span><span class="p">)</span> <span class="kt">Panic</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L290">source</a></p>
+<hr>
 <h2 id="print_seq">print_seq</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_seq</span> <span class="p">{</span><span class="n">p</span><span class="o">:</span> <span class="kt">Display</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Copy</span> <span class="n">t</span><span class="p">}</span><span class="o">:</span> <span class="kt">Display</span> <span class="p">(</span><span class="kt">Seq</span> <span class="n">t</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L199">source</a></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_seq</span> <span class="p">{</span><span class="n">p</span><span class="o">:</span> <span class="kt">Display</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Display</span> <span class="p">(</span><span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">)</span> <span class="n">e</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L296">source</a></p>
 <hr>
 <h2 id="clone_seq">clone_seq</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">clone_seq</span><span class="o">:</span> <span class="kt">Clone</span> <span class="p">(</span><span class="kt">Seq</span> <span class="n">t</span><span class="p">)</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L209">source</a></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">clone_seq</span><span class="o">:</span> <span class="kt">Clone</span> <span class="p">(</span><span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">)</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L316">source</a></p>
 <hr>
 <h2 id="drop_seq">drop_seq</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">drop_seq</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Drop</span> <span class="p">(</span><span class="kt">Seq</span> <span class="n">t</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L217">source</a></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">drop_seq</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Drop</span> <span class="p">(</span><span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">)</span> <span class="n">e</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L326">source</a></p>
 <hr>
 <h2 id="stream_seq">stream_seq</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_seq</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">ref</span> <span class="kt">Seq</span> <span class="n">a</span><span class="p">)</span> <span class="p">(</span><span class="k">ref</span> <span class="n">a</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L268">source</a></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_seq</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">ref</span> <span class="kt">Seq</span> <span class="n">a</span> <span class="n">mode</span><span class="p">)</span> <span class="p">(</span><span class="k">ref</span> <span class="n">a</span><span class="p">)</span> <span class="n">e</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L393">source</a></p>
 <hr>
 <h2 id="eq_seq">eq_seq</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">eq_seq</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Eq</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Eq</span> <span class="p">(</span><span class="kt">Seq</span> <span class="n">t</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L274">source</a></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">eq_seq</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Eq</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Eq</span> <span class="p">(</span><span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">)</span> <span class="n">e</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L399">source</a></p>
 <hr>
 <h2 id="cmp_seq">cmp_seq</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cmp_seq</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Cmp</span> <span class="n">t</span><span class="p">}</span><span class="o">:</span> <span class="kt">Cmp</span> <span class="p">(</span><span class="kt">Seq</span> <span class="n">t</span><span class="p">)</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L286">source</a></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cmp_seq</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Cmp</span> <span class="n">t</span><span class="p">}</span><span class="o">:</span> <span class="kt">Cmp</span> <span class="p">(</span><span class="kt">Seq</span> <span class="n">t</span> <span class="n">mode</span><span class="p">)</span>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L411">source</a></p>
 </details>
 
                         </div>

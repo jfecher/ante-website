@@ -1060,6 +1060,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/maybeatomic/">Std.Sync.MaybeAtomic</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/mutex/">Std.Sync.Mutex</a>
             
         </li>
@@ -1212,7 +1218,7 @@ Returns None if the heap is empty.</p>
 <p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L122">source</a></p>
 <hr>
 <h2 id="stream_ref_heap">stream_ref_heap</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_ref_heap</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">ref</span> <span class="kt">MaxHeap</span> <span class="n">a</span><span class="p">)</span> <span class="p">(</span><span class="k">ref</span> <span class="n">a</span><span class="p">)</span> <span class="n">pure</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_ref_heap</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;h</span> <span class="kt">MaxHeap</span> <span class="n">a</span><span class="p">)</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;h</span><span class="o">.</span><span class="n">data</span><span class="o">!</span> <span class="n">a</span><span class="p">)</span> <span class="n">pure</span>
 </code></pre></div><p>Streams elements in an unspecified order</p>
 <p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L126">source</a></p>
 <hr>

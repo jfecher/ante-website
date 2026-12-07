@@ -474,31 +474,6 @@
                 
                 
                 
-                <a href="/docs/stdlib/fail/#assert">
-                    <li>assert</li>
-                </a>
-                
-                
-                    </ul>
-                
-                    </ul>
-                
-            
-        
-    
-        
-        
-            
-                
-                
-                
-                    <ul class="toc-h1">
-                
-                    <ul class="toc-h2">
-                
-                
-                
-                
                 <a href="/docs/stdlib/fail/#fail_if">
                     <li>fail_if</li>
                 </a>
@@ -739,6 +714,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/maybeatomic/">Std.Sync.MaybeAtomic</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/mutex/">Std.Sync.Mutex</a>
             
         </li>
@@ -809,40 +790,33 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">on_fail</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Fail</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="p">(</span><span class="n">default</span><span class="o">:</span> <span class="n">once</span> <span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="n">env</span><span class="p">]</span> <span class="ow">-&gt;</span> <span class="n">a</span> <span class="k">can</span> <span class="n">e</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">env</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="n">e</span>
 </code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L10">source</a></p>
 <hr>
-<h2 id="assert">assert</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">assert</span> <span class="p">(</span><span class="n">cond</span><span class="o">:</span> <span class="kt">Bool</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p>Fails if <code>cond</code> is false
-Note that this is the inverse of <code>fail_if</code></p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L16">source</a></p>
-<hr>
 <h2 id="fail_if">fail_if</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">fail_if</span> <span class="p">(</span><span class="n">cond</span><span class="o">:</span> <span class="kt">Bool</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p>Fails if <code>cond</code> is true
-Note that this is the inverse of <code>assert</code></p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L21">source</a></p>
+</code></pre></div><p>Fails if <code>cond</code> is true</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L15">source</a></p>
 <hr>
 <h2 id="panic_on_fail">panic_on_fail</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">panic_on_fail</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Fail</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Panic</span><span class="p">,</span> <span class="n">e</span>
 </code></pre></div><p>Asserts the operation cannot fail.
 Panics at runtime if it does.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L26">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L20">source</a></p>
 <hr>
 <h2 id="abort_on_fail">abort_on_fail</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">abort_on_fail</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Fail</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="n">e</span>
 </code></pre></div><p>Similar to panic_on_fail but aborts the entire process instead of panicking.
 Generally this should be avoided when possible unless you can guarantee a
 panic will not occur and cannot have the Panic effect in a function.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L32">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L26">source</a></p>
 <hr>
 <h2 id="or_panic">or_panic</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">or_panic</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Fail</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="p">(</span><span class="n">message</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Panic</span><span class="p">,</span> <span class="n">e</span>
 </code></pre></div><p>Panics on failure with the given error message</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L39">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L33">source</a></p>
 <hr>
 <h2 id="ignore_fail">ignore_fail</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">ignore_fail</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Fail</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">a</span> <span class="n">d</span><span class="p">}</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="n">e</span><span class="p">,</span> <span class="n">d</span>
 </code></pre></div><p>Ignores a <code>Fail</code> effect, discarding it and returning Unit</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L43">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L37">source</a></p>
 <hr>
 <h2 id="retry_until_success">retry_until_success</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">retry_until_success</span> <span class="p">(</span><span class="n">f</span><span class="o">:</span> <span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="n">env</span><span class="p">]</span> <span class="ow">-&gt;</span> <span class="n">a</span> <span class="k">can</span> <span class="kt">Fail</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">env</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="n">a</span> <span class="k">can</span> <span class="n">e</span>
@@ -855,7 +829,7 @@ along with other effects. Otherwise, it will loop forever.</p>
 <span class="nf">number</span> <span class="ow">=</span> <span class="n">retry_until_success</span> <span class="k">do</span>
     <span class="n">input</span> <span class="ow">=</span> <span class="n">get_input</span> <span class="p">()</span>
     <span class="n">parse</span> <span class="n">input</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L58">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L52">source</a></p>
 
                         </div>
                         

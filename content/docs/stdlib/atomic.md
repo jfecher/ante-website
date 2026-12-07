@@ -24,7 +24,7 @@ type Atomic t =
     value: t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L15)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L16)
 
 ---
 
@@ -38,7 +38,7 @@ type Atomic t =
 of (value: t): Atomic t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L17)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L18)
 
 ---
 
@@ -48,7 +48,7 @@ of (value: t): Atomic t
 load (a: ref Atomic t): t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L23)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L24)
 
 ---
 
@@ -58,7 +58,7 @@ load (a: ref Atomic t): t
 store (a: ref Atomic t) (value: t): Unit
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L26)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L27)
 
 ---
 
@@ -70,7 +70,7 @@ swap (a: ref Atomic t) (value: t): t
 
 Replace the value, returning the previous one.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L30)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L31)
 
 ---
 
@@ -83,7 +83,7 @@ compare_and_swap (a: ref Atomic t) (current: t) (desired: t): t
 If the current value equals `current`, replace it with `desired`.
 Returns the previous value.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L35)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L36)
 
 ---
 
@@ -93,7 +93,7 @@ Returns the previous value.
 fetch_add (a: ref Atomic t) (delta: t): t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L38)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L39)
 
 ---
 
@@ -103,7 +103,7 @@ fetch_add (a: ref Atomic t) (delta: t): t
 fetch_sub (a: ref Atomic t) (delta: t): t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L39)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L40)
 
 ---
 
@@ -113,7 +113,7 @@ fetch_sub (a: ref Atomic t) (delta: t): t
 fetch_and (a: ref Atomic t) (mask: t): t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L40)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L41)
 
 ---
 
@@ -123,7 +123,7 @@ fetch_and (a: ref Atomic t) (mask: t): t
 fetch_or (a: ref Atomic t) (mask: t): t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L41)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L42)
 
 ---
 
@@ -133,7 +133,107 @@ fetch_or (a: ref Atomic t) (mask: t): t
 fetch_xor (a: ref Atomic t) (mask: t): t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L42)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L43)
+
+---
+
+## load_acquire
+
+```ante
+load_acquire (a: ref Atomic t): t
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L45)
+
+---
+
+## load_relaxed
+
+```ante
+load_relaxed (a: ref Atomic t): t
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L47)
+
+---
+
+## store_release
+
+```ante
+store_release (a: ref Atomic t) (value: t): Unit
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L49)
+
+---
+
+## store_relaxed
+
+```ante
+store_relaxed (a: ref Atomic t) (value: t): Unit
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L51)
+
+---
+
+## fetch_add_relaxed
+
+```ante
+fetch_add_relaxed (a: ref Atomic t) (delta: t): t
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L53)
+
+---
+
+## fetch_sub_release
+
+```ante
+fetch_sub_release (a: ref Atomic t) (delta: t): t
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L55)
+
+---
+
+## fetch_sub_acq_rel
+
+```ante
+fetch_sub_acq_rel (a: ref Atomic t) (delta: t): t
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L57)
+
+---
+
+## compare_and_swap_acquire
+
+```ante
+compare_and_swap_acquire (a: ref Atomic t) (current: t) (desired: t): t
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L59)
+
+---
+
+## compare_and_swap_acq_rel
+
+```ante
+compare_and_swap_acq_rel (a: ref Atomic t) (current: t) (desired: t): t
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L62)
+
+---
+
+## compare_and_swap_relaxed
+
+```ante
+compare_and_swap_relaxed (a: ref Atomic t) (current: t) (desired: t): t
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L65)
 
 ---
 
@@ -150,7 +250,7 @@ fetch_xor (a: ref Atomic t) (mask: t): t
 impl drop_atomic {_: Drop t e}: Drop (Atomic t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L20)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Atomic.an#L21)
 
 </details>
 

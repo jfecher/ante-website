@@ -20,9 +20,10 @@ import Std.Collections.Seq
 ## Seq
 
 ```ante
-type Seq t =
+type Seq t (mode = Local) =
     len: U32
-    data: Ptr (Data t)
+    claim_start: U32
+    data: Ptr (Data mode t)
 ```
 
 A persistent, contiguous, and growable sequence of elements.
@@ -52,8 +53,8 @@ and our reference count is not one, we will need to reallocate (if rc is 1) or f
 array (if rc > 1). When this happens, the reference count becomes one again.
 
 When forking the array, we memcpy each element and store a reference to the previous Seq before the fork,
-keeping track of the length at the fork point. The parent's alias RC is also incremented, letting it
-know there is one more fork referencing the same data. This removes the need to Clone each element.
+keeping track of the length at the fork point. The fork also takes over the Seq's reference to the parent,
+keeping its data alive. This removes the need to Clone each element.
 Note that when a fork happens, elements are still stored inline, just as a bitwise copy. Links to parent
 Seqs are only ever followed on Drop.
 
@@ -83,7 +84,17 @@ sequence would still be O(1) amortized when pushed to.
 
 Note that Seq is not thread-safe
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L63)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L66)
+
+---
+
+## ArcSeq
+
+```ante
+type ArcSeq t = Seq t Shared
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L71)
 
 ---
 
@@ -97,7 +108,17 @@ Note that Seq is not thread-safe
 empty (): Seq t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L83)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L92)
+
+---
+
+## arc_empty
+
+```ante
+arc_empty (): ArcSeq t
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L94)
 
 ---
 
@@ -107,9 +128,19 @@ empty (): Seq t
 of (stream: s) {_: Stream s t e} {_: Drop t e}: Seq t can e
 ```
 
-Create a Seq holding each item from the given stream
+Create a sequence holding each item from the given stream
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L87)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L97)
+
+---
+
+## arc_of
+
+```ante
+arc_of (stream: s) {_: Stream s t e} {_: Drop t e}: ArcSeq t can e
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L100)
 
 ---
 
@@ -119,67 +150,81 @@ Create a Seq holding each item from the given stream
 with_capacity (capacity: Usz): Seq t
 ```
 
-Create a Seq with the given initial capacity
+Create a sequence with the given initial capacity
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L92)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L104)
+
+---
+
+## arc_with_capacity
+
+```ante
+arc_with_capacity (capacity: Usz): ArcSeq t
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L107)
 
 ---
 
 ## push
 
 ```ante
-push (var seq: Seq t) (elem: t) {_: Drop t e}: Seq t can e
+push (var seq: Seq t mode) (elem: t) {_: Drop t e}: Seq t mode can e
 ```
 
 Push an element to this sequence, returning a new sequence.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L109)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L148)
 
 ---
 
 ## pop
 
 ```ante
-pop (var seq: Seq t) {_: Copy t}: Seq t, Maybe t
+pop (var seq: Seq t mode) {_: Copy t}: Seq t mode, Maybe t
 ```
 
-Return a new `Seq t` without the last element.
+Return a new `Seq t mode` without the last element.
 Returns the popped element if this seq was non-empty.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L172)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L261)
 
 ---
 
 ## remove_last
 
 ```ante
-remove_last (var seq: Seq t): Seq t
+remove_last (var seq: Seq t mode): Seq t mode
 ```
 
 Same as `pop` but does not return the last element, and thus
 does not require a `Copy` constraint
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L182)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L271)
 
 ---
 
 ## get_copied
 
 ```ante
-get_copied (seq: ref Seq t) (index: U32) {_: Copy t}: Maybe t
+get_copied (seq: ref Seq t mode) (index: U32) {_: Copy t}: Maybe t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L187)
+Retrieve the element at the given index and copy it.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L278)
 
 ---
 
 ## get
 
 ```ante
-get (seq: read Seq t) (index: U32): Maybe (read t)
+get (seq: imm Seq t mode) (index: U32): Maybe (imm! t)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L192)
+Retrieve the element at the given index
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L284)
 
 ---
 
@@ -190,63 +235,73 @@ get (seq: read Seq t) (index: U32): Maybe (read t)
 <details>
 <summary>Show Implicits</summary>
 
+## extract_seq
+
+```ante
+impl extract_seq: Extract (ref 's Seq t mode) U32 (ref (imm 's!) t) Panic
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L290)
+
+---
+
 ## print_seq
 
 ```ante
-impl print_seq {p: Display t e} {_: Copy t}: Display (Seq t) e
+impl print_seq {p: Display t e}: Display (Seq t mode) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L199)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L296)
 
 ---
 
 ## clone_seq
 
 ```ante
-impl clone_seq: Clone (Seq t)
+impl clone_seq: Clone (Seq t mode)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L209)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L316)
 
 ---
 
 ## drop_seq
 
 ```ante
-impl drop_seq {_: Drop t e}: Drop (Seq t) e
+impl drop_seq {_: Drop t e}: Drop (Seq t mode) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L217)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L326)
 
 ---
 
 ## stream_seq
 
 ```ante
-impl stream_seq: Stream (ref Seq a) (ref a) e
+impl stream_seq: Stream (ref Seq a mode) (ref a) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L268)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L393)
 
 ---
 
 ## eq_seq
 
 ```ante
-impl eq_seq {_: Eq t e}: Eq (Seq t) e
+impl eq_seq {_: Eq t e}: Eq (Seq t mode) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L274)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L399)
 
 ---
 
 ## cmp_seq
 
 ```ante
-impl cmp_seq {_: Cmp t}: Cmp (Seq t)
+impl cmp_seq {_: Cmp t}: Cmp (Seq t mode)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L286)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L411)
 
 </details>
 

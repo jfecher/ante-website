@@ -1,7 +1,7 @@
 +++
 title = "Std.Sync.Mutex"
 categories = ["docs"]
-weight = 31
+weight = 32
 +++
 
 ```ante
@@ -25,7 +25,13 @@ type Mutex t =
     value: t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Mutex.an#L15)
+A mutual exclusion primitive that is useful for protecting data shared between threads. Can be created using `Mutex.of`.
+
+When locked (e.g. via `with_lock`) other threads trying to acquire the lock will block until the lock has been released by the original thread.
+
+If the thread that locked this mutex has aborted without releasing the lock, it may leave the mutex locked, potentially continuing to block other threads forever.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Mutex.an#L20)
 
 ---
 
@@ -39,7 +45,7 @@ type Mutex t =
 of (value: t): Mutex t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Mutex.an#L20)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Mutex.an#L25)
 
 ---
 
@@ -54,7 +60,7 @@ lock, returning the result of `f`.
 
 This may deadlock 
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Mutex.an#L29)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Mutex.an#L34)
 
 ---
 
@@ -71,7 +77,7 @@ This may deadlock
 impl drop_mutex {_: Drop t e}: Drop (Mutex t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Mutex.an#L39)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Sync/Mutex.an#L44)
 
 </details>
 

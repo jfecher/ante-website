@@ -1,7 +1,7 @@
 +++
 title = "Std.Throw"
 categories = ["docs"]
-weight = 33
+weight = 34
 +++
 
 ```ante

@@ -23,6 +23,7 @@ import Std.Collections.HashMap
 type HashMap k v (h = _) =
     hasher: Hash k h
     len: Usz
+    tombstones: Usz
     capacity: Usz
     entries: Ptr (Entry k v)
 ```
@@ -32,7 +33,7 @@ A linear-scan mutable HashMap using a resize factor of 2.0
 HashMaps store their Hash impl upon construction to ensure two HashMaps
 used for merging, equality, etc. use the same impl.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L14)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L16)
 
 ---
 
@@ -46,7 +47,7 @@ type Entry k v =
     tombstone: Bool
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L20)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L23)
 
 ---
 
@@ -62,7 +63,7 @@ len (m: ref HashMap k v): Usz
 
 Returns the length of this HashMap
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L27)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L30)
 
 ---
 
@@ -74,7 +75,7 @@ is_empty (m: ref HashMap k v): Bool
 
 Returns true if this HashMap is empty. Equivalent to `map.len () == 0`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L30)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L33)
 
 ---
 
@@ -87,7 +88,7 @@ empty () {hasher: Hash k h}: HashMap k v h
 Create a new, empty HashMap
 This will not allocate until the first entry is inserted.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L34)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L37)
 
 ---
 
@@ -99,7 +100,7 @@ of (stream: s) {_: Stream s (k, v) e} {_: Hash k h} {_: Eq k e} {_: Drop k d} {_
 
 Create a HashMap containing each `k, v` pair from the given stream.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L37)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L40)
 
 ---
 
@@ -109,7 +110,7 @@ Create a HashMap containing each `k, v` pair from the given stream.
 extend (map: mut HashMap k v) (stream: s) {_: Stream s (k, v) e} {_: Eq k e} {_: Drop k d} {_: Drop v d}: Unit can Panic, e, d, Mutate 'map
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L42)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L45)
 
 ---
 
@@ -119,7 +120,7 @@ extend (map: mut HashMap k v) (stream: s) {_: Stream s (k, v) e} {_: Eq k e} {_:
 clear (map: mut HashMap k v) {_: Drop k d} {_: Drop v d}: Unit can d, Mutate 'map
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L45)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L48)
 
 ---
 
@@ -129,7 +130,7 @@ clear (map: mut HashMap k v) {_: Drop k d} {_: Drop v d}: Unit can d, Mutate 'ma
 resize (map: mut HashMap k v) (new_capacity: Usz) {_: Eq k e}: Unit can Panic, e, Mutate 'map
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L56)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L60)
 
 ---
 
@@ -141,7 +142,7 @@ should_resize (map: ref HashMap k v): Bool
 
 Should we resize this map when pushing another element?
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L81)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L89)
 
 ---
 
@@ -154,7 +155,22 @@ insert (map: mut HashMap k v) (key: k) (value: v) {_: Eq k e} {_: Drop k d}: May
 Inserts a key-value pair into the map, removing any item that may previously
 have been associated with the same key and returning the removed value if there was one.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L119)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L134)
+
+---
+
+## insert_with
+
+```ante
+insert_with (map: mut HashMap k v) (key: k) (value: v) (update: once fn v [env] -> v can e) {_: Eq k e} {_: Drop k d} {_: Drop v d} {_: Drop env d}: Unit can Panic, e, d, Mutate 'map
+```
+
+If the given key is not in the map, insert `key, value`.
+Otherwise, update the old value with the given function.
+
+Runs in O(1) amortized time.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L153)
 
 ---
 
@@ -164,7 +180,7 @@ have been associated with the same key and returning the removed value if there 
 get_entry (map: ref 'm HashMap k v h) (key: ref k) {eq: Eq k e}: Maybe (ref 'm! Entry k v) can e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L132)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L165)
 
 ---
 
@@ -174,7 +190,7 @@ get_entry (map: ref 'm HashMap k v h) (key: ref k) {eq: Eq k e}: Maybe (ref 'm! 
 get (map: ref 'm HashMap k v) (key: ref k) {_: Eq k e}: ref 'm! v can Fail, e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L153)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L186)
 
 ---
 
@@ -184,7 +200,7 @@ get (map: ref 'm HashMap k v) (key: ref k) {_: Eq k e}: ref 'm! v can Fail, e
 contains (map: ref HashMap k v) (key: ref k) {_: Eq k e}: Bool can e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L158)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L191)
 
 ---
 
@@ -194,31 +210,55 @@ contains (map: ref HashMap k v) (key: ref k) {_: Eq k e}: Bool can e
 remove (map: mut HashMap k v) (key: ref k) {_: Eq k e} {_: Drop k d}: Maybe v can e, d, Mutate 'map
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L161)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L194)
 
 ---
 
 ## keys
 
 ```ante
-(keys: fn (ref 'm (HashMap k v)) -> (fn Unit [ref 'm (HashMap k v)] -> Unit can Emit (ref 'm k)) is pure) (m: ref 'm (HashMap k v))
+(keys: fn (ref 'm (HashMap k v)) -> (fn Unit [ref 'm (HashMap k v)] -> Unit can Emit (ref 'm! k)) is pure) (m: ref 'm (HashMap k v))
 ```
 
 Emit a reference to each key
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L213)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L247)
+
+---
+
+## key_copies
+
+```ante
+(key_copies: fn (ref 'm (HashMap k v)) {Copy k} -> (once fn Unit [(fn Unit [ref 'm (HashMap k v)] -> Unit can Emit (ref 'm! k)), ((Stream (fn Unit [ref 'm (HashMap k v)] -> Unit can Emit (ref 'm! k)) (ref 'm! k) pure (stream_fn (Drop (ref 'm (HashMap k v)) pure Unit))), ((fn (ref 'm! k) [Copy k] -> k is pure), (Drop (Copy k) pure Unit)))] -> Unit can Emit k) is pure) (m: ref 'm (HashMap k v)) {(_: Copy k)}
+```
+
+Emit a copy of each key in the map
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L255)
 
 ---
 
 ## values
 
 ```ante
-(values: fn (ref 'm (HashMap k v)) -> (fn Unit [ref 'm (HashMap k v)] -> Unit can Emit (ref 'm v)) is pure) (m: ref 'm (HashMap k v))
+(values: fn (ref 'm (HashMap k v)) -> (fn Unit [ref 'm (HashMap k v)] -> Unit can Emit (ref 'm! v)) is pure) (m: ref 'm (HashMap k v))
 ```
 
 Emit a reference to each value
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L221)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L259)
+
+---
+
+## value_copies
+
+```ante
+(value_copies: fn (ref 'm (HashMap k v)) {Copy v} -> (once fn Unit [(fn Unit [ref 'm (HashMap k v)] -> Unit can Emit (ref 'm! v)), ((Stream (fn Unit [ref 'm (HashMap k v)] -> Unit can Emit (ref 'm! v)) (ref 'm! v) pure (stream_fn (Drop (ref 'm (HashMap k v)) pure Unit))), ((fn (ref 'm! v) [Copy v] -> v is pure), (Drop (Copy v) pure Unit)))] -> Unit can Emit v) is pure) (m: ref 'm (HashMap k v)) {(_: Copy v)}
+```
+
+Emit a copy of each value in the map
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L267)
 
 ---
 
@@ -230,7 +270,7 @@ get_or_insert (m: mut 'm HashMap k v) (key: k) (default: v) {_: Eq k e} {_: Drop
 
 Return the existing value at `key`, or insert `default` and return it.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L229)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L271)
 
 ---
 
@@ -242,7 +282,7 @@ get_or_insert_with (m: mut 'm HashMap k v) (key: k) (mk: once fn Unit [env] -> v
 
 Same as `get_or_insert` but builds the default lazily.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L238)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L282)
 
 ---
 
@@ -254,7 +294,7 @@ retain (m: mut HashMap k v) (pred: fn (ref k) (mut v) [env] -> Bool) {_: Drop k 
 
 Remove every entry for which `pred key value` returns false.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L247)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L293)
 
 ---
 
@@ -267,7 +307,7 @@ merge (dst: mut HashMap k v h) (src: HashMap k v h) {_: Eq k e} {_: Drop k d} {_
 Insert every entry from `src` into `dst`, overwriting on conflict.
 Both maps must hash their keys with the same `Hash` impl.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L260)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L307)
 
 ---
 
@@ -284,7 +324,7 @@ Both maps must hash their keys with the same `Hash` impl.
 impl print_hashmap {_: Display k e} {_: Display v e}: Display (HashMap k v) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L173)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L207)
 
 ---
 
@@ -294,17 +334,17 @@ impl print_hashmap {_: Display k e} {_: Display v e}: Display (HashMap k v) e
 impl stream_map: Stream (HashMap k v) (k, v) pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L190)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L224)
 
 ---
 
 ## stream_ref_map
 
 ```ante
-impl stream_ref_map: Stream (ref 'm HashMap k v) (ref 'm k, ref 'm v) pure
+impl stream_ref_map: Stream (ref 'm HashMap k v) (ref 'm! k, ref 'm! v) pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L203)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L237)
 
 ---
 
@@ -314,7 +354,7 @@ impl stream_ref_map: Stream (ref 'm HashMap k v) (ref 'm k, ref 'm v) pure
 impl extract_hashmap {_: Eq k e}: Extract (ref 'm HashMap k v) (ref k) (ref 'm! v) Panic & e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L263)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L310)
 
 ---
 
@@ -324,7 +364,7 @@ impl extract_hashmap {_: Eq k e}: Extract (ref 'm HashMap k v) (ref k) (ref 'm! 
 impl insert_hashmap {_: Eq k e} {_: Drop k d} {_: Drop v d}: Insert (mut 'm HashMap k v) k v Panic & Mutate 'm & e & d
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L266)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L313)
 
 ---
 
@@ -334,7 +374,7 @@ impl insert_hashmap {_: Eq k e} {_: Drop k d} {_: Drop v d}: Insert (mut 'm Hash
 impl clone_hashmap {_: Clone k} {_: Clone v}: Clone (HashMap k v)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L271)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L318)
 
 ---
 
@@ -344,7 +384,7 @@ impl clone_hashmap {_: Clone k} {_: Clone v}: Clone (HashMap k v)
 impl drop_entry {_: Drop k d} {_: Drop v d}: Drop (Entry k v) d
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L285)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L332)
 
 ---
 
@@ -354,7 +394,7 @@ impl drop_entry {_: Drop k d} {_: Drop v d}: Drop (Entry k v) d
 impl drop_hashmap {_: Drop k d} {_: Drop v d}: Drop (HashMap k v h) d
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L288)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L335)
 
 ---
 
@@ -364,7 +404,7 @@ impl drop_hashmap {_: Drop k d} {_: Drop v d}: Drop (HashMap k v h) d
 impl eq_hashmap {_: Eq k e} {_: Eq v e}: Eq (HashMap k v) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L298)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashMap.an#L345)
 
 </details>
 

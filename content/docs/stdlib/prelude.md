@@ -102,7 +102,7 @@ type String =
     offset: U32
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L17)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L19)
 
 ---
 
@@ -204,7 +204,7 @@ trait TryCast a b (e: effect) =
 
 Represents a failable type cast from a to b
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L227)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L226)
 
 ---
 
@@ -369,7 +369,7 @@ trait Display t (e: effect) =
     print: fn (ref t) -> Unit can Print, e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L43)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L49)
 
 ---
 
@@ -664,7 +664,58 @@ abort_on_panic (f: a can Panic, e): a can e
 ignore (_x: a) {_: Drop a e}: Unit can e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Prelude.an#L265)
+Explicitly ignore the argument.
+This is the same as calling `drop` on it but communicates intent better.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Prelude.an#L267)
+
+---
+
+## assert
+
+```ante
+assert (cond: Bool): Unit can Panic
+```
+
+Panics if `cond` is false
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Prelude.an#L277)
+
+---
+
+## assert_eq
+
+```ante
+assert_eq (a: ref t) (b: ref t) {_: Display t e1} {_: Eq t e2}: Unit can Panic, e1, e2
+```
+
+Panics if `a != b`
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Prelude.an#L282)
+
+---
+
+## assert_ne
+
+```ante
+assert_ne (a: ref t) (b: ref t) {_: Display t e1} {_: Eq t e2}: Unit can Panic, e1, e2
+```
+
+Panics if `a == b`
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Prelude.an#L287)
+
+---
+
+## display
+
+```ante
+display (x: ref t) {_: Display t e}: String can e
+```
+
+Format the argument into a String
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Prelude.an#L292)
 
 ---
 
@@ -704,21 +755,6 @@ on_fail (f: a can Fail, e) (default: once fn Unit [env] -> a can e) {_: Drop env
 
 ---
 
-## assert
-
-Defined in [`Std.Fail`](../fail/)
-
-```ante
-assert (cond: Bool): Unit can Fail
-```
-
-Fails if `cond` is false
-Note that this is the inverse of `fail_if`
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L16)
-
----
-
 ## fail_if
 
 Defined in [`Std.Fail`](../fail/)
@@ -728,9 +764,8 @@ fail_if (cond: Bool): Unit can Fail
 ```
 
 Fails if `cond` is true
-Note that this is the inverse of `assert`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L21)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L15)
 
 ---
 
@@ -745,7 +780,7 @@ panic_on_fail (f: a can Fail, e): a can Panic, e
 Asserts the operation cannot fail.
 Panics at runtime if it does.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L26)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L20)
 
 ---
 
@@ -761,7 +796,7 @@ Similar to panic_on_fail but aborts the entire process instead of panicking.
 Generally this should be avoided when possible unless you can guarantee a
 panic will not occur and cannot have the Panic effect in a function.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L32)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L26)
 
 ---
 
@@ -775,7 +810,7 @@ or_panic (f: a can Fail, e) (message: String): a can Panic, e
 
 Panics on failure with the given error message
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L39)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Fail.an#L33)
 
 ---
 
@@ -874,7 +909,7 @@ print_to_sink (sink: fn (Ptr Char) Usz [env] -> Unit can Fs) {_: Drop env e} (f:
 Forwards each printed string to the given function expecting a string pointer
 and the length in bytes of that string pointer.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L16)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L17)
 
 ---
 
@@ -888,7 +923,7 @@ print_to_stdout (f: a can Print, e): a can Fs, e
 
 Handles `Print` by piping to stdout
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L26)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L27)
 
 ---
 
@@ -902,7 +937,7 @@ print_to_stderr (f: a can Print, e): a can Fs, e
 
 Handles `Print` by piping to stderr
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L30)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L31)
 
 ---
 
@@ -911,16 +946,16 @@ Handles `Print` by piping to stderr
 Defined in [`Std.Print`](../print/)
 
 ```ante
-dbg (s: String): Unit
+dbg (x: ref t) {_: Display t e}: Unit can e
 ```
 
-Display the given String to stderr without using any effects.
+Display the given parameter to stderr without using any effects.
 
 This function is intended for debugging purposes. Because it
 appears pure to the compiler, there is no guarantee it won't be
 optimized out of the program.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L38)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L39)
 
 ---
 
@@ -932,7 +967,7 @@ Defined in [`Std.Print`](../print/)
 (println: fn (ref 'x t) {Display t e} -> Unit can Print, e) (x: ref 'x t) {(_: Display t e)}
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L46)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L52)
 
 ---
 
@@ -957,7 +992,7 @@ E.g. `iter (iota 5) print` will print `01234`
 Defined in [`Std.Stream`](../stream/)
 
 ```ante
-for (stream: s) {_: Stream s a e} (f: fn a [env] -> Unit can Loop, e) {_: Drop env e}: Unit can e
+for (stream: s) {_: Stream s a e} (f: fn a [env] -> r can Loop, e) {_: Drop env e} {_: Drop r e}: Unit can e
 ```
 
 Consumes the given stream, applying `f` to each element, with
@@ -980,7 +1015,7 @@ for i in iota 5 do
 Defined in [`Std.Stream`](../stream/)
 
 ```ante
-while (condition: fn Unit [c] -> Bool can e) {_: Drop c e} (body: fn Unit [b] -> Unit can Loop, e) {_: Drop b e}: Unit can e
+while (condition: fn Unit [c] -> Bool can e) {_: Drop c e} (body: fn Unit [b] -> r can Loop, e) {_: Drop b e} {_: Drop r e}: Unit can e
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L76)
@@ -999,7 +1034,7 @@ Applies `f` to each element from the stream, re-emitting each result.
 
 Given `a1, a2, .., aN`, emit `f a1, f a2, .., f aN`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L88)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L86)
 
 ---
 
@@ -1015,7 +1050,7 @@ Re-emits only the elements from the original stream for which `f elem` is true
 
 E.g. `filter (iota 5) (_ > 2)` will emit `3` and `4`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L97)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L95)
 
 ---
 
@@ -1032,7 +1067,7 @@ Given `a1, a2, .., aN` and an initial value `initial`, return `(f (.. (f (f init
 Unlike `foldr`, `foldl` is tail-resumptive and thus more efficient. If `f` is commutative, prefer
 `foldl` over `foldr`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L127)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L125)
 
 ---
 
@@ -1661,7 +1696,7 @@ Defined in [`Std.Array`](../array/)
 impl extract_array: Extract (ref 'a Array n t) Usz (ref 'a t) Panic
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L41)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L39)
 
 ---
 
@@ -1673,7 +1708,7 @@ Defined in [`Std.Array`](../array/)
 impl insert_array: Insert (mut 'a Array n t) Usz t Panic & Mutate 'a
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L44)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L42)
 
 ---
 
@@ -1685,7 +1720,7 @@ Defined in [`Std.Array`](../array/)
 impl copy_array {_: Copy t}: Copy (Array n t)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L47)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L45)
 
 ---
 
@@ -1697,7 +1732,7 @@ Defined in [`Std.Array`](../array/)
 impl drop_array {_: Drop t e}: Drop (Array n t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L50)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L48)
 
 ---
 
@@ -1709,7 +1744,7 @@ Defined in [`Std.Array`](../array/)
 impl cmp_array {_: Cmp t}: Cmp (Array n t)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L55)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L53)
 
 ---
 
@@ -1721,7 +1756,7 @@ Defined in [`Std.Array`](../array/)
 impl print_array {_: Display t e}: Display (Array n t) Panic & e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L64)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Array.an#L62)
 
 ---
 
@@ -1733,7 +1768,7 @@ Defined in [`Std.C`](../c/)
 impl copy_clock: Copy Clock
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L93)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L103)
 
 ---
 
@@ -2981,7 +3016,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u8_string: Cast U8 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L192)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L191)
 
 ---
 
@@ -2993,7 +3028,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u16_string: Cast U16 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L193)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L192)
 
 ---
 
@@ -3005,7 +3040,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u32_string: Cast U32 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L194)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L193)
 
 ---
 
@@ -3017,7 +3052,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u64_string: Cast U64 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L195)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L194)
 
 ---
 
@@ -3029,7 +3064,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_usz_string: Cast Usz String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L196)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L195)
 
 ---
 
@@ -3041,7 +3076,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i8_string: Cast I8 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L197)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L196)
 
 ---
 
@@ -3053,7 +3088,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i16_string: Cast I16 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L198)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L197)
 
 ---
 
@@ -3065,7 +3100,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i32_string: Cast I32 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L199)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L198)
 
 ---
 
@@ -3077,7 +3112,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i64_string: Cast I64 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L200)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L199)
 
 ---
 
@@ -3089,7 +3124,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_isz_string: Cast Isz String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L201)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L200)
 
 ---
 
@@ -3101,7 +3136,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_char_string: Cast Char String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L203)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L202)
 
 ---
 
@@ -3113,7 +3148,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_bool_string: Cast Bool String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L209)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L208)
 
 ---
 
@@ -3125,7 +3160,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_string: Cast F32 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L220)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L219)
 
 ---
 
@@ -3137,7 +3172,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_string: Cast F64 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L223)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L222)
 
 ---
 
@@ -3149,7 +3184,7 @@ Defined in [`Std.Cast`](../cast/)
 impl try_cast_from_cast {_: Cast a b e}: TryCast a b e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L230)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L229)
 
 ---
 
@@ -3161,7 +3196,7 @@ Defined in [`Std.Cast`](../cast/)
 impl try_cast_i64_u64: TryCast I64 U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L233)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L232)
 
 ---
 
@@ -3173,7 +3208,7 @@ Defined in [`Std.Cast`](../cast/)
 impl try_cast_u64: TryCast U64 I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L238)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L237)
 
 ---
 
@@ -3185,7 +3220,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl print_vec {p: Display t e}: Display (Vec t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L318)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L329)
 
 ---
 
@@ -3197,7 +3232,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl extract_vec: Extract (ref 'v Vec t) Usz (ref 'v! t) Panic
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L328)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L339)
 
 ---
 
@@ -3214,7 +3249,7 @@ insert will insert into a slot, moving the previous element and each
 element after to the right. This `Insert` implementation will instead
 directly mutate the element at the given index to the new element.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L338)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L349)
 
 ---
 
@@ -3226,7 +3261,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl stream_vec: Stream (Vec a) a pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L343)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L354)
 
 ---
 
@@ -3235,10 +3270,10 @@ impl stream_vec: Stream (Vec a) a pure
 Defined in [`Std.Collections.Vec`](../vec/)
 
 ```ante
-impl stream_ref_vec: Stream (ref Vec a) (ref a) pure
+impl stream_ref_vec: Stream (ref 'v Vec a) (ref 'v! a) pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L353)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L364)
 
 ---
 
@@ -3250,7 +3285,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl clone_vec {_: Clone t}: Clone (Vec t)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L358)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L369)
 
 ---
 
@@ -3262,7 +3297,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl drop_vec {_: Drop t e}: Drop (Vec t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L368)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L379)
 
 ---
 
@@ -3274,7 +3309,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl eq_vec {_: Eq t e}: Eq (Vec t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L376)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L387)
 
 ---
 
@@ -3286,7 +3321,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl cmp_vec {_: Cmp t}: Cmp (Vec t)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L388)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L399)
 
 ---
 
@@ -4901,7 +4936,7 @@ Defined in [`Std.Print`](../print/)
 impl print_i8: Display I8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L50)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L56)
 
 ---
 
@@ -4913,7 +4948,7 @@ Defined in [`Std.Print`](../print/)
 impl print_i16: Display I16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L52)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L58)
 
 ---
 
@@ -4925,7 +4960,7 @@ Defined in [`Std.Print`](../print/)
 impl print_i32: Display I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L54)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L60)
 
 ---
 
@@ -4937,7 +4972,7 @@ Defined in [`Std.Print`](../print/)
 impl print_i64: Display I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L56)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L62)
 
 ---
 
@@ -4949,7 +4984,7 @@ Defined in [`Std.Print`](../print/)
 impl print_u8: Display U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L59)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L65)
 
 ---
 
@@ -4961,7 +4996,7 @@ Defined in [`Std.Print`](../print/)
 impl print_u16: Display U16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L61)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L67)
 
 ---
 
@@ -4973,7 +5008,7 @@ Defined in [`Std.Print`](../print/)
 impl print_u32: Display U32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L63)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L69)
 
 ---
 
@@ -4985,7 +5020,7 @@ Defined in [`Std.Print`](../print/)
 impl print_u64: Display U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L65)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L71)
 
 ---
 
@@ -4997,7 +5032,7 @@ Defined in [`Std.Print`](../print/)
 impl print_usz: Display Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L67)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L73)
 
 ---
 
@@ -5009,7 +5044,7 @@ Defined in [`Std.Print`](../print/)
 impl print_isz: Display Isz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L71)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L77)
 
 ---
 
@@ -5021,7 +5056,7 @@ Defined in [`Std.Print`](../print/)
 impl print_char: Display Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L74)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L80)
 
 ---
 
@@ -5033,7 +5068,7 @@ Defined in [`Std.Print`](../print/)
 impl print_f64: Display F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L77)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L83)
 
 ---
 
@@ -5045,7 +5080,7 @@ Defined in [`Std.Print`](../print/)
 impl print_f32: Display F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L79)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L85)
 
 ---
 
@@ -5057,7 +5092,7 @@ Defined in [`Std.Print`](../print/)
 impl print_pair {_: Display a e} {_: Display b e}: Display (a, b) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L82)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L88)
 
 ---
 
@@ -5069,7 +5104,7 @@ Defined in [`Std.Print`](../print/)
 impl print_string: Display String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L89)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L95)
 
 ---
 
@@ -5081,7 +5116,7 @@ Defined in [`Std.Print`](../print/)
 impl print_maybe {_: Display a e}: Display (Maybe a) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L92)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L98)
 
 ---
 
@@ -5093,7 +5128,7 @@ Defined in [`Std.Print`](../print/)
 impl print_bool: Display Bool pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L101)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L107)
 
 ---
 
@@ -5105,7 +5140,7 @@ Defined in [`Std.Print`](../print/)
 impl print_ref {_: Display a e}: Display (ref a) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L106)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L112)
 
 ---
 
@@ -5255,7 +5290,7 @@ Defined in [`Std.String`](../string/)
 impl eq_string: Eq String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L98)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L101)
 
 ---
 
@@ -5267,7 +5302,7 @@ Defined in [`Std.String`](../string/)
 impl cmp_string: Cmp String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L414)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L525)
 
 ---
 
@@ -5279,7 +5314,7 @@ Defined in [`Std.String`](../string/)
 impl append_string: Append String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L421)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L532)
 
 ---
 
@@ -5291,7 +5326,7 @@ Defined in [`Std.String`](../string/)
 impl clone_string: Clone String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L436)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L547)
 
 ---
 
@@ -5303,7 +5338,7 @@ Defined in [`Std.String`](../string/)
 impl drop_string: Drop String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L442)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L553)
 
 ---
 

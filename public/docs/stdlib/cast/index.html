@@ -3539,6 +3539,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/maybeatomic/">Std.Sync.MaybeAtomic</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/mutex/">Std.Sync.Mutex</a>
             
         </li>
@@ -3604,7 +3610,7 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">trait</span> <span class="kt">TryCast</span> <span class="n">a</span> <span class="n">b</span> <span class="p">(</span><span class="n">e</span><span class="o">:</span> <span class="k">effect</span><span class="p">)</span> <span class="ow">=</span>
     <span class="n">try_cast</span><span class="o">:</span> <span class="k">fn</span> <span class="n">a</span> <span class="ow">-&gt;</span> <span class="n">b</span> <span class="k">can</span> <span class="kt">Fail</span><span class="p">,</span> <span class="n">e</span>
 </code></pre></div><p>Represents a failable type cast from a to b</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L227">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L226">source</a></p>
 <hr>
 <h1 id="implicits">Implicits</h1>
 <hr>
@@ -4024,71 +4030,71 @@
 <hr>
 <h2 id="cast_u8_string">cast_u8_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_u8_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">U8</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L192">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L191">source</a></p>
 <hr>
 <h2 id="cast_u16_string">cast_u16_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_u16_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">U16</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L193">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L192">source</a></p>
 <hr>
 <h2 id="cast_u32_string">cast_u32_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_u32_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">U32</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L194">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L193">source</a></p>
 <hr>
 <h2 id="cast_u64_string">cast_u64_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_u64_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">U64</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L195">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L194">source</a></p>
 <hr>
 <h2 id="cast_usz_string">cast_usz_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_usz_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">Usz</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L196">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L195">source</a></p>
 <hr>
 <h2 id="cast_i8_string">cast_i8_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_i8_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">I8</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L197">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L196">source</a></p>
 <hr>
 <h2 id="cast_i16_string">cast_i16_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_i16_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">I16</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L198">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L197">source</a></p>
 <hr>
 <h2 id="cast_i32_string">cast_i32_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_i32_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">I32</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L199">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L198">source</a></p>
 <hr>
 <h2 id="cast_i64_string">cast_i64_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_i64_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">I64</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L200">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L199">source</a></p>
 <hr>
 <h2 id="cast_isz_string">cast_isz_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_isz_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">Isz</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L201">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L200">source</a></p>
 <hr>
 <h2 id="cast_char_string">cast_char_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_char_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">Char</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L203">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L202">source</a></p>
 <hr>
 <h2 id="cast_bool_string">cast_bool_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_bool_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">Bool</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L209">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L208">source</a></p>
 <hr>
 <h2 id="cast_f32_string">cast_f32_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_f32_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">F32</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L220">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L219">source</a></p>
 <hr>
 <h2 id="cast_f64_string">cast_f64_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cast_f64_string</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">F64</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L223">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L222">source</a></p>
 <hr>
 <h2 id="try_cast_from_cast">try_cast_from_cast</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_from_cast</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Cast</span> <span class="n">a</span> <span class="n">b</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="n">a</span> <span class="n">b</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L230">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L229">source</a></p>
 <hr>
 <h2 id="try_cast_i64_u64">try_cast_i64_u64</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_i64_u64</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">I64</span> <span class="kt">U64</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L233">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L232">source</a></p>
 <hr>
 <h2 id="try_cast_u64">try_cast_u64</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_u64</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">U64</span> <span class="kt">I64</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L238">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L237">source</a></p>
 </details>
 
                         </div>

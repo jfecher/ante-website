@@ -28,6 +28,24 @@ type File =
 
 ---
 
+## FileMode
+
+```ante
+type FileMode =
+    | Read
+    | Write
+    | Append
+    | ReadWrite
+    | ReadBinary
+    | WriteBinary
+    | AppendBinary
+    | ReadWriteBinary
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L10)
+
+---
+
 # Functions
 
 ---
@@ -35,15 +53,15 @@ type File =
 ## open
 
 ```ante
-open (path: String) (mode: String): File can Fs, Fail
+open (path: String) (mode: FileMode): File can Fs, Fail
 ```
 
-Open the file at `path` with the given `fopen` mode.
+Open the file at `path` with the given `FileMode`.
 Fails if it cannot be opened.
 
-This function is temporary, mode will eventually become a union, and `path` a proper path type.
+`path` will eventually become a proper path type.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L14)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L39)
 
 ---
 
@@ -53,7 +71,7 @@ This function is temporary, mode will eventually become a union, and `path` a pr
 close (file: File): Unit can Fs
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L23)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L47)
 
 ---
 
@@ -65,7 +83,7 @@ eof (f: ref File): Bool can Fs
 
 Convenience function for using feof with better types
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L31)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L55)
 
 ---
 
@@ -75,7 +93,7 @@ Convenience function for using feof with better types
 write (f: mut File) (text: String): Unit can Fs
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L34)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L58)
 
 ---
 
@@ -87,7 +105,7 @@ print_to_file (file: ref File) (f: a can Print, e): a can Fs, e
 
 Handles `Print` by writing everything printed to `file`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L39)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L63)
 
 ---
 
@@ -100,7 +118,7 @@ next_char (f: ref File): Char can Fs, Fail
 Read the next character.
 Fails if at the end of the file or on a read error.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L44)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L68)
 
 ---
 
@@ -110,7 +128,7 @@ Fails if at the end of the file or on a read error.
 next_line (f: mut File): String can Fs
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L49)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L73)
 
 ---
 
@@ -121,25 +139,47 @@ next_line (f: mut File): String can Fs
 <details>
 <summary>Show Implicits</summary>
 
+## copy_filemode
+
+```ante
+impl copy_filemode: Copy FileMode
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L20)
+
+---
+
 ## drop_file
 
 ```ante
 impl drop_file: Drop File Fs
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L26)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L50)
 
 ---
 
 ## stream_file
 
 ```ante
-impl stream_file: Stream (mut File) String Fs
+impl stream_file: Stream File String Fs
+```
+
+Consumes the file, emitting each line. The file is closed when the stream ends.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L99)
+
+---
+
+## stream_file_mut
+
+```ante
+impl stream_file_mut: Stream (mut File) String Fs
 ```
 
 Streaming a File emits each line
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L75)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L103)
 
 </details>
 

@@ -132,13 +132,23 @@ null (): Ptr a
 
 ---
 
+## dangling
+
+```ante
+dangling (): Ptr a
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L34)
+
+---
+
 ## forget
 
 ```ante
 forget (x: a): Unit
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L34)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L36)
 
 ---
 
@@ -148,7 +158,7 @@ forget (x: a): Unit
 transmute (x: a): b
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L37)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L39)
 
 ---
 

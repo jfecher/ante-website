@@ -246,7 +246,7 @@ Streams elements in an unspecified order
 ## stream_ref_heap
 
 ```ante
-impl stream_ref_heap: Stream (ref MaxHeap a) (ref a) pure
+impl stream_ref_heap: Stream (ref 'h MaxHeap a) (ref 'h.data! a) pure
 ```
 
 Streams elements in an unspecified order
