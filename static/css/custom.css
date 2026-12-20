@@ -251,3 +251,703 @@ details {
 .sidebar-pages > li.current > a {
     font-weight: bold;
 }
+
+/* Search across the standard library docs */
+.stdlib-search {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto 28px;
+    font-size: 15px;
+}
+
+.stdlib-search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    height: 48px;
+    background-color: rgb(33, 33, 33);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.stdlib-search-box:focus-within {
+    background-color: rgb(38, 38, 38);
+    border-color: var(--primary-accent);
+    box-shadow: 0 0 0 3px var(--form-shadow), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.stdlib-search-box > i {
+    color: #888;
+}
+
+.stdlib-search-box:focus-within > i {
+    color: var(--primary-accent);
+}
+
+.stdlib-search-box input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    color: #eee;
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 14px;
+    background: transparent;
+    border: none;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.stdlib-search-box input::placeholder {
+    color: #777;
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+}
+
+.stdlib-search-box input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+.stdlib-search kbd {
+    padding: 2px 7px;
+    color: #999;
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.stdlib-search-box:focus-within kbd {
+    display: none;
+}
+
+.stdlib-search-panel {
+    position: absolute;
+    top: 56px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    max-height: min(70vh, 560px);
+    overflow-y: auto;
+    padding: 6px;
+    background-color: rgb(28, 28, 28);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+}
+
+.stdlib-search-heading,
+.stdlib-search-note {
+    padding: 10px 12px;
+    color: #999;
+    font-size: 13px;
+}
+
+.stdlib-search-note {
+    padding: 18px 12px;
+    color: #bbb;
+}
+
+.stdlib-search-panel code {
+    padding: 0;
+    color: #ddd;
+    font-size: 13px;
+    background: none;
+}
+
+.stdlib-search-result {
+    display: block;
+    padding: 9px 12px;
+    color: #ddd;
+    border-radius: 9px;
+    border-left: 2px solid transparent;
+}
+
+.stdlib-search-result:hover,
+.stdlib-search-result:focus {
+    color: #ddd;
+    text-decoration: none;
+}
+
+.stdlib-search-result.active {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-left-color: var(--primary-accent);
+}
+
+.stdlib-search-title {
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+}
+
+.stdlib-search-kind {
+    flex: none;
+    width: 62px;
+    margin-right: 10px;
+    padding: 1px 0;
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-transform: uppercase;
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 4px;
+}
+
+.stdlib-search-kind.kind-function,
+.stdlib-search-kind.kind-method,
+.stdlib-search-kind.kind-operation {
+    color: #e88c8c;
+    background-color: rgba(218, 77, 77, 0.16);
+}
+
+.stdlib-search-kind.kind-type,
+.stdlib-search-kind.kind-variant {
+    color: #8cc4e8;
+    background-color: rgba(77, 160, 218, 0.16);
+}
+
+.stdlib-search-kind.kind-trait,
+.stdlib-search-kind.kind-effect {
+    color: #d6c27a;
+    background-color: rgba(214, 184, 77, 0.16);
+}
+
+.stdlib-search-parent {
+    color: #999;
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+.stdlib-search-name {
+    color: #fff;
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.stdlib-search-name mark {
+    padding: 0;
+    color: var(--primary-accent);
+    background: none;
+}
+
+.stdlib-search-module {
+    flex: 1;
+    margin-left: 12px;
+    overflow: hidden;
+    color: #888;
+    font-size: 12px;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stdlib-search-signature,
+.stdlib-search-doc {
+    display: block;
+    margin: 3px 0 0 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stdlib-search-panel code.stdlib-search-signature {
+    color: #b8b8b8;
+    font-size: 12.5px;
+}
+
+.stdlib-search-doc {
+    color: #888;
+    font-size: 13px;
+}
+
+.stdlib-search-examples {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 0 6px 6px;
+}
+
+.stdlib-search-example {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 12px;
+    color: #888;
+    font-size: 12px;
+    text-align: left;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
+    border-radius: 9px;
+}
+
+.stdlib-search-example:hover,
+.stdlib-search-example:focus {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+    outline: none;
+}
+
+.stdlib-search-footer {
+    position: sticky;
+    bottom: -6px;
+    margin: 6px -6px -6px;
+    padding: 8px 14px;
+    color: #777;
+    font-size: 12px;
+    background-color: rgb(24, 24, 24);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stdlib-search-footer kbd {
+    margin-left: 8px;
+}
+
+.stdlib-search-footer kbd:first-child {
+    margin-left: 0;
+}
+
+@media (max-width: 600px) {
+    .stdlib-search-module {
+        display: none;
+    }
+
+    .stdlib-search-signature,
+    .stdlib-search-doc {
+        margin-left: 0;
+    }
+
+    .stdlib-search-examples {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stdlib-search-box {
+        transition: none;
+    }
+}
+
+/* The playground, where Ante is edited and run in the browser */
+.playground {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 20px 24px 28px;
+}
+
+.playground-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.playground-title {
+    margin: 0 14px 0 4px;
+    color: #eee;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.playground-button,
+.playground-select select {
+    height: 38px;
+    padding: 0 14px;
+    color: #ddd;
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 36px;
+    background-color: rgb(33, 33, 33);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.playground-button:hover,
+.playground-select select:hover {
+    background-color: rgb(42, 42, 42);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.playground-button:focus-visible,
+.playground-select select:focus-visible {
+    border-color: var(--primary-accent);
+    box-shadow: 0 0 0 3px var(--form-shadow);
+    outline: none;
+}
+
+.playground-button[hidden] {
+    display: none;
+}
+
+.playground-button i {
+    margin-right: 6px;
+    font-size: 12px;
+}
+
+.playground-run {
+    color: #fff;
+    background-color: var(--primary-accent);
+    border-color: var(--primary-accent);
+}
+
+.playground-run:hover {
+    background-color: var(--link-hover-bg);
+    border-color: var(--link-hover-bg);
+}
+
+.playground-run:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.playground-run kbd {
+    margin-left: 8px;
+    padding: 2px 6px;
+    color: #fff;
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    background-color: rgba(0, 0, 0, 0.22);
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.playground-stop {
+    color: #ffb3b3;
+    border-color: rgba(218, 77, 77, 0.6);
+}
+
+.playground-select {
+    position: relative;
+    margin: 0;
+}
+
+.playground-select select {
+    padding-right: 32px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.playground-select i {
+    position: absolute;
+    top: 12px;
+    right: 13px;
+    color: #999;
+    pointer-events: none;
+}
+
+.playground-status {
+    margin-left: auto;
+    padding-right: 4px;
+    color: #999;
+    font-size: 13px;
+}
+
+.playground-status::before {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    background-color: #666;
+    border-radius: 50%;
+    content: "";
+}
+
+.playground-status-ok::before { background-color: #39C6A6; }
+.playground-status-warning::before { background-color: #FFB347; }
+.playground-status-error::before { background-color: #FF3333; }
+.playground-status-error { color: #ff9c9c; }
+
+.playground-panes {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 14px;
+    height: calc(100vh - 190px);
+    min-height: 460px;
+}
+
+.playground-panel {
+    min-height: 0;
+    margin: 0;
+    background-color: rgb(24, 24, 24);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.playground-editor:focus-within {
+    border-color: rgba(218, 77, 77, 0.55);
+}
+
+.playground-editor .cm-editor {
+    height: 100%;
+}
+
+.playground-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    min-height: 0;
+}
+
+.playground-side .playground-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.playground-output {
+    flex: 3 1 0;
+}
+
+.playground-problems {
+    flex: 2 1 0;
+}
+
+.playground-problems[hidden] {
+    display: none;
+}
+
+.playground-panel > header {
+    display: flex;
+    flex: none;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    color: #999;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.playground-run-state {
+    color: #777;
+    letter-spacing: 0;
+    text-align: right;
+    text-transform: none;
+}
+
+.playground-progress {
+    flex: none;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.playground-progress > div {
+    width: 0;
+    height: 100%;
+    background-color: var(--primary-accent);
+    transition: width 0.2s;
+}
+
+.playground pre {
+    margin: 0;
+    color: #E6E1FF;
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+#playground-output {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 14px 16px;
+    overflow: auto;
+    outline: none;
+}
+
+.playground-stderr { color: #ff9c9c; }
+
+.playground-note,
+.playground-hint {
+    color: #888;
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+    font-style: italic;
+}
+
+#playground-problem-list {
+    flex: 1 1 0;
+    min-height: 0;
+    margin: 0;
+    padding: 6px 0;
+    list-style: none;
+    overflow: auto;
+}
+
+.playground-problem {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 16px 7px 13px;
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.45;
+    border-left: 3px solid transparent;
+}
+
+.playground-problem-error { border-left-color: #FF3333; }
+.playground-problem-warning { border-left-color: #FFB347; }
+.playground-problem-note { border-left-color: #4DA3FF; }
+
+.playground-problem-place {
+    flex: none;
+    min-width: 44px;
+    padding: 1px 6px;
+    color: #bbb;
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0.07);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.playground-problem-place:hover,
+.playground-problem-place:focus-visible {
+    color: #fff;
+    background-color: rgba(218, 77, 77, 0.35);
+    outline: none;
+}
+
+.playground-problem pre {
+    font-size: 12px;
+}
+
+.playground-problem-fix {
+    display: block;
+    margin-top: 6px;
+    padding: 2px 9px;
+    color: #fff;
+    font-size: 12px;
+    background-color: rgba(218, 77, 77, 0.45);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.playground-problem-fix:hover,
+.playground-problem-fix:focus-visible {
+    background-color: rgba(218, 77, 77, 0.75);
+    outline: none;
+}
+
+/* What the editor shows about a name: beside a completion, and on hovering over one */
+.playground-card {
+    max-width: min(520px, 92vw);
+    padding: 8px 12px;
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.playground .playground-card-type {
+    margin: 0;
+    padding: 0;
+    color: #E6E1FF;
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: none;
+    border: none;
+}
+
+.playground-card-docs {
+    margin-top: 6px;
+    color: #bbb;
+    white-space: pre-wrap;
+}
+
+.playground-card-from {
+    margin-top: 6px;
+    color: #8d8d8d;
+    font-size: 12px;
+}
+
+.playground-card-link {
+    margin-left: 10px;
+    padding: 0;
+    color: #ff8f8f;
+    font: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.playground-card-from > button.playground-card-link {
+    margin-left: 0;
+}
+
+.playground-card-link:hover,
+.playground-card-link:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+    outline: none;
+}
+
+.playground-noscript {
+    margin-top: 16px;
+    color: #ccc;
+}
+
+@media (max-width: 900px) {
+    .playground {
+        padding: 14px 12px 20px;
+    }
+
+    .playground-panes {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+    }
+
+    .playground-editor {
+        height: 55vh;
+        min-height: 320px;
+    }
+
+    .playground-output {
+        flex: none;
+        height: 260px;
+    }
+
+    .playground-problems {
+        flex: none;
+        max-height: 260px;
+    }
+
+    .playground-title {
+        width: 100%;
+    }
+
+    .playground-run kbd {
+        display: none;
+    }
+
+    .playground-status {
+        width: 100%;
+        margin-left: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .playground-button,
+    .playground-select select,
+    .playground-progress > div {
+        transition: none;
+    }
+}

@@ -8,6 +8,36 @@
     <language>en-us</language>
     <lastBuildDate>Mon, 19 Oct 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://antelang.org/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Std.Array</title>
+      <link>https://antelang.org/docs/stdlib/array/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/array/</guid>
+      <description>import Std.Array Source
+ Functions  array_len array_len (_array: ref Array n t): Usz source
+ array_get_unchecked array_get_unchecked (array: ref Array n t) (i: Usz): ref t Unsafe get without bounds-checking
+source
+ array_set_unchecked array_set_unchecked (array: mut Array n t) (i: Usz) (v: t): Unit can Mutate &amp;#39;array Unsafe set without bounds-checking
+source
+ array_get array_get (array: ref Array n t) (index: Usz): ref t can Panic source
+ array_set array_set (array: mut Array n t) (index: Usz) elem: Unit can Panic, Mutate &amp;#39;array source</description>
+    </item>
+    
+    <item>
+      <title>Std.Bitwise</title>
+      <link>https://antelang.org/docs/stdlib/bitwise/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/bitwise/</guid>
+      <description>import Std.Bitwise Source
+ Traits  Bitwise trait Bitwise t = band: fn t t -&amp;gt; t bor: fn t t -&amp;gt; t bxor: fn t t -&amp;gt; t shl: fn t t -&amp;gt; t shr: fn t t -&amp;gt; t source
+ Implicits   Show Implicits bitwise_i8 impl bitwise_i8: Bitwise I8 source
+ bitwise_i16 impl bitwise_i16: Bitwise I16 source
+ bitwise_i32 impl bitwise_i32: Bitwise I32 source
+ bitwise_i64 impl bitwise_i64: Bitwise I64 source</description>
+    </item>
+    
+    <item>
       <title>Std.C</title>
       <link>https://antelang.org/docs/stdlib/c/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -16,10 +46,25 @@
       <description>import Std.C Source
  Types  String type String = ptr: Ptr Char A C string is a pointer to a null-terminated character array. This is meant to be used qualified as C.String
 source
- String.new String.new (s: Std.Prelude.String): String Copy a prelude string, append a &amp;lsquo;\0&amp;rsquo;, and return it as a new C.String
-source
  VoidPtr type VoidPtr = Ptr U8 A convenience type for translating C APIs
-source</description>
+source
+ File type File = f: Ptr Unit source
+ FilePos type FilePos = f: Ptr Unit source
+ Functions  from_string from_string (s: Std.</description>
+    </item>
+    
+    <item>
+      <title>Std.Cast</title>
+      <link>https://antelang.org/docs/stdlib/cast/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/cast/</guid>
+      <description>import Std.Cast Source
+ Traits  Cast trait Cast a b (e: effect) = cast: fn a -&amp;gt; b can e A type conversion from a to b
+source
+ TryCast trait TryCast a b (e: effect) = try_cast: fn a -&amp;gt; b can Fail, e Represents a failable type cast from a to b
+source
+ Implicits   Show Implicits cast_same impl cast_same: Cast a a pure source</description>
     </item>
     
     <item>
@@ -40,6 +85,126 @@ source</description>
     </item>
     
     <item>
+      <title>Std.Collections.Deque</title>
+      <link>https://antelang.org/docs/stdlib/deque/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/deque/</guid>
+      <description>import Std.Collections.Deque Source
+ Types  Deque type Deque t = data: Ptr t head: Usz len: Usz cap: Usz A double-ended queue implemented as a growable ring buffer. Pushing and popping from either end is O(1) amortized.
+source
+ Functions  empty (empty: fn Unit -&amp;gt; Deque _ is pure) () source
+ with_capacity with_capacity (cap: Usz): Deque t source
+ of of (stream: s) {_: Stream s t e}: Deque t can Panic, e Create a new Deque with the elements from the given stream</description>
+    </item>
+    
+    <item>
+      <title>Std.Collections.HashMap</title>
+      <link>https://antelang.org/docs/stdlib/hashmap/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/hashmap/</guid>
+      <description>import Std.Collections.HashMap Source
+ Types  HashMap type HashMap k v (h = _) = hasher: Hash k h len: Usz tombstones: Usz capacity: Usz entries: Ptr (Entry k v) A linear-scan mutable HashMap using a resize factor of 2.0
+HashMaps store their Hash impl upon construction to ensure two HashMaps used for merging, equality, etc. use the same impl.
+source
+ Entry type Entry k v = key: k value: v occupied: Bool tombstone: Bool This is only pub due to limitations in Ante&amp;rsquo;s visibility control due to it being shared by HashSet</description>
+    </item>
+    
+    <item>
+      <title>Std.Collections.HashSet</title>
+      <link>https://antelang.org/docs/stdlib/hashset/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/hashset/</guid>
+      <description>import Std.Collections.HashSet Source
+ Types  HashSet type HashSet k (h = _) = inner: HashMap k Unit h source
+ Functions  len len (set: ref HashSet v): Usz source
+ is_empty is_empty (set: ref HashSet k): Bool source
+ empty empty () {_: Hash k h}: HashSet k h source
+ of of (stream: s) {_: Stream s k e} {_: Hash k h} {_: Eq k e} {_: Drop k d}: HashSet k h can Panic, e, d source</description>
+    </item>
+    
+    <item>
+      <title>Std.Collections.Heap</title>
+      <link>https://antelang.org/docs/stdlib/heap/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/heap/</guid>
+      <description>import Std.Collections.Heap Source
+ Types  MaxHeap type MaxHeap t (cmp = _) = cmp: Cmp t cmp data: Vec t A priority queue where elements are popped from largest to smallest.
+source
+ MinHeap type MinHeap t (cmp = _) = MaxHeap t (Std.Num.cmp_reverse (Cmp t cmp)) A priority queue where elements are popped from smallest to largest.
+source
+ Functions  empty_maxheap empty_maxheap {cmp: Cmp t c}: MaxHeap t c source</description>
+    </item>
+    
+    <item>
+      <title>Std.Collections.OrdMap</title>
+      <link>https://antelang.org/docs/stdlib/ordmap/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/ordmap/</guid>
+      <description>import Std.Collections.OrdMap Source
+ Types  OrdMap type OrdMap k v (c = _) = cmp: Cmp k c root: Ptr (Node k v) count: Usz An ordered map using an AVL tree.
+The map stores a Cmp impl to order its keys. Two keys are equal if neither is less than the other. Get, insert and remove take O(log n) time.
+source
+ Functions  empty empty () {cmp: Cmp k c}: OrdMap k v c Create an empty map without allocating memory.</description>
+    </item>
+    
+    <item>
+      <title>Std.Collections.OrdSet</title>
+      <link>https://antelang.org/docs/stdlib/ordset/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/ordset/</guid>
+      <description>import Std.Collections.OrdSet Source
+ Types  OrdSet type OrdSet k (c = _) = inner: OrdMap k Unit c An ordered set using an OrdMap. Uses Cmp to order elements and check if they are equal. Contains, insert and remove take O(log n) time.
+source
+ Functions  empty empty () {_: Cmp k c}: OrdSet k c Create an empty set without allocating memory.
+source
+ of of (items: s) {_: Stream s k e} {_: Cmp k c} {_: Drop k d}: OrdSet k c can Panic, e, d Create a set from the given stream.</description>
+    </item>
+    
+    <item>
+      <title>Std.Collections.Seq</title>
+      <link>https://antelang.org/docs/stdlib/seq/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/seq/</guid>
+      <description>import Std.Collections.Seq Source
+ Types  Seq type Seq t (mode = Local) = len: U32 claim_start: U32 data: Ptr (Data mode t) A persistent, contiguous, and growable sequence of elements. Performance is meant to be comparable to a mutable Vec.
+Common operations:
+ push: O(1) amortized but can be O(N) with worst-case sharing patterns. pop: O(1) get: O(1) clone: O(1)  Internally, each Seq holds its length as well as a Data object shared by potentially many Seq objects.</description>
+    </item>
+    
+    <item>
+      <title>Std.Collections.SeqMap</title>
+      <link>https://antelang.org/docs/stdlib/seqmap/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/seqmap/</guid>
+      <description>import Std.Collections.SeqMap Source
+ Types  SeqMap type SeqMap k v (h = _) (mode = Local) = hasher: Hash k h log_len: U32 count: U32 data: Ptr (Data mode k v) A persistent hash map based on Seq. Performance is meant to be comparable to a mutable HashMap.
+Common operations:
+ insert, remove, get: O(1) amortized but can be O(N) with worst-case sharing patterns. clone: O(1)  Internally, a SeqMap is a Seq-like append-only log of entries.</description>
+    </item>
+    
+    <item>
+      <title>Std.Collections.Vec</title>
+      <link>https://antelang.org/docs/stdlib/vec/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/vec/</guid>
+      <description>import Std.Collections.Vec Source
+ Types  Vec type Vec t = data: Ptr t len: Usz cap: Usz source
+ Functions  empty (empty: fn Unit -&amp;gt; Vec _ is pure) () source
+ is_empty (is_empty: fn (ref &amp;#39;v (Vec a)) -&amp;gt; Bool is pure) (v: ref &amp;#39;v (Vec a)) source
+ len (len: fn (ref &amp;#39;v (Vec a)) -&amp;gt; Usz is pure) (v: ref &amp;#39;v (Vec a)) source
+ capacity (capacity: fn (ref &amp;#39;v (Vec a)) -&amp;gt; Usz is pure) (v: ref &amp;#39;v (Vec a)) source</description>
+    </item>
+    
+    <item>
       <title>Std.EarlyReturn</title>
       <link>https://antelang.org/docs/stdlib/earlyreturn/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -47,7 +212,7 @@ source</description>
       <guid>https://antelang.org/docs/stdlib/earlyreturn/</guid>
       <description>import Std.EarlyReturn Source
  Effects  EarlyReturn effect EarlyReturn t = early_return: fn t -&amp;gt; Never source
- Functions  with_early_return with_early_return (f: t can EarlyReturn t): t source</description>
+ Functions  with_early_return with_early_return (f: t can EarlyReturn t, e): t can e source</description>
     </item>
     
     <item>
@@ -57,7 +222,7 @@ source</description>
       
       <guid>https://antelang.org/docs/stdlib/env/</guid>
       <description>import Std.Env Source
- Functions  args args (): Unit can Emit String, Fs Stream the CLI arguments the program was invoked with, including the program name as the first element. Note:
+ Functions  args args (): Unit can Emit String Stream the CLI arguments the program was invoked with, including the program name as the first element. Note:
  The program name as argument 0 is only a convention, it is not guaranteed It is possible for external code to mutate these CLI arguments  source</description>
     </item>
     
@@ -70,10 +235,9 @@ source</description>
       <description>import Std.Fail Source
  Effects  Fail effect Fail = fail: fn Unit -&amp;gt; Never source
  Functions  try try (f: a can Fail, e): Maybe a can e source
- on_fail on_fail (f: a can Fail, e) (default: a can e): a can e source
- assert assert (cond: Bool): Unit can Fail Fails if cond is false Note that this is the inverse of fail_if
-source
- fail_if fail_if (cond: Bool): Unit can Fail Fails if cond is true Note that this is the inverse of assert</description>
+ on_fail on_fail (f: a can Fail, e) (default: once fn Unit [env] -&amp;gt; a can e) {_: Drop env e}: a can e source
+ fail_if fail_if (cond: Bool): Unit can Fail Fails if cond is true
+source</description>
     </item>
     
     <item>
@@ -83,39 +247,24 @@ source
       
       <guid>https://antelang.org/docs/stdlib/hash/</guid>
       <description>import Std.Hash Source
- Traits  Hash trait Hash t = hash: fn t -&amp;gt; U64 source
- Functions  hash_combine hash_combine (h1: U64) (h2: U64): U64 Combine two hashes to form a new one. This is order-sensitive so (a, b) and (b, a) hash differently. Uses a mixing constant of 2^64 / phi.
+ Traits  Hash trait Hash t = hash: fn (ref t) -&amp;gt; U64 source
+ Functions  fibonacci_multiplier fibonacci_multiplier: U64 source
+ hash_combine hash_combine (h1: U64) (h2: U64): U64 Combine two hashes to form a new one. This is order-sensitive so (a, b) and (b, a) hash differently. Uses a mixing constant of 2^64 / phi.
 source
  Implicits   Show Implicits hash_string impl hash_string: Hash String FNV-1a 64-bit with an offset basis of 14695981039346656037 (0xcbf29ce484222325), and prime of 1099511628211 (0x100000001b3).</description>
     </item>
     
     <item>
-      <title>Std.HashMap</title>
-      <link>https://antelang.org/docs/stdlib/hashmap/</link>
+      <title>Std.IO.File</title>
+      <link>https://antelang.org/docs/stdlib/file/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>https://antelang.org/docs/stdlib/hashmap/</guid>
-      <description>import Std.HashMap Source
- Types  HashMap type HashMap k v = len: Usz capacity: Usz entries: Ptr (Entry k v) A linear-scan mutable HashMap using a resize factor of 2.0
-source
- HashMap.len HashMap.len (m: ref HashMap k v): Usz Returns the length of this HashMap
-source
- HashMap.is_empty HashMap.is_empty (m: ref HashMap k v): Bool Returns true if this HashMap is empty. Equivalent to map.len () == 0</description>
-    </item>
-    
-    <item>
-      <title>Std.HashSet</title>
-      <link>https://antelang.org/docs/stdlib/hashset/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://antelang.org/docs/stdlib/hashset/</guid>
-      <description>import Std.HashSet Source
- Types  HashSet type HashSet k = inner: HashMap k Unit source
- HashSet.len HashSet.len (set: ref HashSet v): Usz source
- HashSet.is_empty HashSet.is_empty (set: ref HashSet k): Bool source
- HashSet.empty HashSet.empty (): HashSet k source
- HashSet.of HashSet.of (s: s) {_: Stream s k e} {_: Hash k} {_: Eq k e}: HashSet k can Panic, e source
- HashSet.clear HashSet.clear (set: mut HashSet k): Unit source</description>
+      <guid>https://antelang.org/docs/stdlib/file/</guid>
+      <description>import Std.IO.File Source
+ Types  File type File = c_file: C.File source
+ FileMode type FileMode = | Read | Write | Append | ReadWrite | ReadBinary | WriteBinary | AppendBinary | ReadWriteBinary source
+ Functions  open open (path: String) (mode: FileMode): File can Fs, Fail Open the file at path with the given FileMode. Fails if it cannot be opened.
+path will eventually become a proper path type.</description>
     </item>
     
     <item>
@@ -125,13 +274,11 @@ source
       
       <guid>https://antelang.org/docs/stdlib/io/</guid>
       <description>import Std.IO Source
- Types  File type File = c_file: C.File source
- File.open File.open (path: String) (mode: String): File can Fs source
- File.close File.close (file: File): Unit can Fs source
- File.eof File.eof (f: ref File): Bool can Fs Convenience function for using feof with better types
+ Functions  read_line read_line (): String can Fs Read a line from stdin, ending with (and not including) a terminating &amp;lsquo;\n&amp;rsquo;
 source
- File.write File.write (f: mut File) (text: String): Unit can Fs source
- File.next_char File.next_char (f: ref File): Char can Fs source</description>
+ read_file_bytes read_file_bytes (path: String): Vec U8 can Fs, Fail Read a line from stdin and gives a vector of bytes.
+source
+ read_file read_file (path: String): String can Fs, Fail Read the entire file at path into a String. Fails if the file can&amp;rsquo;t be read or its contents aren&amp;rsquo;t UTF-8.</description>
     </item>
     
     <item>
@@ -142,10 +289,40 @@ source
       <guid>https://antelang.org/docs/stdlib/math/</guid>
       <description>import Std.Math Source
  Traits  CheckedNum trait CheckedNum t = checked_add: fn t t -&amp;gt; t can Fail checked_sub: fn t t -&amp;gt; t can Fail checked_mul: fn t t -&amp;gt; t can Fail source
+ Bounded trait Bounded t = min: t max: t source
  Functions  sqrt sqrt: fn F64 -&amp;gt; F64 source
  sqrtf sqrtf: fn F32 -&amp;gt; F32 source
- cbrt cbrt: fn F64 -&amp;gt; F64 source
- pow pow: fn F64 F64 -&amp;gt; F64 source</description>
+ cbrt cbrt: fn F64 -&amp;gt; F64 source</description>
+    </item>
+    
+    <item>
+      <title>Std.Mem</title>
+      <link>https://antelang.org/docs/stdlib/mem/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/mem/</guid>
+      <description>import Std.Mem Source
+ Types  Type type Type t = | MkType source
+ Functions  size_of size_of (v: Type t): Usz source
+ offset offset (ptr: Ptr t) (index: Usz): Ptr t source
+ offset_bytes offset_bytes (ptr: Ptr t) (index: Usz): Ptr t source
+ offset_negative offset_negative (ptr: Ptr t) (index: Usz): Ptr t source
+ deref_ptr deref_ptr (p: Ptr t): t source
+ ptr_store ptr_store (p: Ptr a) (value: a): Unit source</description>
+    </item>
+    
+    <item>
+      <title>Std.Num</title>
+      <link>https://antelang.org/docs/stdlib/num/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/num/</guid>
+      <description>import Std.Num Source
+ Traits  Add trait Add n = +: fn n n -&amp;gt; n source
+ Sub trait Sub n = -: fn n n -&amp;gt; n source
+ Mul trait Mul n = *: fn n n -&amp;gt; n source
+ Div trait Div n = /: fn n n -&amp;gt; n source
+ Mod trait Mod n = %: fn n n -&amp;gt; n source</description>
     </item>
     
     <item>
@@ -156,11 +333,23 @@ source
       <guid>https://antelang.org/docs/stdlib/prelude/</guid>
       <description>The prelude is imported automatically into every Ante file
 Source
- Types  String type String = data: Ptr Char refcount: Ptr U32 length: U32 offset: U32 source
- String.from_parts String.from_parts (pointer: Ptr Char) (length: U32): String Construct a fresh, unaliased string from an owned pointer to characters and a length.
+ Types  Maybe type Maybe t = | None | Some t source
+ Range type Range t = start: t end: t source
+ IO effect IO = Fs, Net, Print, Panic A convenience alias for the set of all effects main may use. This may expand over time.
 source
- Maybe type Maybe t = | None | Some t source
- Maybe.unwrap Maybe.unwrap (m: Maybe t): t can Panic source</description>
+ Result type Result t e = | Ok t | Error e source</description>
+    </item>
+    
+    <item>
+      <title>Std.Print</title>
+      <link>https://antelang.org/docs/stdlib/print/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/print/</guid>
+      <description>import Std.Print Source
+ Traits  Display trait Display t (e: effect) = print: fn (ref t) -&amp;gt; Unit can Print, e source
+ Effects  Print effect Print = write: fn (ref String) -&amp;gt; Unit write_char: fn Char -&amp;gt; Unit write_u64: fn U64 -&amp;gt; Unit write_i64: fn I64 -&amp;gt; Unit write_f64: fn F64 -&amp;gt; Unit source
+ Functions  print_to_sink print_to_sink (sink: fn (Ptr Char) Usz [env] -&amp;gt; Unit can Fs) {_: Drop env e} (f: a can Print, e): a can Fs, e Forwards each printed string to the given function expecting a string pointer and the length in bytes of that string pointer.</description>
     </item>
     
     <item>
@@ -170,22 +359,12 @@ source
       
       <guid>https://antelang.org/docs/stdlib/rc/</guid>
       <description>import Std.Rc Source
- Types  Rc type Rc t = ptr: Ptr (U32, t) A non-threadsafe reference-counted pointer.
+ Types  Rc type Rc t &amp;#39;p = ptr: Ptr (U32, t) A non-threadsafe reference-counted pointer.
 source
- Rc.of Rc.of (value: t): Rc t source
- Rc.as_ref Rc.as_ref (rc: imm Rc t): ref t Returns a shared reference into the inner element. Since other Rc clones of the same value may exist and may mutate the element via [Rc.as_mut], this can only be a shared ref reference instead of a fully immutable imm reference.</description>
-    </item>
-    
-    <item>
-      <title>Std.Seq</title>
-      <link>https://antelang.org/docs/stdlib/seq/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://antelang.org/docs/stdlib/seq/</guid>
-      <description>import Std.Seq Source
- Types  Seq type Seq t = len: U32 data: Ptr (Data t) A persistent, contiguous, and growable sequence of elements. Performance is meant to be comparable to a mutable Vec.
-Common operations:
- push: O(1) amortized but can be O(N) with worst-case sharing patterns. pop: O(1) get: O(1) clone: O(1)  Internally, each Seq holds its length as well as a Data object shared by potentially many Seq objects.</description>
+ Functions  of of (value: t): Rc t p source
+ as_ref as_ref (rc: ref Rc t p): ref! t source
+ ref_count ref_count (rc: ref Rc t p): U32 source
+ try_unwrap try_unwrap (rc: Rc t p): Result t (Rc t p) If the reference count is 1, unwraps the Rc returning the value directly.</description>
     </item>
     
     <item>
@@ -195,8 +374,12 @@ Common operations:
       
       <guid>https://antelang.org/docs/stdlib/slice/</guid>
       <description>import Std.Slice Source
- Types  Slice type Slice &amp;#39;a t = data: ref &amp;#39;a t len: Usz source
- Functions  slice slice (array: ref &amp;#39;a Array n t): Slice &amp;#39;a t source</description>
+ Types  Slice type Slice &amp;#39;a t = data: ref &amp;#39;a t len: Usz A contiguous series of elements from &amp;lsquo;a.
+source
+ MutSlice type MutSlice &amp;#39;a t = Slice (mut &amp;#39;a) t A mutable, continguous series of elements from &amp;lsquo;a.
+source
+ Functions  from_parts from_parts (data: Ptr t) (len: Usz): Slice &amp;#39;a t source
+ slice_range slice_range (s: Slice &amp;#39;a t) (start: Usz) (end: Usz): Slice &amp;#39;a t can Panic source</description>
     </item>
     
     <item>
@@ -210,7 +393,7 @@ Common operations:
 source
  Effects  Emit effect Emit a = emit: fn a -&amp;gt; Unit Emit a single item of type a. Another name for this is Yield.
 source
- Loop effect Loop = break_: fn Unit -&amp;gt; Never continue_: fn Unit -&amp;gt; Never Common control-flow effects for looping</description>
+ Loop effect Loop = break: fn Unit -&amp;gt; Never continue: fn Unit -&amp;gt; Never Common control-flow effects for looping</description>
     </item>
     
     <item>
@@ -220,26 +403,98 @@ source
       
       <guid>https://antelang.org/docs/stdlib/string/</guid>
       <description>import Std.String Source
- Functions  reverse reverse (var s: String): String can Fs source
- split (split: fn String Char -&amp;gt; (fn Unit [String, Char] -&amp;gt; Unit can Emit String, Fs) is pure) (s: String) (c: Char) Split a string at the given character. Emits substrings separated by the given character.
-For example split &amp;quot;foo bar baz &amp;quot; will emit all of: [&amp;ldquo;foo&amp;rdquo;, &amp;ldquo;bar&amp;rdquo;, &amp;ldquo;&amp;rdquo;, &amp;ldquo;baz&amp;rdquo;, &amp;ldquo;&amp;quot;]
+ Types  String type String = data: Ptr Char refcount: Ptr U32 length: U32 offset: U32 source
+ Functions  from_parts from_parts (pointer: Ptr Char) (length: U32): String Construct a fresh, unaliased string from an owned pointer to characters and a length.
 source
- substr substr (var s: String) (begin: Usz) (end: Usz): String Returns a substring into the given string.</description>
+ len len (s: ref String): U32 source
+ is_valid_utf8_bytes is_valid_utf8_bytes (data: Ptr U8) (len: Usz): Bool A UTF-8 checker for the bytes of a string.</description>
     </item>
     
     <item>
-      <title>Std.Sync</title>
-      <link>https://antelang.org/docs/stdlib/sync/</link>
+      <title>Std.Sync.Arc</title>
+      <link>https://antelang.org/docs/stdlib/arc/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>https://antelang.org/docs/stdlib/sync/</guid>
-      <description>import Std.Sync Source
- Types  Atomic type Atomic t = value: t source
- Atomic.load Atomic.load (a: ref Atomic t): t source
- Atomic.store Atomic.store (a: ref Atomic t) (value: t): Unit source
- Atomic.swap Atomic.swap (a: ref Atomic t) (value: t): t Replace the value, returning the previous one.
+      <guid>https://antelang.org/docs/stdlib/arc/</guid>
+      <description>import Std.Sync.Arc Source
+ Types  Arc type Arc t = ptr: Ptr (ArcInner t) A thread-safe version of the Rc reference counted pointer.
 source
- Atomic.compare_and_swap Atomic.compare_and_swap (a: ref Atomic t) (current: t) (desired: t): t If the current value equals current, replace it with desired.</description>
+ Functions  of of (value: t): Arc t source
+ as_ref as_ref (a: imm &amp;#39;a Arc t): imm &amp;#39;a t source
+ Implicits   Show Implicits clone_arc impl clone_arc: Clone (Arc t) source
+ drop_arc impl drop_arc {_: Drop t e}: Drop (Arc t) e source</description>
+    </item>
+    
+    <item>
+      <title>Std.Sync.Atomic</title>
+      <link>https://antelang.org/docs/stdlib/atomic/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/atomic/</guid>
+      <description>import Std.Sync.Atomic Source
+ Types  Atomic type Atomic t = value: t source
+ Functions  of of (value: t): Atomic t source
+ load load (a: ref Atomic t): t source
+ store store (a: ref Atomic t) (value: t): Unit source
+ swap swap (a: ref Atomic t) (value: t): t Replace the value, returning the previous one.
+source
+ compare_and_swap compare_and_swap (a: ref Atomic t) (current: t) (desired: t): t If the current value equals current, replace it with desired.</description>
+    </item>
+    
+    <item>
+      <title>Std.Sync.Condvar</title>
+      <link>https://antelang.org/docs/stdlib/condvar/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/condvar/</guid>
+      <description>import Std.Sync.Condvar Source
+ Types  Condvar type Condvar = raw: VoidPtr source
+ Functions  new new (): Condvar source
+ wait wait (c: ref Condvar) (m: ref Mutex t): Unit Atomically release m&amp;rsquo;s lock and block until signalled, then re-acquire it. Must be called while holding m&amp;rsquo;s lock (i.e. from within a Mutex.with_lock body that also captured m). TODO: Add MutexGuard and require that instead of a Mutex</description>
+    </item>
+    
+    <item>
+      <title>Std.Sync.MaybeAtomic</title>
+      <link>https://antelang.org/docs/stdlib/maybeatomic/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/maybeatomic/</guid>
+      <description>import Std.Sync.MaybeAtomic Source
+ Types  MaybeAtomic type MaybeAtomic n m = value: n source
+ Local type Local = local_marker: Unit source
+ Shared type Shared = shared_marker: U8 source
+ Functions  is_shared is_shared (marker: Type m): Bool source
+ atomic_load atomic_load (p: ref n): n source
+ atomic_store atomic_store (p: ref n) (value: n): Unit source
+ atomic_add atomic_add (p: ref n) (delta: n): n source
+ atomic_sub atomic_sub (p: ref n) (delta: n): n source</description>
+    </item>
+    
+    <item>
+      <title>Std.Sync.Mutex</title>
+      <link>https://antelang.org/docs/stdlib/mutex/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/mutex/</guid>
+      <description>import Std.Sync.Mutex Source
+ Types  Mutex type Mutex t = raw: VoidPtr value: t A mutual exclusion primitive that is useful for protecting data shared between threads. Can be created using Mutex.of.
+When locked (e.g. via with_lock) other threads trying to acquire the lock will block until the lock has been released by the original thread.
+If the thread that locked this mutex has aborted without releasing the lock, it may leave the mutex locked, potentially continuing to block other threads forever.</description>
+    </item>
+    
+    <item>
+      <title>Std.Sync.Thread</title>
+      <link>https://antelang.org/docs/stdlib/thread/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/thread/</guid>
+      <description>import Std.Sync.Thread Source
+ Types  Thread type Thread a = raw: VoidPtr source
+ Functions  spawn spawn (f: once fn Unit [e] -&amp;gt; a is pure): Thread a can Panic Spawn a new OS thread running f. The returned thread must be joined or detached.
+source
+ join join (t: Thread a): a can Panic Block until the thread finishes and return its result.
+source
+ detach detach (t: Thread a): Unit can Panic Detach the thread so its resources are reclaimed automatically on exit.</description>
     </item>
     
     <item>
@@ -249,11 +504,44 @@ source
       
       <guid>https://antelang.org/docs/stdlib/throw/</guid>
       <description>import Std.Throw Source
- Types  Result type Result t e = | Ok t | Err e source
  Effects  Throw effect Throw t = throw: fn t -&amp;gt; Never source
  Functions  catch catch (f: a can Throw e): Result a e source
- catch_or catch_or (f: a can Throw e) (default: a): a source
- catch_or_else catch_or_else (f: a can Throw e) (default: fn e [_] -&amp;gt; a): a source</description>
+ catch_or catch_or (f: a can Throw e) (default: a) {_: Drop a d} {_: Drop e d}: a can d source
+ catch_or_else catch_or_else (f: a can Throw e) (default: once fn e [env] -&amp;gt; a) {_: Drop env d}: a can d source</description>
+    </item>
+    
+    <item>
+      <title>Std.Time.Duration</title>
+      <link>https://antelang.org/docs/stdlib/duration/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/duration/</guid>
+      <description>import Std.Time.Duration Source
+ Types  Duration type Duration = nanos: I64 A duration in nanoseconds
+source
+ Functions  from_secs from_secs (s: I64): Duration source
+ from_millis from_millis (ms: I64): Duration source
+ from_micros from_micros (us: I64): Duration source
+ from_nanos from_nanos (ns: I64): Duration source
+ as_secs as_secs (d: Duration): I64 source
+ as_millis as_millis (d: Duration): I64 source
+ as_micros as_micros (d: Duration): I64 source
+ as_nanos as_nanos (d: Duration): I64 source</description>
+    </item>
+    
+    <item>
+      <title>Std.Time.Instant</title>
+      <link>https://antelang.org/docs/stdlib/instant/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/instant/</guid>
+      <description>import Std.Time.Instant Source
+ Types  Instant type Instant = nanos: I64 A monotonic time point in nanoseconds since an arbitrary epoch. Only meaningful relative to another Instant.
+source
+ Functions  now now (): Instant can Fs source
+ elapsed elapsed (start: Instant): Duration can Fs source
+ Implicits   Show Implicits copy_instant impl copy_instant: Copy Instant source
+ </description>
     </item>
     
     <item>
@@ -263,30 +551,8 @@ source
       
       <guid>https://antelang.org/docs/stdlib/time/</guid>
       <description>import Std.Time Source
- Types  Duration type Duration = nanos: I64 A duration in nanoseconds
-source
- Duration.from_secs Duration.from_secs (s: I64): Duration source
- Duration.from_millis Duration.from_millis (ms: I64): Duration source
- Duration.from_micros Duration.from_micros (us: I64): Duration source
- Duration.from_nanos Duration.from_nanos (ns: I64): Duration source
- Duration.as_secs Duration.as_secs (d: Duration): I64 source
- Duration.as_millis Duration.as_millis (d: Duration): I64 source
- Duration.as_micros Duration.as_micros (d: Duration): I64 source
- Duration.as_nanos Duration.as_nanos (d: Duration): I64 source</description>
-    </item>
-    
-    <item>
-      <title>Std.Vec</title>
-      <link>https://antelang.org/docs/stdlib/vec/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://antelang.org/docs/stdlib/vec/</guid>
-      <description>import Std.Vec Source
- Types  Vec type Vec t = data: Ptr t len: Usz cap: Usz source
- Vec.empty (Vec.empty: fn Unit -&amp;gt; Vec _ is pure) () source
- Vec.is_empty (Vec.is_empty: fn (ref (Vec a)) -&amp;gt; Bool is pure) (v: ref (Vec a)) source
- Vec.len (Vec.len: fn (ref (Vec a)) -&amp;gt; Usz is pure) (v: ref (Vec a)) source
- Vec.capacity (Vec.capacity: fn (ref (Vec a)) -&amp;gt; Usz is pure) (v: ref (Vec a)) source</description>
+ Functions  sleep sleep (d: Duration): Unit can Fs Block the current thread for the specified duration.
+source</description>
     </item>
     
     <item>
@@ -397,6 +663,15 @@ Near Future  Better effect optimization for non-tail-resumptive effects. Goal is
       
       <guid>https://antelang.org/docs/language/</guid>
       <description>Ante is a low-level impure functional programming language. It is low-level in the sense that types are not boxed by default and programmers can still delve down to optimize allocation/representation of memory if desired. A central goal of Ante however, is to not force this upon users and provide sane defaults where possible. This can be seen in the ability to opt out of move semantics and even temporary references much of the time by using shared types which resemble programming in a garbage-collected language with boxed values.</description>
+    </item>
+    
+    <item>
+      <title>Playground</title>
+      <link>https://antelang.org/playground/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/playground/</guid>
+      <description></description>
     </item>
     
   </channel>

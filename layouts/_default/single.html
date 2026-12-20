@@ -11,6 +11,9 @@
         {{ partial "nav.html" . }}
         {{ partial "breadcrumbs.html" . }}
         <div id="content">
+            {{ $is_stdlib := false }}
+            {{ with .File }}{{ $is_stdlib = eq .Dir "docs/stdlib/" }}{{ end }}
+            {{ if $is_stdlib }}{{ partial "stdlib-search.html" . }}{{ end }}
             <div class="container" id="post-container">
                 <div class="row">
                     <!-- *** LEFT COLUMN *** -->

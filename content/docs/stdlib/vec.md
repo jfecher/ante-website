@@ -1,15 +1,15 @@
 +++
-title = "Std.Vec"
+title = "Std.Collections.Vec"
 categories = ["docs"]
-weight = 20
+weight = 14
 +++
 
 ```ante
-import Std.Vec
+import Std.Collections.Vec
 ```
 
 
-[Source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an)
+[Source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an)
 
 ---
 
@@ -17,7 +17,7 @@ import Std.Vec
 
 ---
 
-## Vec
+## Vec {#Vec}
 
 ```ante
 type Vec t =
@@ -26,327 +26,374 @@ type Vec t =
     cap: Usz
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L10)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L6)
 
 ---
 
-### Vec.empty
+# Functions
+
+---
+
+## empty {#empty}
 
 ```ante
-(Vec.empty: fn Unit -> Vec _ is pure) ()
+(empty: fn Unit -> Vec _ is pure) ()
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L15)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L12)
 
 ---
 
-### Vec.is_empty
+## is_empty {#is_empty}
 
 ```ante
-(Vec.is_empty: fn (ref (Vec a)) -> Bool is pure) (v: ref (Vec a))
+(is_empty: fn (ref 'v (Vec a)) -> Bool is pure) (v: ref 'v (Vec a))
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L17)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L15)
 
 ---
 
-### Vec.len
+## len {#len}
 
 ```ante
-(Vec.len: fn (ref (Vec a)) -> Usz is pure) (v: ref (Vec a))
+(len: fn (ref 'v (Vec a)) -> Usz is pure) (v: ref 'v (Vec a))
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L19)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L18)
 
 ---
 
-### Vec.capacity
+## capacity {#capacity}
 
 ```ante
-(Vec.capacity: fn (ref (Vec a)) -> Usz is pure) (v: ref (Vec a))
+(capacity: fn (ref 'v (Vec a)) -> Usz is pure) (v: ref 'v (Vec a))
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L21)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L21)
 
 ---
 
-### Vec.of
+## of {#of}
 
 ```ante
-Vec.of (s: s) {_: Stream s t e}: Vec t can Panic, e
+of (stream: s) {_: Stream s t e}: Vec t can Panic, e
 ```
 
 Create a new Vec with the elements from the given stream
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L24)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L25)
 
 ---
 
-### Vec.extend
+## extend {#extend}
 
 ```ante
-Vec.extend (vec: mut Vec t) (s: s) {_: Stream s t e}: Unit can Panic, e
+extend (vec: mut Vec t) (stream: s) {_: Stream s t e}: Unit can Panic, e, Mutate 'vec
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L29)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L31)
 
 ---
 
-### Vec.reserve
+## reserve {#reserve}
 
 ```ante
-Vec.reserve (v: mut Vec t) (numElems: Usz): Unit can Panic
+reserve (v: mut Vec t) (numElems: Usz): Unit can Panic, Mutate 'v
 ```
 
 Reserve space for `numElems` more elements in `v`. The new slots are uninitialized.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L33)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L36)
 
 ---
 
-### Vec.push
+## push {#push}
 
 ```ante
-Vec.push (v: mut Vec t) (elem: t): Unit can Panic
+push (v: mut Vec t) (elem: t): Unit can Panic, Mutate 'v
 ```
 
 Push an element onto the end of the vector.
 Resizes if necessary.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L46)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L61)
 
 ---
 
-### Vec.pop
+## pop {#pop}
 
 ```ante
-Vec.pop (v: mut Vec t): Maybe t can Fs
+pop (v: mut Vec t): Maybe t can Mutate 'v
 ```
 
 Removes the last element of this vector and returns it.
 Returns None if the vector is empty.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L55)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L71)
 
 ---
 
-### Vec.get
+## get {#get}
 
 ```ante
-Vec.get (v: imm Vec t) (i: Usz): imm t can Fail
+get (v: ref Vec t) (i: Usz): ref! t can Fail
 ```
 
-Retrieves the element at the given 0-based index.
+Retrieves a reference to the element at the given 0-based index.
 Fails if the index is out of bounds
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L63)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L80)
 
 ---
 
-### Vec.get_mut
+## get_unchecked {#get_unchecked}
 
 ```ante
-Vec.get_mut (v: uniq Vec t) (i: Usz): uniq t can Fail
-```
-
-Retrieves a mutable reference to the element at the given 0-based index.
-Fails if the index is out of bounds
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L70)
-
----
-
-### Vec.get_unchecked
-
-```ante
-Vec.get_unchecked (v: imm Vec t) (i: Usz): imm t
+get_unchecked (v: ref Vec t) (i: Usz): ref! t
 ```
 
 An unsafe function to retrieve an element at the given index
 without checking if the index is inbounds
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L77)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L88)
 
 ---
 
-### Vec.get_mut_unchecked
+## remove_index {#remove_index}
 
 ```ante
-Vec.get_mut_unchecked (v: uniq Vec t) (i: Usz): uniq t
-```
-
-An unsafe function to retrieve a mutable element at the given index
-without checking if the index is inbounds
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L83)
-
----
-
-### Vec.remove_index
-
-```ante
-Vec.remove_index (v: mut Vec t) (idx: Usz): t can Fail
+remove_index (v: mut Vec t) (idx: Usz): t can Fail, Mutate 'v
 ```
 
 Remove the element at the given index and return it.
 will Fail if the index is out of bounds.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L89)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L95)
 
 ---
 
-### Vec.remove_first
+## remove_first {#remove_first}
 
 ```ante
-Vec.remove_first (v: mut Vec t) (elem: t) {_: Eq t e} {_: Copy t}: Maybe Usz can Panic, e
+remove_first (v: mut Vec t) (elem: t) {_: Eq t e} {_: Copy t}: Maybe Usz can Panic, e, Mutate 'v
 ```
 
 Removes the first instance of the given element from the vector,
 returning the index it was found at. Returns `None` if the element was not found.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L102)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L109)
 
 ---
 
-### Vec.remove_indices
+## remove_indices {#remove_indices}
 
 ```ante
-Vec.remove_indices (v: mut Vec t) (idxs: Vec Usz): Unit can Fail
+remove_indices (v: mut Vec t) (idxs: Vec Usz): Unit can Fail, Mutate 'v
 ```
 
 Remove the given indices from the vector
 Expects the indices to be in sorted order.
 Will Fail if any index is out of bounds.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L112)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L120)
 
 ---
 
-### Vec.remove_all
+## remove_all {#remove_all}
 
 ```ante
-Vec.remove_all (v: mut Vec t) (elem: t) {_: Eq t e} {_: Copy t}: Usz can Panic, e
+remove_all (v: mut Vec t) (elem: t) {_: Eq t e} {_: Copy t}: Usz can Panic, e, Mutate 'v
 ```
 
 Remove all matching elements from the vector and
 return the number of elements removed.
 Uses = to determine element equality.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L136)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L145)
 
 ---
 
-### Vec.swap_last
+## swap_last {#swap_last}
 
 ```ante
-Vec.swap_last (v: mut Vec t) (idx: Usz): Bool can Fs
+swap_last (v: mut Vec t) (idx: Usz): Bool can Mutate 'v
 ```
 
 Remove an element by swapping it with the last element in O(1) time.
 Returns true if a swap was performed or false otherwise.
 Will not swap if the given index is the index of the last element.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L150)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L161)
 
 ---
 
-### Vec.reverse
+## reverse {#reverse}
 
 ```ante
-Vec.reverse (v: mut Vec t): Unit can Fs
+reverse (v: mut Vec t): Unit can Mutate 'v!
 ```
 
 Reverse the elements of this vector in place.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L158)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L170)
 
 ---
 
-### Vec.swap
+## swap {#swap}
 
 ```ante
-Vec.swap (v: mut Vec t) (i: Usz) (j: Usz): Unit can Fail, Fs
+swap (v: mut Vec t) (i: Usz) (j: Usz): Unit can Fail, Mutate 'v!
 ```
 
 Swap the elements at indices `i` and `j`. Fails if either index is out of bounds.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L168)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L181)
 
 ---
 
-### Vec.insert
+## insert {#insert}
 
 ```ante
-Vec.insert (v: mut Vec t) (idx: Usz) (elem: t): Unit can Fail, Panic
+insert (v: mut Vec t) (idx: Usz) (elem: t): Unit can Fail, Panic, Mutate 'v
 ```
 
 Insert `elem` at `idx`, shifting elements at `[idx, len)` one position right.
 Fails if `idx > len`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L177)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L191)
 
 ---
 
-### Vec.dedup
+## dedup {#dedup}
 
 ```ante
-Vec.dedup (v: mut Vec t) {_: Eq t e} {_: Copy t}: Unit can Fs, e
+dedup (v: mut Vec t) {_: Eq t e} {_: Copy t}: Unit can e, Mutate 'v
 ```
 
 Remove consecutive runs of equal elements, keeping only the first of each run.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L189)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L204)
 
 ---
 
-### Vec.truncate
+## truncate {#truncate}
 
 ```ante
-Vec.truncate (v: mut Vec t) (new_len: Usz) {_: Drop t e}: Unit can e
+truncate (v: mut Vec t) (new_len: Usz) {_: Drop t e}: Unit can e, Mutate 'v
 ```
 
 Shrink the vector to at most `new_len` elements, dropping any tail.
 Does nothing if `new_len >= v.len`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L201)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L217)
 
 ---
 
-### Vec.clear
+## clear {#clear}
 
 ```ante
-Vec.clear (v: mut Vec t) {_: Drop t e}: Unit can e
+clear (v: mut Vec t) {_: Drop t e}: Unit can e, Mutate 'v
 ```
 
 Remove and drop every element.
 After being cleared, a Vec's length will be zero, but its capacity will be unchanged.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L210)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L227)
 
 ---
 
-### Vec.sort_by
+## sort_by {#sort_by}
 
 ```ante
-Vec.sort_by (v: mut Vec t) (cmp: fn (ref t) (ref t) [_] -> Bool): Unit
+sort_by (v: mut Vec t) (cmp: fn (ref t) (ref t) [env] -> Bool) {_: Drop env pure}: Unit can Mutate 'v!
 ```
 
 Sort the vector in place using `cmp` to compare elements.
-Insertion sort: stable, O(n^2) worst case. Good enough for small vectors.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L215)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L288)
 
 ---
 
-### Vec.sort
+## sort {#sort}
 
 ```ante
-Vec.sort (v: mut Vec t) {_: Cmp t}: Unit can Fs
+sort (v: mut Vec t) {_: Cmp t}: Unit can Mutate 'v!
 ```
 
 Sort the vector in place using the `Cmp` ordering.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L228)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L293)
+
+---
+
+## slice {#slice}
+
+```ante
+slice (v: ref 'v Vec t): Slice 'v! t
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L297)
+
+---
+
+## slice_range {#slice_range}
+
+```ante
+slice_range (v: ref 'v Vec t) (start: Usz) (end: Usz): Slice 'v! t can Panic
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L301)
+
+---
+
+## slice_from {#slice_from}
+
+```ante
+slice_from (v: ref 'v Vec t) (start: Usz): Slice 'v! t can Panic
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L305)
+
+---
+
+## slice_until {#slice_until}
+
+```ante
+slice_until (v: ref 'v Vec t) (end: Usz): Slice 'v! t can Panic
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L309)
+
+---
+
+## windows {#windows}
+
+```ante
+(windows: fn (ref 'v (Vec t)) Usz -> (fn Unit [(ref 'v (Vec t)), Usz] -> Unit can Emit (Slice 'v! t)) is pure) (v: ref 'v (Vec t)) (n: Usz)
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L313)
+
+---
+
+## chunks {#chunks}
+
+```ante
+(chunks: fn (ref 'v (Vec t)) Usz -> (fn Unit [(ref 'v (Vec t)), Usz] -> Unit can Emit (Slice 'v! t)) is pure) (v: ref 'v (Vec t)) (n: Usz)
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L319)
+
+---
+
+## permutations {#permutations}
+
+```ante
+(permutations: fn (ref 'v (Vec t)) -> (fn Unit [ref 'v (Vec t)] -> Unit can Emit (Slice 'v! t)) is pure) (v: ref 'v (Vec t))
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L328)
 
 ---
 
@@ -357,88 +404,98 @@ Sort the vector in place using the `Cmp` ordering.
 <details>
 <summary>Show Implicits</summary>
 
-## print_vec
+## print_vec {#print_vec}
 
 ```ante
 impl print_vec {p: Display t e}: Display (Vec t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L232)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L355)
 
 ---
 
-## extract_vec_move
+## extract_vec {#extract_vec}
 
 ```ante
-impl extract_vec_move: Extract (Vec t) Usz t Panic
+impl extract_vec: Extract (ref 'v Vec t) Usz (ref 'v! t) Panic
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L243)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L366)
 
 ---
 
-## extract_vec
+## insert_vec {#insert_vec}
 
 ```ante
-impl extract_vec: Extract (ref Vec t) Usz (ref t) Panic
+impl insert_vec {_: Drop t e}: Insert (mut 'v Vec t) Usz t Panic & Mutate 'v! & e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L249)
-
----
-
-## insert_vec
-
-```ante
-impl insert_vec: Insert (mut Vec t) Usz t Panic
-```
-
-Note that this impl is different from `Vec.insert`.
-Vec.insert will insert into a slot, moving the previous element and each
+Note that this impl is different from `insert`.
+insert will insert into a slot, moving the previous element and each
 element after to the right. This `Insert` implementation will instead
 directly mutate the element at the given index to the new element.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L259)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L377)
 
 ---
 
-## stream_vec
+## stream_vec {#stream_vec}
 
 ```ante
 impl stream_vec: Stream (Vec a) a pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L265)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L383)
 
 ---
 
-## stream_imm_vec
+## stream_ref_vec {#stream_ref_vec}
 
 ```ante
-impl stream_imm_vec: Stream (imm Vec a) (imm a) pure
+impl stream_ref_vec: Stream (ref 'v Vec a) (ref 'v! a) pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L270)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L394)
 
 ---
 
-## drop_vec
+## clone_vec {#clone_vec}
+
+```ante
+impl clone_vec {_: Clone t}: Clone (Vec t)
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L400)
+
+---
+
+## drop_vec {#drop_vec}
 
 ```ante
 impl drop_vec {_: Drop t e}: Drop (Vec t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L275)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L411)
 
 ---
 
-## eq_vec
+## eq_vec {#eq_vec}
 
 ```ante
 impl eq_vec {_: Eq t e}: Eq (Vec t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Vec.an#L283)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L420)
+
+---
+
+## cmp_vec {#cmp_vec}
+
+```ante
+impl cmp_vec {_: Cmp t}: Cmp (Vec t)
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L433)
 
 </details>
 

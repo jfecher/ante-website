@@ -1,7 +1,7 @@
 +++
 title = "Std.EarlyReturn"
 categories = ["docs"]
-weight = 3
+weight = 15
 +++
 
 ```ante
@@ -17,14 +17,14 @@ import Std.EarlyReturn
 
 ---
 
-## EarlyReturn
+## EarlyReturn {#EarlyReturn}
 
 ```ante
 effect EarlyReturn t =
     early_return: fn t -> Never
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/EarlyReturn.an#L1)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/EarlyReturn.an#L2)
 
 ---
 
@@ -32,11 +32,11 @@ effect EarlyReturn t =
 
 ---
 
-## with_early_return
+## with_early_return {#with_early_return}
 
 ```ante
-with_early_return (f: t can EarlyReturn t): t
+with_early_return (f: t can EarlyReturn t, e): t can e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/EarlyReturn.an#L4)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/EarlyReturn.an#L6)
 

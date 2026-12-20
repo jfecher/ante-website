@@ -1,7 +1,7 @@
 +++
 title = "Std.IO"
 categories = ["docs"]
-weight = 9
+weight = 20
 +++
 
 ```ante
@@ -13,100 +13,11 @@ import Std.IO
 
 ---
 
-# Types
-
----
-
-## File
-
-```ante
-type File =
-    c_file: C.File
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L10)
-
----
-
-### File.open
-
-```ante
-File.open (path: String) (mode: String): File can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L12)
-
----
-
-### File.close
-
-```ante
-File.close (file: File): Unit can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L15)
-
----
-
-### File.eof
-
-```ante
-File.eof (f: ref File): Bool can Fs
-```
-
-Convenience function for using feof with better types
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L23)
-
----
-
-### File.write
-
-```ante
-File.write (f: mut File) (text: String): Unit can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L26)
-
----
-
-### File.next_char
-
-```ante
-File.next_char (f: ref File): Char can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L34)
-
----
-
-### File.next_line
-
-```ante
-File.next_line (f: mut File): String can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L37)
-
----
-
 # Functions
 
 ---
 
-## print_to_file
-
-```ante
-print_to_file (file: ref File) (f: a can Print, e): a can Fs, e
-```
-
-Handles `Print` by writing everything printed to `file`
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L31)
-
----
-
-## read_line
+## read_line {#read_line}
 
 ```ante
 read_line (): String can Fs
@@ -114,11 +25,36 @@ read_line (): String can Fs
 
 Read a line from stdin, ending with (and not including) a terminating '\n'
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L69)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L8)
 
 ---
 
-## create_dir
+## read_file_bytes {#read_file_bytes}
+
+```ante
+read_file_bytes (path: String): Vec U8 can Fs, Fail
+```
+
+Read a line from stdin and gives a vector of bytes.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L28)
+
+---
+
+## read_file {#read_file}
+
+```ante
+read_file (path: String): String can Fs, Fail
+```
+
+Read the entire file at `path` into a String.
+Fails if the file can't be read or its contents aren't UTF-8.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L48)
+
+---
+
+## create_dir {#create_dir}
 
 ```ante
 create_dir (path: String): Unit can Fs, Fail
@@ -127,11 +63,11 @@ create_dir (path: String): Unit can Fs, Fail
 Create the directory at `path`.
 Fails if it cannot be created, unless a directory already exists there.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L91)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L59)
 
 ---
 
-## create_dir_all
+## create_dir_all {#create_dir_all}
 
 ```ante
 create_dir_all (path: String): Unit can Fs, Fail
@@ -140,36 +76,5 @@ create_dir_all (path: String): Unit can Fs, Fail
 Create each directory in `path` along with any missing parent directories.
 Fails if any of them cannot be created.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L96)
-
----
-
-# Implicits
-
----
-
-<details>
-<summary>Show Implicits</summary>
-
-## drop_file
-
-```ante
-impl drop_file: Drop File Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L18)
-
----
-
-## iterator_file
-
-```ante
-impl iterator_file: Iterator (mut File) String Fs
-```
-
-Iterating through a File iterates through each line
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L63)
-
-</details>
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L68)
 

@@ -1,3 +1,5 @@
 *.o
 hugo
 *.lock
+scripts/build.sh
+scripts/build-playground.sh

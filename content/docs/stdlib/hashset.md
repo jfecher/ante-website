@@ -1,15 +1,15 @@
 +++
-title = "Std.HashSet"
+title = "Std.Collections.HashSet"
 categories = ["docs"]
 weight = 8
 +++
 
 ```ante
-import Std.HashSet
+import Std.Collections.HashSet
 ```
 
 
-[Source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an)
+[Source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an)
 
 ---
 
@@ -17,142 +17,148 @@ import Std.HashSet
 
 ---
 
-## HashSet
+## HashSet {#HashSet}
 
 ```ante
-type HashSet k =
-    inner: HashMap k Unit
+type HashSet k (h = _) =
+    inner: HashMap k Unit h
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L12)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L7)
 
 ---
 
-### HashSet.len
-
-```ante
-HashSet.len (set: ref HashSet v): Usz
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L15)
+# Functions
 
 ---
 
-### HashSet.is_empty
+## len {#len}
 
 ```ante
-HashSet.is_empty (set: ref HashSet k): Bool
+len (set: ref HashSet v): Usz
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L17)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L11)
 
 ---
 
-### HashSet.empty
+## is_empty {#is_empty}
 
 ```ante
-HashSet.empty (): HashSet k
+is_empty (set: ref HashSet k): Bool
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L20)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L14)
 
 ---
 
-### HashSet.of
+## empty {#empty}
 
 ```ante
-HashSet.of (s: s) {_: Stream s k e} {_: Hash k} {_: Eq k e}: HashSet k can Panic, e
+empty () {_: Hash k h}: HashSet k h
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L22)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L18)
 
 ---
 
-### HashSet.clear
+## of {#of}
 
 ```ante
-HashSet.clear (set: mut HashSet k): Unit
+of (stream: s) {_: Stream s k e} {_: Hash k h} {_: Eq k e} {_: Drop k d}: HashSet k h can Panic, e, d
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L27)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L21)
 
 ---
 
-### HashSet.contains
+## clear {#clear}
 
 ```ante
-HashSet.contains (set: ref HashSet k) (key: ref k) {_: Hash k} {_: Eq k e}: Bool can e
+clear (set: mut HashSet k) {_: Drop k d}: Unit can d, Mutate 'set
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L30)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L27)
 
 ---
 
-### HashSet.insert
+## contains {#contains}
 
 ```ante
-HashSet.insert (set: mut HashSet k) (key: k) {_: Hash k} {_: Eq k e}: Bool can Panic, e
+contains (set: ref HashSet k) (key: ref k) {_: Eq k e}: Bool can e
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L31)
+
+---
+
+## insert {#insert}
+
+```ante
+insert (set: mut HashSet k) (key: k) {_: Eq k e} {_: Drop k d}: Bool can Panic, e, d, Mutate 'set
 ```
 
 Insert a new element into the HashSet
 Returns True if the key is newly inserted
 Returns False if the key already existed
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L36)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L38)
 
 ---
 
-### HashSet.remove
+## remove {#remove}
 
 ```ante
-HashSet.remove (set: mut HashSet k) (key: ref k) {_: Hash k} {_: Eq k e}: Bool can e
+remove (set: mut HashSet k) (key: ref k) {_: Eq k e} {_: Drop k d}: Bool can e, d, Mutate 'set
 ```
 
 Remove an element from the HashSet
 Returns True if the key existed and was removed
 Return False if the key was not present in the HashSet
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L42)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L45)
 
 ---
 
-### HashSet.extend
+## extend {#extend}
 
 ```ante
-HashSet.extend (set: mut HashSet k) (s: s) {_: Stream s k e} {_: Hash k} {_: Eq k e}: Unit can Panic, e
+extend (set: mut HashSet k) (stream: s) {_: Stream s k e} {_: Eq k e} {_: Drop k d}: Unit can Panic, e, d, Mutate 'set
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L45)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L49)
 
 ---
 
-### HashSet.retain
+## retain {#retain}
 
 ```ante
-HashSet.retain (set: mut HashSet k) (predicate: fn k [_] -> Bool) {_: Copy k}: Unit
+retain (set: mut HashSet k) (predicate: fn (ref k) [env] -> Bool) {_: Drop k d} {_: Drop env d}: Unit can d, Mutate 'set
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L49)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L54)
 
 ---
 
-### HashSet.merge
+## merge {#merge}
 
 ```ante
-HashSet.merge (dst: mut HashSet k) (src: HashSet k) {_: Hash k} {_: Eq k e}: Unit can Panic, e
+merge (dst: mut HashSet k h) (src: HashSet k h) {_: Eq k e} {_: Drop k d}: Unit can Panic, e, d, Mutate 'dst
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L57)
+Insert every key of `src` into `dst`.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L59)
 
 ---
 
-### HashSet.keys
+## keys {#keys}
 
 ```ante
-(HashSet.keys: fn (ref (HashSet k)) -> (fn Unit [(ref (HashMap k Unit))] -> Unit can Emit k) is pure) (set: ref (HashSet k))
+(keys: fn (ref 'set (HashSet k)) -> (fn Unit [ref 'set.inner (HashMap k Unit)] -> Unit can Emit (ref 'set.inner! k)) is pure) (set: ref 'set (HashSet k))
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L60)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L63)
 
 ---
 
@@ -163,33 +169,53 @@ HashSet.merge (dst: mut HashSet k) (src: HashSet k) {_: Hash k} {_: Eq k e}: Uni
 <details>
 <summary>Show Implicits</summary>
 
-## stream_set
+## stream_set {#stream_set}
 
 ```ante
 impl stream_set: Stream (HashSet k) k pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L63)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L67)
 
 ---
 
-## stream_ref_hashset
+## stream_ref_hashset {#stream_ref_hashset}
 
 ```ante
-impl stream_ref_hashset: Stream (ref HashSet k) k pure
+impl stream_ref_hashset: Stream (ref 'm HashSet k) (ref 'm! k) pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L70)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L71)
 
 ---
 
-## print_hashset
+## clone_hashset {#clone_hashset}
+
+```ante
+impl clone_hashset {_: Clone k}: Clone (HashSet k)
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L80)
+
+---
+
+## print_hashset {#print_hashset}
 
 ```ante
 impl print_hashset {_: Display k e}: Display (HashSet k) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/HashSet.an#L75)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L84)
+
+---
+
+## drop_hashset {#drop_hashset}
+
+```ante
+impl drop_hashset {_: Drop k d}: Drop (HashSet k h) d
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L99)
 
 </details>
 

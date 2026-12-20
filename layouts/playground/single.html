@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+  <head>
+    {{ partial "headers.html" . }}
+    {{ partial "custom_headers.html" . }}
+  </head>
+
+  <body>
+    <div id="all">
+        {{ partial "top.html" . }}
+        {{ partial "nav.html" . }}
+
+        {{ $examples := slice }}
+        {{ range sort (.Site.Data.playground | default slice) "weight" }}
+            {{ $examples = $examples | append (dict "title" .title "code" .code) }}
+        {{ end }}
+
+        <div id="content">
+            <div class="playground" id="playground" data-base="{{ "playground/" | relURL }}" data-docs="{{ "docs/stdlib/" | relURL }}">
+                <div class="playground-toolbar">
+                    <h1 class="playground-title">{{ .Title }}</h1>
+
+                    <button type="button" class="playground-button playground-run" id="playground-run" disabled>
+                        <i class="fa fa-play" aria-hidden="true"></i> Run <kbd id="playground-run-key">Ctrl ↵</kbd>
+                    </button>
+                    <button type="button" class="playground-button playground-stop" id="playground-stop" hidden>
+                        <i class="fa fa-stop" aria-hidden="true"></i> Stop
+                    </button>
+
+                    <label class="playground-select">
+                        <span class="sr-only">Load an example</span>
+                        <select id="playground-example">
+                            <option value="" selected disabled>Examples</option>
+                            {{ range $index, $example := $examples }}
+                            <option value="{{ $index }}">{{ $example.title }}</option>
+                            {{ end }}
+                        </select>
+                        <i class="fa fa-angle-down" aria-hidden="true"></i>
+                    </label>
+
+                    <button type="button" class="playground-button" id="playground-share">
+                        <i class="fa fa-link" aria-hidden="true"></i> <span>Share</span>
+                    </button>
+
+                    <span class="playground-status" id="playground-status" role="status" aria-live="polite">Loading the compiler…</span>
+                </div>
+
+                <div class="playground-panes">
+                    <div class="playground-panel playground-editor" id="playground-editor" aria-label="Ante source code"></div>
+
+                    <div class="playground-side">
+                        <section class="playground-panel playground-output">
+                            <header>
+                                <span>Output</span>
+                                <span class="playground-run-state" id="playground-run-state"></span>
+                            </header>
+                            <div class="playground-progress" id="playground-progress" hidden><div></div></div>
+                            <pre id="playground-output" tabindex="0" aria-live="polite"><span class="playground-hint">Press Run to compile and run this program. Everything happens in your browser.</span></pre>
+                        </section>
+
+                        <section class="playground-panel playground-problems" id="playground-problems" hidden>
+                            <header>
+                                <span>Problems</span>
+                                <span class="playground-run-state" id="playground-problem-count"></span>
+                            </header>
+                            <ol id="playground-problem-list"></ol>
+                        </section>
+                    </div>
+                </div>
+
+                <noscript>
+                    <p class="playground-noscript">The playground compiles and runs Ante in your browser, which needs JavaScript.</p>
+                </noscript>
+            </div>
+        </div>
+        <!-- /#content -->
+
+        {{ partial "footer.html" . }}
+    </div>
+    <!-- /#all -->
+
+    {{ partial "scripts.html" . }}
+
+    <script type="application/json" id="playground-examples">{{ $examples | jsonify | safeJS }}</script>
+    <script src="{{ "js/vendor/codemirror.bundle.js" | relURL }}"></script>
+    <script src="{{ "js/playground.js" | relURL }}"></script>
+  </body>
+</html>

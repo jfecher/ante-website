@@ -1,7 +1,7 @@
 +++
 title = "Std.C"
 categories = ["docs"]
-weight = 1
+weight = 3
 +++
 
 ```ante
@@ -17,7 +17,7 @@ import Std.C
 
 ---
 
-## String
+## String {#String}
 
 ```ante
 type String =
@@ -27,23 +27,11 @@ type String =
 A C string is a pointer to a null-terminated character array.
 This is meant to be used qualified as `C.String`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L9)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L6)
 
 ---
 
-### String.new
-
-```ante
-String.new (s: Std.Prelude.String): String
-```
-
-Copy a prelude string, append a '\0', and return it as a new C.String
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L14)
-
----
-
-## VoidPtr
+## VoidPtr {#VoidPtr}
 
 ```ante
 type VoidPtr = Ptr U8
@@ -51,41 +39,29 @@ type VoidPtr = Ptr U8
 
 A convenience type for translating C APIs
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L18)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L31)
 
 ---
 
-## File
+## File {#File}
 
 ```ante
 type File =
     f: Ptr Unit
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L57)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L85)
 
 ---
 
-## FilePos
+## FilePos {#FilePos}
 
 ```ante
 type FilePos =
     f: Ptr Unit
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L58)
-
----
-
-## Clock
-
-```ante
-type Clock =
-    sec: I64
-    nsec: I64
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L83)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L87)
 
 ---
 
@@ -93,283 +69,298 @@ type Clock =
 
 ---
 
-## puts
+## from_string {#from_string}
+
+```ante
+from_string (s: Std.Prelude.String): String can Fail
+```
+
+Copy a prelude string, append a '\0', and return it as a new C.String
+This always allocates, even if the original string already has a null terminator.
+This is so the returned C.String can always be freed separately regardless of how it was created.
+This will Fail if the string already contains any '\0' bytes.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L15)
+
+---
+
+## puts {#puts}
 
 ```ante
 puts: fn String -> I32 can Fs
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L22)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L36)
 
 ---
 
-## putchar
+## putchar {#putchar}
 
 ```ante
 putchar: fn Char -> Unit can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L23)
-
----
-
-## getchar
-
-```ante
-getchar: fn Unit -> I32 can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L24)
-
----
-
-## exit
-
-```ante
-exit: fn I32 -> Never
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L25)
-
----
-
-## system
-
-```ante
-system: fn String -> I32 can IO
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L26)
-
----
-
-## strlen
-
-```ante
-strlen: fn String -> Usz
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L27)
-
----
-
-## malloc
-
-```ante
-malloc (size: Usz): Ptr a
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L38)
 
 ---
 
-## calloc
+## getchar {#getchar}
 
 ```ante
-calloc (items: Usz) (size: Usz): Ptr a
+getchar: fn Unit -> I32 can Fs
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L41)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L40)
 
 ---
 
-## realloc
+## exit {#exit}
 
 ```ante
-realloc (ptr: Ptr a) (size: Usz): Ptr a
+exit: fn I32 -> Never
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L42)
+
+---
+
+## system {#system}
+
+```ante
+system: fn String -> I32 can Fs, Net
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L44)
 
 ---
 
-## free
+## strlen {#strlen}
 
 ```ante
-free (ptr: Ptr a): Unit
+strlen: fn String -> Usz
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L47)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L46)
 
 ---
 
-## memcpy
+## strerror {#strerror}
 
 ```ante
-memcpy (dest: Ptr a) (src: Ptr b) (count: Usz): Ptr a
+strerror: fn I32 -> String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L50)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L48)
 
 ---
 
-## memcmp
+## malloc {#malloc}
 
 ```ante
-memcmp (lhs: Ptr a) (rhs: Ptr b) (size: Usz): I32
+malloc (size: Usz): Ptr a
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L53)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L60)
 
 ---
 
-## fopen
+## calloc {#calloc}
 
 ```ante
-fopen: fn String String -> File can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L63)
-
----
-
-## fclose
-
-```ante
-fclose: fn File -> Unit can Fs
+calloc (items: Usz) (size: Usz): Ptr a
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L64)
 
 ---
 
-## fputs
+## realloc {#realloc}
 
 ```ante
-fputs: fn String File -> I32 can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L66)
-
----
-
-## fputc
-
-```ante
-fputc: fn I32 File -> I32 can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L67)
-
----
-
-## fwrite
-
-```ante
-fwrite: fn VoidPtr Usz Usz File -> Usz can Fs
+realloc (ptr: Ptr a) (size: Usz): Ptr a
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L68)
 
 ---
 
-## fgetc
+## free {#free}
 
 ```ante
-fgetc: fn File -> I32 can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L70)
-
----
-
-## fgets
-
-```ante
-fgets: fn String I32 File -> String can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L71)
-
----
-
-## ungetc
-
-```ante
-ungetc: fn I32 File -> I32 can Fs
+free (ptr: Ptr a): Unit
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L72)
 
 ---
 
-## fgetpos
+## memcpy {#memcpy}
 
 ```ante
-fgetpos: fn File FilePos -> Unit can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L74)
-
----
-
-## ftell
-
-```ante
-ftell: fn File -> I32 can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L75)
-
----
-
-## fsetpos
-
-```ante
-fsetpos: fn File FilePos -> Unit can Fs
+memcpy (dest: Ptr a) (src: Ptr b) (count: Usz): Unit
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L76)
 
 ---
 
-## fseek
+## memcmp {#memcmp}
 
 ```ante
-fseek: fn File I32 I32 -> I32 can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L77)
-
----
-
-## feof
-
-```ante
-feof: fn File -> I32 can Fs
-```
-
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L79)
-
----
-
-## ferror
-
-```ante
-ferror: fn File -> I32 can Fs
+memcmp (lhs: Ptr a) (rhs: Ptr b) (size: Usz): I32
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L80)
 
 ---
 
-## clock_gettime
+## fopen {#fopen}
 
 ```ante
-clock_gettime: fn I32 (Ptr Clock) -> I32 can Fs
+fopen: fn String String -> File can Fs
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L88)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L94)
 
 ---
 
-## nanosleep
+## fclose {#fclose}
 
 ```ante
-nanosleep: fn (Ptr Clock) (Ptr Clock) -> I32 can Fs
+fclose: fn File -> Unit can Fs
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L89)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L96)
+
+---
+
+## fputs {#fputs}
+
+```ante
+fputs: fn String File -> I32 can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L99)
+
+---
+
+## fputc {#fputc}
+
+```ante
+fputc: fn I32 File -> I32 can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L101)
+
+---
+
+## fwrite {#fwrite}
+
+```ante
+fwrite: fn VoidPtr Usz Usz File -> Usz can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L103)
+
+---
+
+## fgetc {#fgetc}
+
+```ante
+fgetc: fn File -> I32 can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L106)
+
+---
+
+## fgets {#fgets}
+
+```ante
+fgets: fn String I32 File -> String can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L108)
+
+---
+
+## fread {#fread}
+
+```ante
+fread: fn VoidPtr Usz Usz File -> Usz can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L110)
+
+---
+
+## ungetc {#ungetc}
+
+```ante
+ungetc: fn I32 File -> I32 can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L112)
+
+---
+
+## fgetpos {#fgetpos}
+
+```ante
+fgetpos: fn File FilePos -> I32 can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L115)
+
+---
+
+## ftell {#ftell}
+
+```ante
+ftell: fn File -> I64 can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L117)
+
+---
+
+## fsetpos {#fsetpos}
+
+```ante
+fsetpos: fn File FilePos -> I32 can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L119)
+
+---
+
+## fseek {#fseek}
+
+```ante
+fseek: fn File I64 I32 -> I32 can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L121)
+
+---
+
+## feof {#feof}
+
+```ante
+feof: fn File -> I32 can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L124)
+
+---
+
+## ferror {#ferror}
+
+```ante
+ferror: fn File -> I32 can Fs
+```
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L126)
 
 ---
 
@@ -380,23 +371,23 @@ nanosleep: fn (Ptr Clock) (Ptr Clock) -> I32 can Fs
 <details>
 <summary>Show Implicits</summary>
 
-## copy_cstring
+## copy_cstring {#copy_cstring}
 
 ```ante
 impl copy_cstring: Copy String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L10)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L8)
 
 ---
 
-## copy_file
+## copy_file {#copy_file}
 
 ```ante
 impl copy_file: Copy File
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L60)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/C.an#L90)
 
 </details>
 

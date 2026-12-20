@@ -1,7 +1,7 @@
 +++
 title = "Std.Char"
 categories = ["docs"]
-weight = 2
+weight = 5
 +++
 
 ```ante
@@ -17,27 +17,27 @@ import Std.Char
 
 ---
 
-## is_ascii
+## is_ascii {#is_ascii}
 
 ```ante
 is_ascii (c: Char): Bool
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L4)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L2)
 
 ---
 
-## is_digit
+## is_digit {#is_digit}
 
 ```ante
 is_digit (c: Char): Bool
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L6)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L5)
 
 ---
 
-## is_alpha
+## is_alpha {#is_alpha}
 
 ```ante
 is_alpha (c: Char): Bool
@@ -47,47 +47,47 @@ is_alpha (c: Char): Bool
 
 ---
 
-## is_alphanumeric
+## is_alphanumeric {#is_alphanumeric}
 
 ```ante
 is_alphanumeric (c: Char): Bool
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L12)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L13)
 
 ---
 
-## is_whitespace
+## is_whitespace {#is_whitespace}
 
 ```ante
 is_whitespace (c: Char): Bool
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L15)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L17)
 
 ---
 
-## to_ascii_lower
+## to_ascii_lower {#to_ascii_lower}
 
 ```ante
 to_ascii_lower (c: Char): Char
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L18)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L21)
 
 ---
 
-## to_ascii_upper
+## to_ascii_upper {#to_ascii_upper}
 
 ```ante
 to_ascii_upper (c: Char): Char
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L23)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L27)
 
 ---
 
-## to_digit
+## to_digit {#to_digit}
 
 ```ante
 to_digit (c: Char): Maybe U8
@@ -95,5 +95,5 @@ to_digit (c: Char): Maybe U8
 
 If this char is a digit in base 10, return the digit as an integer.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L29)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Char.an#L34)
 

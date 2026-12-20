@@ -13,3 +13,9 @@
 
 <!-- owl carousel -->
 <script src="{{ .Site.BaseURL }}js/owl.carousel.min.js"></script>
+
+<!-- Search across the standard library docs -->
+{{ with .File }}{{ if eq .Dir "docs/stdlib/" }}
+<script src="{{ "js/vendor/fuzzysort.min.js" | relURL }}"></script>
+<script src="{{ "js/stdlib-search.js" | relURL }}"></script>
+{{ end }}{{ end }}

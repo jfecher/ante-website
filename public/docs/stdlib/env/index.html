@@ -159,6 +159,9 @@
                 <a href="https://antelang.org//docs/stdlib">Stdlib</a>
             </li>
             <li class="dropdown">
+                <a href="https://antelang.org//playground">Playground</a>
+            </li>
+            <li class="dropdown">
                 <a href="https://antelang.org//docs/ideas">Ideas</a>
             </li>
             <li class="dropdown">
@@ -233,6 +236,26 @@
 </div>
 
         <div id="content">
+            
+            
+            
+
+
+<div class="container">
+    <div class="stdlib-search" id="stdlib-search" data-index="/docs/stdlib/search-index.json" data-base="/docs/stdlib/">
+        <div class="stdlib-search-box">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input type="search" id="stdlib-search-input" autocomplete="off" autocapitalize="off" spellcheck="false"
+                   placeholder="Search by name or type, e.g. push or Vec a -> Usz"
+                   aria-label="Search the standard library" role="combobox" aria-autocomplete="list"
+                   aria-expanded="false" aria-controls="stdlib-search-results">
+            <kbd title="Press / to search">/</kbd>
+        </div>
+        <div class="stdlib-search-panel" id="stdlib-search-results" role="listbox" hidden></div>
+    </div>
+</div>
+
+
             <div class="container" id="post-container">
                 <div class="row">
                     
@@ -253,13 +276,85 @@
         
         
         <li>
+            <a href="/docs/stdlib/array/">Std.Array</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/bitwise/">Std.Bitwise</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/c/">Std.C</a>
             
         </li>
         
         
         <li>
+            <a href="/docs/stdlib/cast/">Std.Cast</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/char/">Std.Char</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/deque/">Std.Collections.Deque</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/hashmap/">Std.Collections.HashMap</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/hashset/">Std.Collections.HashSet</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/heap/">Std.Collections.Heap</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/ordmap/">Std.Collections.OrdMap</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/ordset/">Std.Collections.OrdSet</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/seq/">Std.Collections.Seq</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/seqmap/">Std.Collections.SeqMap</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/vec/">Std.Collections.Vec</a>
             
         </li>
         
@@ -343,13 +438,7 @@
         
         
         <li>
-            <a href="/docs/stdlib/hashmap/">Std.HashMap</a>
-            
-        </li>
-        
-        
-        <li>
-            <a href="/docs/stdlib/hashset/">Std.HashSet</a>
+            <a href="/docs/stdlib/file/">Std.IO.File</a>
             
         </li>
         
@@ -367,19 +456,31 @@
         
         
         <li>
+            <a href="/docs/stdlib/mem/">Std.Mem</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/num/">Std.Num</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/prelude/">Std.Prelude</a>
             
         </li>
         
         
         <li>
-            <a href="/docs/stdlib/rc/">Std.Rc</a>
+            <a href="/docs/stdlib/print/">Std.Print</a>
             
         </li>
         
         
         <li>
-            <a href="/docs/stdlib/seq/">Std.Seq</a>
+            <a href="/docs/stdlib/rc/">Std.Rc</a>
             
         </li>
         
@@ -403,7 +504,37 @@
         
         
         <li>
-            <a href="/docs/stdlib/sync/">Std.Sync</a>
+            <a href="/docs/stdlib/arc/">Std.Sync.Arc</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/atomic/">Std.Sync.Atomic</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/condvar/">Std.Sync.Condvar</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/maybeatomic/">Std.Sync.MaybeAtomic</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/mutex/">Std.Sync.Mutex</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/thread/">Std.Sync.Thread</a>
             
         </li>
         
@@ -415,13 +546,19 @@
         
         
         <li>
-            <a href="/docs/stdlib/time/">Std.Time</a>
+            <a href="/docs/stdlib/duration/">Std.Time.Duration</a>
             
         </li>
         
         
         <li>
-            <a href="/docs/stdlib/vec/">Std.Vec</a>
+            <a href="/docs/stdlib/instant/">Std.Time.Instant</a>
+            
+        </li>
+        
+        
+        <li>
+            <a href="/docs/stdlib/time/">Std.Time</a>
             
         </li>
         
@@ -447,14 +584,14 @@
 <h1 id="functions">Functions</h1>
 <hr>
 <h2 id="args">args</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">args</span> <span class="p">()</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">String</span><span class="p">,</span> <span class="kt">Fs</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">args</span> <span class="p">()</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">String</span>
 </code></pre></div><p>Stream the CLI arguments the program was invoked with, including
 the program name as the first element. Note:</p>
 <ul>
 <li>The program name as argument 0 is only a convention, it is not guaranteed</li>
 <li>It is possible for external code to mutate these CLI arguments</li>
 </ul>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Env.an#L14">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Env.an#L12">source</a></p>
 
                         </div>
                         
@@ -585,6 +722,12 @@ the program name as the first element. Note:</p>
 
 
 <script src="https://antelang.org/js/owl.carousel.min.js"></script>
+
+
+
+<script src="/js/vendor/fuzzysort.min.js"></script>
+<script src="/js/stdlib-search.js"></script>
+
 
 
   </body>
