@@ -1,0 +1,16 @@
+weight: 1
+title: "Hello, World"
+code: |
+    // Welcome to the Ante playground!
+    // Everything here runs locally in your browser. Edit the code and press Run.
+
+    // `main` is the program's entry point. Code will start executing here
+    main () =
+        greet "World"
+
+        // Types are inferred and errors are shown as you type
+        answer = 6 * 7
+        println "The answer is ${answer}"
+
+    greet (name: String): Unit can Print =
+        println "Hello, ${name}!"

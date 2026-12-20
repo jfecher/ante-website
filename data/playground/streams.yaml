@@ -1,0 +1,35 @@
+weight: 3
+title: "Streams"
+code: |
+    import Std.Stream.take, take_while, sum
+
+    main () =
+        // Streams are lazy, so only the first 10 numbers are computed
+        println "The first 10 Fibonacci numbers:"
+        take fibonacci 10 |> iter println
+
+        // `divisible_by _ 2` is equivalent to `fn x -> divisible_by x 2`, this is called "explicit currying"
+        // and unlike currying in other languages, we can curry arguments in any order.
+        println "The first 5 even ones, squared:"
+        fibonacci
+            |> filter (divisible_by _ 2)
+            |> map (fn x -> x * x)
+            |> take 5
+            |> iter println
+
+        total = fibonacci |> take_while (_ < 100) |> sum 0
+        println "The ones below 100 add up to ${total}"
+
+    // A stream is any function which emits values
+    fibonacci (): Unit can Emit U64 =
+        // `loop` is sugar for an immediately-invoked recursive function.
+        // Ante also has normal `for` and `while` loops which we could have
+        // used instead, but this avoids mutable state. That's not so important
+        // here but it can be nice not having to track the current state of so
+        // many mutable variables in your head in larger programs.
+        loop (current = 0) (next = 1) ->
+            emit current
+            recur next (current + next)
+
+    divisible_by (a: U64) (b: U64): Bool =
+        a %% b  // The `%%` operator is shorthand for `a % b == 0`

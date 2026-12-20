@@ -1,0 +1,49 @@
+weight: 4
+title: "Seq"
+code: |
+    // Seq is a persistent vector/array type with performance much closer to mutable
+    // containers than other persistent ones!
+    //
+    // The core idea is each Seq holds its own length and a shared buffer with its
+    // elements stored contiguously and inline. The shared buffer also remembers the
+    // furthest length pushed to by any shared Seq. If a Seq wants push and it is at
+    // this shared internal length already, that means there can't be any other Seq
+    // looking past that length, so it is safe to do a mutable push. Additionally,
+    // reference counting and copy on write are used to make even more operations
+    // mutable in practice. As a result, it is common to see Seq perform over an order
+    // of magnitude faster than other persistent vector types, and roughly on par,
+    // if a bit slower than mutable vector types.
+    //
+    // That said, Seq does have some worst-case sharing patterns which can cause it
+    // to perform an O(n) fork more frequently. Read its documentation in the Stdlib
+    // docs for more information, and always benchmark for best performance.
+    shared type Edit =
+       | Write String
+       | Undo
+
+    main () =
+        // Two recipes starting from the same draft
+        draft = Seq.of ["flour", "water"]
+        bread = push (clone draft) "yeast"  // Seq clones are cheap Rc increments
+        pasta = push (clone draft) "eggs"
+
+        // The draft is unchanged
+        println "Draft: ${draft}"
+        println "Bread: ${bread}"
+        println "Pasta: ${pasta}"
+
+        // Persistent types make undo easy since we can keep a snapshot of every
+        // version of the text without copying it
+        edits = [Write "The", Write "quick", Write "red", Undo, Write "brown", Write "fox"]
+        text, history = foldl edits (Seq.empty (), Seq.empty ()) apply
+        println "Text: ${text}"
+        println "History: ${history}"
+
+    apply ((text: Seq String), (history: Seq (Seq String))) (edit: Edit): Seq String, Seq (Seq String) can Panic =
+        match edit
+        // The new text and the snapshot share the same buffer. Since no other Seq
+        // has pushed past the end of `text`, this push is done in place.
+        | Write word -> push (clone text) word, push history text
+        // Undo goes back to the last snapshot, and this Panics if history is empty.
+        // Homework! Try adding error handling to ignore the undo instead of panicking.
+        | Undo -> clone history.[len history - 1], remove_last history

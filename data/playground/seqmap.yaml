@@ -1,0 +1,52 @@
+weight: 5
+title: "SeqMap"
+code: |
+    // SeqMap is a persistent hash map with performance much closer to mutable
+    // hash map types than other persistent maps.
+    //
+    // The core idea is to build on the efficient Seq type by keeping a log of each
+    // insert and removal that is shared between all clones. Each SeqMap remembers
+    // how much of the log it can see and ignores anything afterward. Links are kept
+    // on each element of the log to jump to the desired element direcly rather than
+    // following the entire chain of inserts and removals for that element. When forking
+    // or resizing occurs, the log gets compacted to remove insert, remove pairs and
+    // specialize the links to the current map now that its data becomes fully owned.
+    //
+    // That said, SeqMap does have some worst-case sharing patterns which can cause it
+    // to perform an O(n) fork more frequently. Read its documentation in the Stdlib
+    // docs for more information, and always benchmark for best performance.
+    import Std.Collections.SeqMap.module, type, impl
+
+    // A small language with numbers, variables, addition, and `let name = value in body`
+    shared type Expr =
+       | Number I32
+       | Variable String
+       | Plus Expr Expr
+       | Let String Expr Expr
+
+    main () =
+        // Sale prices are the usual prices with one changed
+        prices = SeqMap.of [("tea", 3), ("cake", 5)]
+        sale = insert (clone prices) "cake" 4
+
+        println "Usual prices: ${prices}"
+        println "Sale prices: ${sale}"
+
+        // This program is `let x = 1 in (let x = 10 in x + 1) + x`
+        inner = Let "x" (Number 10) (Plus (Variable "x") (Number 1))
+        program = Let "x" (Number 1) (Plus inner (Variable "x"))
+        println "The program's answer is ${evaluate program (SeqMap.empty ())}"
+
+    evaluate (expr: Expr) (scope: ref SeqMap String I32): I32 can Panic =
+        match expr
+        | Number value -> value
+        | Plus left right -> evaluate left scope + evaluate right scope
+        | Variable name ->
+            match get scope name
+            | Some value -> value.*
+            | None -> panic "Undefined variable '${name}'"
+        | Let name value body ->
+            // `name` is only defined within `body`. `scope` itself is unchanged,
+            // so there is no need to remove `name` afterward.
+            inner = insert (clone scope) name (evaluate value scope)
+            evaluate body inner

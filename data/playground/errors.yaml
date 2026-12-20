@@ -1,0 +1,45 @@
+weight: 7
+title: "Error handling"
+code: |
+    import Std.String.split, parse_u32
+    import Std.Stream.sum
+    import Std.Throw.type, throw, catch
+
+    type ScoreError =
+       | NotANumber String
+       | TooHigh U32
+
+    main () =
+        // `parse_u32` can `Fail`. `try` converts a `Fail` effect into a Maybe value.
+        println (parse_u32 "42" ~> try)
+        println (parse_u32 "forty-two" ~> try)
+
+        // `total` can throw a ScoreError. `catch` converts a thrown error into a Result.
+        for line in ["72 88 95", "72 eighty 95", "72 880 95"] do
+            print "${line}: "
+            match total line ~> catch
+            | Ok points -> println "${points} points"
+            | Error error -> println (describe error)
+
+    // Errors do not need to be checked here. If `parse_score` throws,
+    // the error propagates to the caller's handler.
+    //
+    // Compared to monads, effects let us write in a direct style, and we
+    // never need monad combinators, `lift`, etc.
+    total (line: String): U32 can Throw ScoreError =
+        split line ' ' |> map parse_score |> sum 0
+
+    // `Fail` carries no information on what went wrong, so we use `on_fail`
+    // to throw a more specific error instead
+    parse_score (text: String): U32 can Throw ScoreError =
+        score = parse_u32 (clone text) ~> on_fail do
+            // Exceptions implemented as a library!
+            throw (NotANumber text)
+
+        if score > 100 then throw (TooHigh score)
+        score
+
+    describe (error: ScoreError): String =
+        match error
+        | NotANumber text -> "'${text}' is not a number"
+        | TooHigh score -> "${score} is more than 100"

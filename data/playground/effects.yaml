@@ -1,0 +1,49 @@
+weight: 8
+title: "Effects and handlers"
+code: |
+    // An effect declares operations without defining what they do
+    effect Log =
+        log: fn String -> Unit
+
+    main () =
+        // The caller chooses what `log` does by applying a handler, usually via `~>`
+        println "Printing logs:"
+        println (gcd 48 18 ~> print_logs)
+
+        // `foo ~> handler` is just sugar for `handler (fn () -> foo)`
+        println "Ignoring logs:"
+        println (ignore_logs (fn () -> gcd 48 18))
+
+        // Handlers can be chained. Each `log` is handled by `prefix_logs`,
+        // which logs a new message for `print_logs` to handle.
+        println "Prefixing logs:"
+        println (gcd 48 18 ~> prefix_logs "math" ~> print_logs)
+
+    // Functions declare the effects they use after `can`.
+    // If you remove `can Log`, you'll get an error.
+    // This also means functions without `can Panic` cannot Panic (although they may still abort).
+    gcd (a: U32) (b: U32): U32 can Log =
+        log "gcd ${a} ${b}"
+        if b == 0 then a else gcd b (a % b)
+
+    // A handler defines what each operation does, like `impl` does for a trait.
+    // Compared to traits, effects have `resume` and can use it to resume from the
+    // code the effect was performed in. If `resume` is called in a tail position (called last,
+    // as it is here), it is no different from an ordinary call. If it is elsewhere though, we
+    // can implement unique control-flow patterns such as exceptions, async, or streams.
+    print_logs (f: once fn Unit => a can Log, e): a can Print, e =
+        handle f ()
+        | log message ->
+            println "  ${message}"
+            resume ()
+
+    ignore_logs (f: once fn Unit => a can Log, e): a can e =
+        handle f ()
+        | log _ -> resume ()
+
+    // Handlers can use effects as well, including the one they handle
+    prefix_logs (f: once fn Unit => a can Log, e) (prefix: String): a can Log, e =
+        handle f ()
+        | log message ->
+            log "[${prefix}] ${message}"
+            resume ()

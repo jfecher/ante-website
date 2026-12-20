@@ -1,0 +1,37 @@
+weight: 6
+title: "Traits"
+code: |
+    // A trait is just a struct of functions (with a shared environment, like a closure),
+    // and each impl is just a value of that type
+    trait Describe t =
+        describe: fn t -> String
+
+    main () =
+        announce true
+        announce (-5)
+        announce (false, 42)
+
+        // Impls are ordinary values and can also be passed explicitly
+        announce true {describe_bool}
+
+    // Implicit parameters are written in braces and are passed automatically by callers
+    // as long as an implicit with a matching type is in scope.
+    announce (x: t) {Describe t}: Unit can Print =
+        println "It is ${describe x}"
+
+    // A nice benefit of impls being normal values is they're named like any other value.
+    // Names let you import them explicitly and use them for disambiguation.
+    impl describe_bool: Describe Bool with
+        describe b = if b then "yes" else "no"
+
+    // There's no global coherence in Ante either. We could implement a new `Print I32` impl
+    // if we wanted, shadowing the one from the Prelude. Types with invariants that depend on
+    // which impl is used like `HashMap` take a type parameter instead that is matched to an
+    // impl and ensures it uses the same impl everywhere it is used.
+    impl describe_i32: Describe I32 with
+        describe x = if x < 0 then "negative" else "non-negative"
+
+    // Impls which require other impls are just implicit functions, taking these other impls
+    // as parameters. This one works for any pair whose elements can both be described.
+    impl describe_pair {Describe a} {Describe b}: Describe (a, b) with
+        describe (first, second) = "${describe first} and ${describe second}"

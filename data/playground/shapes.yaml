@@ -1,0 +1,40 @@
+weight: 2
+title: "Pattern matching"
+code: |
+    import Std.Stream.sum
+
+    // `shared` types opt-out of ownership to make them easier to use. In practice they are usually reference counted.
+    // Fields after `with` are common to every variant, so every Shape variant has a name.
+    shared type Shape =
+       | Circle (radius: U32)
+       | Rectangle (width: U32) (height: U32)
+       | Triangle (base: U32) (height: U32)
+       with name: String
+
+    main () =
+        shapes = [Circle 3 "plate", Rectangle 2 5 "door", Rectangle 4 4 "tile", Triangle 4 6 "sail"]
+
+        for shape in shapes do
+            // No need to match on each variant to access the shape's name
+            println "The ${shape.name} is a ${kind shape} with area ${area shape}"
+
+        total = shapes |> map area |> sum 0
+        println "Total area: ${total}"
+
+    area (shape: Shape): U32 =
+        match shape
+        // `..` ignores any remaining fields
+        | Circle radius .. -> 3 * radius * radius
+        | Rectangle width height .. -> width * height
+        | Triangle base height .. -> base * height / 2
+
+    kind (shape: Shape): String =
+        match shape
+        | Circle .. -> "circle"
+        | Triangle .. -> "triangle"
+        // `..rectangle` collects the variant's fields into a `Shape.Rectangle`
+        | Rectangle ..rectangle -> if is_square rectangle then "square" else "rectangle"
+
+    // Each variant is also its own type, so this function only accepts rectangles
+    is_square (rectangle: Shape.Rectangle): Bool =
+        rectangle.width == rectangle.height
