@@ -1,7 +1,7 @@
 +++
 title = "Std.Stream"
 categories = ["docs"]
-weight = 28
+weight = 29
 +++
 
 ```ante
@@ -26,7 +26,7 @@ trait Stream t a (e: effect) =
 
 Stream the contents of `t`, emitting each element via the `Emit a` effect
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L19)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L18)
 
 ---
 
@@ -38,12 +38,12 @@ Stream the contents of `t`, emitting each element via the `Emit a` effect
 
 ```ante
 effect Emit a =
-    emit: fn a -> Unit
+    once emit: fn a -> Unit
 ```
 
 Emit a single item of type `a`. Another name for this is `Yield`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L6)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L5)
 
 ---
 
@@ -59,7 +59,7 @@ Common control-flow effects for looping
 - break: ends the loop early
 - continue: ends the current iteration of the loop early
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L13)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L12)
 
 ---
 
@@ -77,7 +77,7 @@ Consumes the given stream, applying `f` to each element
 
 E.g. `iter (iota 5) print` will print `01234`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L57)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L56)
 
 ---
 
@@ -98,7 +98,7 @@ for i in iota 5 do
     print i
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L74)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L73)
 
 ---
 
@@ -108,7 +108,7 @@ for i in iota 5 do
 while (condition: fn Unit [c] -> Bool can e) {_: Drop c e} (body: fn Unit [b] -> Unit can Loop, e) {_: Drop b e}: Unit can e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L86)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L85)
 
 ---
 
@@ -122,7 +122,7 @@ Applies `f` to each element from the stream, re-emitting each result.
 
 Given `a1, a2, .., aN`, emit `f a1, f a2, .., f aN`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L97)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L96)
 
 ---
 
@@ -136,7 +136,7 @@ Re-emits only the elements from the original stream for which `f elem` is true
 
 E.g. `filter (iota 5) (_ > 2)` will emit `3` and `4`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L107)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L106)
 
 ---
 
@@ -150,7 +150,7 @@ Performs a combined map and filter opereration, applying `f` to each element in
 the stream, filtering out any elements for which `None` is returned, leaving only
 the `Some` elements.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L117)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L116)
 
 ---
 
@@ -162,7 +162,7 @@ the `Some` elements.
 
 Given `a1, a2, .., aN`, emit `(0, a1), (1, a2), .., (N-1, aN)`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L127)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L126)
 
 ---
 
@@ -177,7 +177,7 @@ Given `a1, a2, .., aN` and an initial value `initial`, return `f (.. (f (f initi
 Unlike `foldr`, `foldl` is tail-resumptive and thus more efficient. If `f` is commutative, prefer
 `foldl` over `foldr`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L140)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L139)
 
 ---
 
@@ -193,7 +193,7 @@ Unlike `foldl`, `foldr` is not tail-resumptive (the initial `f a1 _` call does n
 until the rest of the stream has been consumed) which limits performance. Prefer `foldl`
 when `f` is commutative.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L156)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L155)
 
 ---
 
@@ -209,21 +209,21 @@ Given `a1, a2, a3, .., aN`, return `f (.. (f (f a1 a2) a3) ..) aN`
 
 This function is tail-resumptive. Fails if the stream is empty.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L168)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L167)
 
 ---
 
 ## map2 {#map2}
 
 ```ante
-(map2: fn s1 s2 {Stream s1 a e1} {Stream s2 b e2} {Copy a} {Copy b} (fn a b [env] -> c can e3) {Drop env e3} -> (once fn Unit [s1, (s2, ((Stream s1 a e1), ((Stream s2 b e2), ((Copy a), ((Copy b), ((fn a b [env] -> c can e3), (Drop env e3)))))))] -> Unit can Panic, e1, e2, e3, Emit c) is pure) (stream1: s1) (stream2: s2) {(_: Stream s1 a e1)} {(_: Stream s2 b e2)} {(_: Copy a)} {(_: Copy b)} (f: fn a b [env] -> c can e3) {(_: Drop env e3)}
+(map2: fn s1 s2 {Stream s1 a e1} {Stream s2 b e2} {Drop a d} {Drop b d} (fn a b [env] -> c can e3) {Drop env e3} -> (once fn Unit [s1, (s2, ((Stream s1 a e1), ((Stream s2 b e2), ((Drop a d), ((Drop b d), ((fn a b [env] -> c can e3), (Drop env e3)))))))] -> Unit can e2, e1, e3, Emit c, d) is pure) (stream1: s1) (stream2: s2) {(_: Stream s1 a e1)} {(_: Stream s2 b e2)} {(_: Drop a d)} {(_: Drop b d)} (f: fn a b [env] -> c can e3) {(_: Drop env e3)}
 ```
 
 Given `a1, a2, .., aN` and `b1, b2, .., bN`, emit `f a1 b1, f a2 b2, .., f aN bN`.
 If the two input streams are not the same length, the length of the resulting stream
 will be the shorter of the two.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L187)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L194)
 
 ---
 
@@ -235,14 +235,14 @@ will be the shorter of the two.
 
 Emit numbers from 0 to `n`, end-exclusive
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L199)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L216)
 
 ---
 
 ## zip {#zip}
 
 ```ante
-(zip: fn s1 s2 {Stream s1 a e1} {Stream s2 b e2} {Copy a} {Copy b} -> (once fn Unit [s1, (s2, ((Stream s1 a e1), ((Stream s2 b e2), ((Copy a), ((Copy b), ((fn a b [fn a b -> a, b is pure] -> a, b is pure), (Drop (fn a b -> a, b is pure) pure Unit)))))))] -> Unit can Panic, e1, e2, Emit (a, b)) is pure) (stream1: s1) (stream2: s2) {(sa: Stream s1 a e1)} {(sb: Stream s2 b e2)} {(_: Copy a)} {(_: Copy b)}
+(zip: fn s1 s2 {Stream s1 a e1} {Stream s2 b e2} {Drop a d} {Drop b d} -> (once fn Unit [s1, (s2, ((Stream s1 a e1), ((Stream s2 b e2), ((Drop a d), ((Drop b d), ((fn a b [fn a b -> a, b is pure] -> a, b is pure), (Drop (fn a b -> a, b is pure) pure Unit)))))))] -> Unit can e2, e1, Emit (a, b), d) is pure) (stream1: s1) (stream2: s2) {(sa: Stream s1 a e1)} {(sb: Stream s2 b e2)} {(_: Drop a d)} {(_: Drop b d)}
 ```
 
 Zip the two streams together, emitting `x, y` for each
@@ -250,7 +250,7 @@ Zip the two streams together, emitting `x, y` for each
 The length of the resulting stream will be the length of the shorter
 of the two streams given.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L207)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L224)
 
 ---
 
@@ -267,7 +267,7 @@ stream is empty, this will be vacuously true.
 If `false` is returned for any element, the stream will not
 be pulled any further and `false` will be returned early.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L217)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L234)
 
 ---
 
@@ -284,7 +284,7 @@ stream is empty, this will be vacuously false.
 If `true` is returned for any element, the stream will not
 be pulled any further and `true` will be returned early.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L230)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L247)
 
 ---
 
@@ -296,7 +296,7 @@ first (stream: s) {_: Stream s a e}: a can Fail, e
 
 Returns the first element of the stream. Fails if the stream is empty
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L238)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L255)
 
 ---
 
@@ -308,7 +308,7 @@ last (stream: s) {_: Stream s a e} {_: Drop a d}: a can Fail, e, d
 
 Returns the final element of the stream. Fails if the stream is empty
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L244)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L261)
 
 ---
 
@@ -320,7 +320,7 @@ nth (stream: s) {_: Stream s a e} {_: Drop a d} (n: Usz): a can Fail, e, d
 
 Returns the nth element of the stream (indexed starting from 0). Fails if the stream's length is `< n`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L256)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L273)
 
 ---
 
@@ -334,7 +334,7 @@ Intersperse an item in between each element of the stream.
 
 Given `a1, a2, .., aN` and `item`, emit `a1, item, a2, item, .., item, aN`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L267)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L284)
 
 ---
 
@@ -348,7 +348,7 @@ Intersperse an item from the given function in between each element of the strea
 
 Given `a1, a2, .., aN` and `item`, emit `a1, item, a2, item, .., item, aN`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L280)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L297)
 
 ---
 
@@ -360,19 +360,19 @@ Given `a1, a2, .., aN` and `item`, emit `a1, item, a2, item, .., item, aN`
 
 Emits all elements from the first stream followed by all elements from the second stream
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L291)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L308)
 
 ---
 
 ## count {#count}
 
 ```ante
-count (stream: s) {_: Stream s a e} {_: Drop a d}: U32 can e, d
+count (stream: s) {_: Stream s a e} {_: Drop a d}: Usz can e, d
 ```
 
 Consume the stream, returning the total number of elements in it
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L297)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L314)
 
 ---
 
@@ -385,7 +385,7 @@ find (stream: s) {_: Stream s a e} {_: Drop a d} (predicate: fn (ref a) [env] ->
 Find an element in the stream for which `predicate` returns true.
 Fails if there is no such element
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L307)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L324)
 
 ---
 
@@ -398,19 +398,19 @@ find_map (stream: s) {_: Stream s a e} (predicate: fn a [env] -> Maybe b can e) 
 Find an element in the stream for which `predicate` returns `Some b`, and return that `b`.
 Fails if there is no such element
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L318)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L335)
 
 ---
 
 ## take {#take}
 
 ```ante
-(take: fn s {Stream s a e} {Drop a d} U32 -> (once fn Unit [s, ((Stream s a e), ((Drop a d), U32))] -> Unit can e, Emit a, d) is pure) (stream: s) {(_: Stream s a e)} {(_: Drop a d)} (initial_n: U32)
+(take: fn s {Stream s a e} {Drop a d} Usz -> (once fn Unit [s, ((Stream s a e), ((Drop a d), Usz))] -> Unit can e, Emit a, d) is pure) (stream: s) {(_: Stream s a e)} {(_: Drop a d)} (initial_n: Usz)
 ```
 
 Re-emit only the first `n` items from the stream
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L330)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L347)
 
 ---
 
@@ -423,19 +423,19 @@ Re-emit only the first `n` items from the stream
 Re-emit items from the stream only while `predicate` keeps returning true.
 When the predicate first returns false, the stream will stop.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L342)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L359)
 
 ---
 
 ## skip {#skip}
 
 ```ante
-(skip: fn s {Stream s a e} {Drop a d} U32 -> (once fn Unit [s, ((Stream s a e), ((Drop a d), U32))] -> Unit can e, Emit a, d) is pure) (stream: s) {(_: Stream s a e)} {(_: Drop a d)} (initial_n: U32)
+(skip: fn s {Stream s a e} {Drop a d} Usz -> (once fn Unit [s, ((Stream s a e), ((Drop a d), Usz))] -> Unit can e, Emit a, d) is pure) (stream: s) {(_: Stream s a e)} {(_: Drop a d)} (initial_n: Usz)
 ```
 
 Skips the first `n` items from the stream, emitting the rest as normal.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L351)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L368)
 
 ---
 
@@ -448,7 +448,7 @@ Skips the first `n` items from the stream, emitting the rest as normal.
 Skips elements while `predicate elem` is true. After the first `false`,
 no more elements will be skipped (including the element itself).
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L364)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L381)
 
 ---
 
@@ -460,7 +460,7 @@ sum (stream: s) {_: Stream s a e} (initial: a) {_: Add a}: a can e
 
 Return the sum of all elements in the stream from the given initial value.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L378)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L395)
 
 ---
 
@@ -472,7 +472,7 @@ product (stream: s) {_: Stream s a e} (initial: a) {_: Mul a}: a can e
 
 Return the product of all elements in the stream from the given initial value.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L388)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L405)
 
 ---
 
@@ -493,7 +493,7 @@ This is the most common stream impl. Most streams will just be thunks
 that emit. This impl is most common in the middle of stream chains since
 functions like `map` and `filter` return such thunks.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L26)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L25)
 
 ---
 
@@ -503,7 +503,7 @@ functions like `map` and `filter` return such thunks.
 impl stream_once_fn: Stream (once fn Unit [env] -> Unit can Emit a, e) a e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L30)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L29)
 
 ---
 
@@ -515,7 +515,7 @@ impl stream_array: Stream (Array n t) t pure
 
 Emits each element in the array
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L35)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L34)
 
 ---
 
@@ -525,7 +525,7 @@ Emits each element in the array
 impl stream_range {n: Num t} {_: Copy t}: Stream (Range t) t pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L43)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L42)
 
 </details>
 

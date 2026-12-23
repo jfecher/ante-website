@@ -285,6 +285,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/box/">Std.Box</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/c/">Std.C</a>
             
         </li>
@@ -528,8 +534,108 @@
                 
                 
                 
-                <a href="/docs/stdlib/string/#from_parts">
-                    <li>from_parts</li>
+                <a href="/docs/stdlib/string/#uninitialized">
+                    <li>uninitialized</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/string/#copy_from">
+                    <li>copy_from</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/string/#with_capacity">
+                    <li>with_capacity</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/string/#push">
+                    <li>push</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/string/#extend_uninitialized">
+                    <li>extend_uninitialized</li>
                 </a>
                 
                 
@@ -555,6 +661,31 @@
                 
                 <a href="/docs/stdlib/string/#len">
                     <li>len</li>
+                </a>
+                
+                
+                    </ul>
+                
+                    </ul>
+                
+            
+        
+    
+        
+        
+            
+                
+                
+                
+                    <ul class="toc-h1">
+                
+                    <ul class="toc-h2">
+                
+                
+                
+                
+                <a href="/docs/stdlib/string/#is_empty">
+                    <li>is_empty</li>
                 </a>
                 
                 
@@ -2251,6 +2382,12 @@
             
         </li>
         
+        
+        <li>
+            <a href="/docs/stdlib/unsafe/">Std.Unsafe</a>
+            
+        </li>
+        
     </ul>
     
 
@@ -2274,38 +2411,78 @@
 <hr>
 <h2 id="String">String</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">type</span> <span class="kt">String</span> <span class="ow">=</span>
-    <span class="n">data</span><span class="o">:</span> <span class="kt">Ptr</span> <span class="kt">Char</span>
-    <span class="n">refcount</span><span class="o">:</span> <span class="kt">Ptr</span> <span class="kt">U32</span>
-    <span class="n">length</span><span class="o">:</span> <span class="kt">U32</span>
-    <span class="n">offset</span><span class="o">:</span> <span class="kt">U32</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L15">source</a></p>
+    <span class="n">characters</span><span class="o">:</span> <span class="kt">Ptr</span> <span class="kt">Char</span>
+    <span class="n">header</span><span class="o">:</span> <span class="kt">Ptr</span> <span class="kt">Header</span>
+    <span class="n">len</span><span class="o">:</span> <span class="kt">U32</span>
+</code></pre></div><p>A container for working with text.</p>
+<p>String is a persistent data type that is thread-safe with fast appends and substrings.
+Internally, it is an ArcSeq specialized to Char elements (with all the Drop machinary removed).</p>
+<p>Strings generally own or share their data, but can also refer to read-only memory (string literals).
+Mutating a string stored in read-only memory will allocate.</p>
+<p>Common operations:</p>
+<ul>
+<li>clone: O(1)</li>
+<li>substr: O(1), sharing the original string&rsquo;s characters</li>
+<li><code>l ++ r</code>: amortized O(len r) when repeatedly appending to the same l</li>
+<li>chars: O(n), stream the characters in the string</li>
+<li>lines: O(n), stream a substring of each line in the original string, excluding the newline character itself.</li>
+</ul>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L30">source</a></p>
 <hr>
 <h1 id="functions">Functions</h1>
 <hr>
-<h2 id="from_parts">from_parts</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">from_parts</span> <span class="p">(</span><span class="n">pointer</span><span class="o">:</span> <span class="kt">Ptr</span> <span class="kt">Char</span><span class="p">)</span> <span class="p">(</span><span class="n">length</span><span class="o">:</span> <span class="kt">U32</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
-</code></pre></div><p>Construct a fresh, unaliased string from an owned pointer to characters and a length.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L24">source</a></p>
+<h2 id="uninitialized">uninitialized</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">uninitialized</span> <span class="p">(</span><span class="n">length</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
+</code></pre></div><p>Construct a fresh, unaliased string whose characters are not yet initialized.</p>
+<p>Unsafe: Each character must be written through <code>characters</code> before the string is read or shared.</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L68">source</a></p>
+<hr>
+<h2 id="copy_from">copy_from</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">copy_from</span> <span class="p">(</span><span class="n">pointer</span><span class="o">:</span> <span class="kt">Ptr</span> <span class="kt">Char</span><span class="p">)</span> <span class="p">(</span><span class="n">length</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
+</code></pre></div><p>Construct a fresh, unaliased string by copying <code>length</code> characters from the given pointer.</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L74">source</a></p>
+<hr>
+<h2 id="with_capacity">with_capacity</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">with_capacity</span> <span class="p">(</span><span class="n">capacity</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
+</code></pre></div><p>Construct an empty string with room to append at least <code>capacity</code> characters without reallocating.</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L81">source</a></p>
+<hr>
+<h2 id="push">push</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">push</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">c</span><span class="o">:</span> <span class="kt">Char</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
+</code></pre></div><p>Append a character to the end of the string.</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L87">source</a></p>
+<hr>
+<h2 id="extend_uninitialized">extend_uninitialized</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">extend_uninitialized</span> <span class="p">(</span><span class="k">var</span> <span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">extra</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
+</code></pre></div><p>Lengthen <code>s</code> by <code>extra</code> uninitialized characters which only the returned string can access.</p>
+<p>Unsafe: Each new character must be written through <code>characters</code> before the string is read or shared.</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L101">source</a></p>
 <hr>
 <h2 id="len">len</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">len</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">U32</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L30">source</a></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">len</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Usz</span>
+</code></pre></div><p>Returns the length of the string in bytes</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L143">source</a></p>
+<hr>
+<h2 id="is_empty">is_empty</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">is_empty</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Bool</span>
+</code></pre></div><p>True if the string is the empty string &quot;&quot;</p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L147">source</a></p>
 <hr>
 <h2 id="is_valid_utf8_bytes">is_valid_utf8_bytes</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">is_valid_utf8_bytes</span> <span class="p">(</span><span class="n">data</span><span class="o">:</span> <span class="kt">Ptr</span> <span class="kt">U8</span><span class="p">)</span> <span class="p">(</span><span class="n">len</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">Bool</span>
 </code></pre></div><p>A UTF-8 checker for the bytes of a string.</p>
 <p>This is based on the <a href="https://bjoern.hoehrmann.de/utf-8/decoder/dfa">https://bjoern.hoehrmann.de/utf-8/decoder/dfa</a> algorithm</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L62">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L179">source</a></p>
 <hr>
 <h2 id="is_valid_utf8">is_valid_utf8</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">is_valid_utf8</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Bool</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">is_valid_utf8</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Bool</span>
 </code></pre></div><p>A UTF-8 checker for a string.</p>
 <p>This is based on the <a href="https://bjoern.hoehrmann.de/utf-8/decoder/dfa">https://bjoern.hoehrmann.de/utf-8/decoder/dfa</a> algorithm</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L97">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L214">source</a></p>
 <hr>
 <h2 id="reverse">reverse</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">reverse</span> <span class="p">(</span><span class="k">var</span> <span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L109">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L224">source</a></p>
 <hr>
 <h2 id="split">split</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="p">(</span><span class="n">split</span><span class="o">:</span> <span class="k">fn</span> <span class="kt">String</span> <span class="kt">Char</span> <span class="ow">-&gt;</span> <span class="p">(</span><span class="n">once</span> <span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="kt">String</span><span class="p">,</span> <span class="kt">Char</span><span class="p">]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">String</span><span class="p">)</span> <span class="k">is</span> <span class="n">pure</span><span class="p">)</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">c</span><span class="o">:</span> <span class="kt">Char</span><span class="p">)</span>
@@ -2313,18 +2490,18 @@
 separated by the given character.</p>
 <p>For example <code>split &quot;foo bar  baz &quot;</code> will emit all of:
 [&ldquo;foo&rdquo;, &ldquo;bar&rdquo;, &ldquo;&rdquo;, &ldquo;baz&rdquo;, &ldquo;&quot;]</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L136">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L250">source</a></p>
 <hr>
 <h2 id="split_str">split_str</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="p">(</span><span class="n">split_str</span><span class="o">:</span> <span class="k">fn</span> <span class="kt">String</span> <span class="kt">String</span> <span class="ow">-&gt;</span> <span class="p">(</span><span class="n">once</span> <span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="kt">String</span><span class="p">,</span> <span class="kt">String</span><span class="p">]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">String</span><span class="p">)</span> <span class="k">is</span> <span class="n">pure</span><span class="p">)</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">separator</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L149">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L263">source</a></p>
 <hr>
 <h2 id="lines">lines</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="p">(</span><span class="n">lines</span><span class="o">:</span> <span class="k">fn</span> <span class="kt">String</span> <span class="ow">-&gt;</span> <span class="p">(</span><span class="n">once</span> <span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="kt">String</span><span class="p">,</span> <span class="kt">Char</span><span class="p">]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">String</span><span class="p">)</span> <span class="k">is</span> <span class="n">pure</span><span class="p">)</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span>
 </code></pre></div><p>Emit each line of a string. Excludes the newline character.
 Empty lines are emitted as empty strings.</p>
 <p>Shorthand for <code>s.split '\n'</code></p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L170">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L284">source</a></p>
 <hr>
 <h2 id="substr">substr</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">substr</span> <span class="p">(</span><span class="k">var</span> <span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">begin</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span> <span class="p">(</span><span class="n">end</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
@@ -2333,204 +2510,204 @@ Empty lines are emitted as empty strings.</p>
 of the substring to create.</p>
 <p>This function does not allocate - the resulting substring
 increments the reference count of the original string.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L180">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L294">source</a></p>
 <hr>
 <h2 id="string_of">string_of</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">string_of</span> <span class="p">(</span><span class="n">stream</span><span class="o">:</span> <span class="n">s</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Stream</span> <span class="n">s</span> <span class="kt">Char</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">String</span> <span class="k">can</span> <span class="kt">Panic</span><span class="p">,</span> <span class="kt">Fail</span><span class="p">,</span> <span class="n">e</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">string_of</span> <span class="p">(</span><span class="n">stream</span><span class="o">:</span> <span class="n">s</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Stream</span> <span class="n">s</span> <span class="kt">Char</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">String</span> <span class="k">can</span> <span class="kt">Fail</span><span class="p">,</span> <span class="n">e</span>
 </code></pre></div><p>Collect each character from the given stream into a String</p>
 <p>This fails if all bytes are not valid UTF-8</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L194">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L308">source</a></p>
 <hr>
 <h2 id="from_utf8">from_utf8</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">from_utf8</span> <span class="p">(</span><span class="n">v</span><span class="o">:</span> <span class="kt">Vec</span> <span class="kt">Char</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L199">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L314">source</a></p>
 <hr>
 <h2 id="from_bytes">from_bytes</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">from_bytes</span> <span class="p">(</span><span class="n">v</span><span class="o">:</span> <span class="kt">Vec</span> <span class="kt">U8</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L204">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L319">source</a></p>
 <hr>
 <h2 id="from_utf8_unchecked">from_utf8_unchecked</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">from_utf8_unchecked</span> <span class="p">(</span><span class="n">v</span><span class="o">:</span> <span class="kt">Vec</span> <span class="kt">Char</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L209">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L324">source</a></p>
 <hr>
 <h2 id="from_bytes_unchecked">from_bytes_unchecked</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">from_bytes_unchecked</span> <span class="p">(</span><span class="n">v</span><span class="o">:</span> <span class="kt">Vec</span> <span class="kt">U8</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L217">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L328">source</a></p>
 <hr>
 <h2 id="join">join</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">join</span> <span class="p">(</span><span class="n">stream</span><span class="o">:</span> <span class="n">s</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Stream</span> <span class="n">s</span> <span class="kt">String</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">String</span> <span class="k">can</span> <span class="n">e</span>
 </code></pre></div><p>Join each string from the stream into one string.</p>
 <p>If a separator is desired between each string, use this
 in combination with <code>intersperse</code>, e.g. <code>join &lt;| intersperse my_stream (fn () -&gt; &quot;&quot;)</code></p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L229">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L336">source</a></p>
 <hr>
 <h2 id="bytes">bytes</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="p">(</span><span class="n">bytes</span><span class="o">:</span> <span class="k">fn</span> <span class="kt">String</span> <span class="ow">-&gt;</span> <span class="p">(</span><span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="kt">String</span><span class="p">]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">U8</span><span class="p">)</span> <span class="k">is</span> <span class="n">pure</span><span class="p">)</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span>
 </code></pre></div><p>Emits each byte in this string</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L234">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L341">source</a></p>
 <hr>
 <h2 id="chars">chars</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="p">(</span><span class="n">chars</span><span class="o">:</span> <span class="k">fn</span> <span class="kt">String</span> <span class="ow">-&gt;</span> <span class="p">(</span><span class="n">once</span> <span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[(</span><span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="kt">String</span><span class="p">]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">U8</span><span class="p">),</span> <span class="p">((</span><span class="kt">Stream</span> <span class="p">(</span><span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="kt">String</span><span class="p">]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">U8</span><span class="p">)</span> <span class="kt">U8</span> <span class="n">pure</span> <span class="p">(</span><span class="n">stream_fn</span> <span class="p">(</span><span class="kt">Drop</span> <span class="kt">String</span> <span class="n">pure</span> <span class="n">drop_string</span><span class="p">))),</span> <span class="p">((</span><span class="k">fn</span> <span class="kt">U8</span> <span class="ow">-&gt;</span> <span class="kt">Char</span> <span class="k">is</span> <span class="n">pure</span><span class="p">),</span> <span class="p">(</span><span class="kt">Drop</span> <span class="kt">NoClosureEnv</span> <span class="n">pure</span> <span class="kt">Unit</span><span class="p">)))]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">Char</span><span class="p">)</span> <span class="k">is</span> <span class="n">pure</span><span class="p">)</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="p">(</span><span class="n">chars</span><span class="o">:</span> <span class="k">fn</span> <span class="kt">String</span> <span class="ow">-&gt;</span> <span class="p">(</span><span class="n">once</span> <span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[(</span><span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="kt">String</span><span class="p">]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">U8</span><span class="p">),</span> <span class="p">((</span><span class="kt">Stream</span> <span class="p">(</span><span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="kt">String</span><span class="p">]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">U8</span><span class="p">)</span> <span class="kt">U8</span> <span class="n">pure</span> <span class="p">(</span><span class="n">stream_fn</span> <span class="kt">String</span> <span class="n">pure</span> <span class="n">drop_string</span> <span class="kt">U8</span><span class="p">)),</span> <span class="p">((</span><span class="k">fn</span> <span class="kt">U8</span> <span class="ow">-&gt;</span> <span class="kt">Char</span> <span class="k">is</span> <span class="n">pure</span><span class="p">),</span> <span class="p">(</span><span class="kt">Drop</span> <span class="kt">NoClosureEnv</span> <span class="n">pure</span> <span class="kt">Unit</span><span class="p">)))]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="kt">Char</span><span class="p">)</span> <span class="k">is</span> <span class="n">pure</span><span class="p">)</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span>
 </code></pre></div><p>Emits each character in this string</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L240">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L347">source</a></p>
 <hr>
 <h2 id="byte_at_unchecked">byte_at_unchecked</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">byte_at_unchecked</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">i</span><span class="o">:</span> <span class="kt">U32</span><span class="p">)</span><span class="o">:</span> <span class="kt">U8</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">byte_at_unchecked</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">i</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">U8</span>
 </code></pre></div><p>Accesses the byte at the <code>i</code> index of this string. This is an unchecked version of <code>byte_at</code> and should be avoided unless you can verify that <code>i</code> does not go out of bounds. This can cause UB if the invariant was not followed.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L245">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L352">source</a></p>
 <hr>
 <h2 id="byte_at">byte_at</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">byte_at</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">i</span><span class="o">:</span> <span class="kt">U32</span><span class="p">)</span><span class="o">:</span> <span class="kt">U8</span> <span class="k">can</span> <span class="kt">Panic</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">byte_at</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">i</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">U8</span> <span class="k">can</span> <span class="kt">Panic</span>
 </code></pre></div><p>Accesses the byte at the <code>i</code> index of this string. Panics if <code>i</code> is out of bounds. <code>byte_at_unchecked</code> is the unchecked version of this function</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L253">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L357">source</a></p>
 <hr>
 <h2 id="char_at">char_at</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">char_at</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">i</span><span class="o">:</span> <span class="kt">U32</span><span class="p">)</span><span class="o">:</span> <span class="kt">Char</span> <span class="k">can</span> <span class="kt">Panic</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">char_at</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">i</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">Char</span> <span class="k">can</span> <span class="kt">Panic</span>
 </code></pre></div><p>Accesses the character at the <code>i</code> index of this string. This is an unchecked version of <code>char_at</code> and should be avoided unless you can verify that <code>i</code> does not go out of bounds. This can cause UB if the invariant was not followed.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L261">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L365">source</a></p>
 <hr>
 <h2 id="char_at_unchecked">char_at_unchecked</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">char_at_unchecked</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">i</span><span class="o">:</span> <span class="kt">U32</span><span class="p">)</span><span class="o">:</span> <span class="kt">Char</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">char_at_unchecked</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">i</span><span class="o">:</span> <span class="kt">Usz</span><span class="p">)</span><span class="o">:</span> <span class="kt">Char</span>
 </code></pre></div><p>Accesses the character at the <code>i</code> index of this string. Panics if <code>i</code> is out of bounds. <code>char_at_unchecked</code> is the unchecked version of this function</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L267">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L371">source</a></p>
 <hr>
 <h2 id="replace">replace</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">replace</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">target</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">replacement</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span> <span class="k">can</span> <span class="kt">Panic</span><span class="p">,</span> <span class="kt">Fail</span>
 </code></pre></div><p>Replaces every <code>target</code> inside of the string provided with the replacement and returns a new string.</p>
 <p>Example: <code>replace &quot;Hello, Arnold!&quot; &quot;Arnold&quot; &quot;Roger&quot; // Hello, Roger!</code></p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L275">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L379">source</a></p>
 <hr>
 <h2 id="octal">octal</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">octal</span> <span class="p">(</span><span class="k">var</span> <span class="n">n</span><span class="o">:</span> <span class="kt">U64</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span> <span class="k">can</span> <span class="kt">Panic</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">octal</span> <span class="p">(</span><span class="n">n</span><span class="o">:</span> <span class="kt">U64</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
 </code></pre></div><p>Converts the number provided to a string that contains the octal representation of <code>n</code>.</p>
 <p>Example: <code>octal 8 // The result: octal 8 == &quot;10&quot;</code></p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L287">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L391">source</a></p>
 <hr>
 <h2 id="hex">hex</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">hex</span> <span class="p">(</span><span class="k">var</span> <span class="n">n</span><span class="o">:</span> <span class="kt">U64</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span> <span class="k">can</span> <span class="kt">Panic</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">hex</span> <span class="p">(</span><span class="n">n</span><span class="o">:</span> <span class="kt">U64</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
 </code></pre></div><p>Converts the number provided to a string that contains the hex representation of the number provided.</p>
 <p>Example: <code>hex 15 // The result: hex 15 == &quot;F&quot;</code></p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L308">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L398">source</a></p>
 <hr>
 <h2 id="starts_with">starts_with</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">starts_with</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">prefix</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Bool</span>
 </code></pre></div><p>True if <code>s</code> begins with <code>prefix</code>.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L329">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L422">source</a></p>
 <hr>
 <h2 id="ends_with">ends_with</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">ends_with</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">suffix</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Bool</span>
 </code></pre></div><p>True if <code>s</code> ends with <code>suffix</code>.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L335">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L428">source</a></p>
 <hr>
 <h2 id="contains">contains</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">contains</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">needle</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Bool</span>
 </code></pre></div><p>True if <code>needle</code> appears anywhere in <code>s</code>. O(n*m) naive scan.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L343">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L436">source</a></p>
 <hr>
 <h2 id="index_of">index_of</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">index_of</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">needle</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Maybe</span> <span class="kt">U32</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">index_of</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span> <span class="p">(</span><span class="n">needle</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Maybe</span> <span class="kt">Usz</span>
 </code></pre></div><p>Returns the index of the first letter that matches the first letter of <code>needle</code> if <code>needle</code> appears anywhere in <code>s</code>. O(n*m) naive scan.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L348">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L441">source</a></p>
 <hr>
 <h2 id="trim_start">trim_start</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">trim_start</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
 </code></pre></div><p>Return a substring with leading ASCII whitespace removed.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L369">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L462">source</a></p>
 <hr>
 <h2 id="trim_end">trim_end</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">trim_end</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
 </code></pre></div><p>Return a substring with trailing ASCII whitespace removed.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L379">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L472">source</a></p>
 <hr>
 <h2 id="trim">trim</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">trim</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
 </code></pre></div><p>Return a substring with both leading and trailing ASCII whitespace removed.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L391">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L484">source</a></p>
 <hr>
 <h2 id="parse_i8">parse_i8</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_i8</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">I8</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L395">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L488">source</a></p>
 <hr>
 <h2 id="parse_i16">parse_i16</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_i16</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">I16</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L399">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L492">source</a></p>
 <hr>
 <h2 id="parse_i32">parse_i32</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_i32</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">I32</span> <span class="k">can</span> <span class="kt">Fail</span>
 </code></pre></div><p>Parse a base-10 I32 from a string.</p>
 <p>Fails for empty strings, sign-only strings, non-digits, or overflow.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L406">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L499">source</a></p>
 <hr>
 <h2 id="parse_i64">parse_i64</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_i64</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">I64</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L410">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L503">source</a></p>
 <hr>
 <h2 id="parse_isz">parse_isz</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_isz</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Isz</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L414">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L507">source</a></p>
 <hr>
 <h2 id="parse_u8">parse_u8</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_u8</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">U8</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L418">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L511">source</a></p>
 <hr>
 <h2 id="parse_u16">parse_u16</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_u16</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">U16</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L422">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L515">source</a></p>
 <hr>
 <h2 id="parse_u32">parse_u32</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_u32</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">U32</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L426">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L519">source</a></p>
 <hr>
 <h2 id="parse_u64">parse_u64</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_u64</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">U64</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L430">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L523">source</a></p>
 <hr>
 <h2 id="parse_usz">parse_usz</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_usz</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Usz</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L434">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L527">source</a></p>
 <hr>
 <h2 id="parse_signed_int">parse_signed_int</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_signed_int</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">{</span><span class="n">n</span><span class="o">:</span> <span class="kt">Num</span> <span class="n">t</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">CheckedNum</span> <span class="n">t</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">I32</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Copy</span> <span class="n">t</span><span class="p">}</span><span class="o">:</span> <span class="n">t</span> <span class="k">can</span> <span class="kt">Fail</span><span class="p">,</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L438">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L531">source</a></p>
 <hr>
 <h2 id="parse_f32">parse_f32</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_f32</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">F32</span> <span class="k">can</span> <span class="kt">Fail</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L474">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L567">source</a></p>
 <hr>
 <h2 id="parse_f64">parse_f64</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_f64</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">F64</span> <span class="k">can</span> <span class="kt">Fail</span>
 </code></pre></div><p>Parse a String to an F64. Will fail if the string is an invalid number.</p>
 <p>Supports exponentials and negatives such as -3.2e7, and conversions from <code>NaN</code>, <code>Infinity</code> and <code>-Infinity</code> (case-sensitive)</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L481">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L574">source</a></p>
 <hr>
 <h2 id="parse_unsigned_int">parse_unsigned_int</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">parse_unsigned_int</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">{</span><span class="n">n</span><span class="o">:</span> <span class="kt">Num</span> <span class="n">t</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">CheckedNum</span> <span class="n">t</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Cast</span> <span class="kt">U8</span> <span class="n">t</span> <span class="n">e</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Copy</span> <span class="n">t</span><span class="p">}</span><span class="o">:</span> <span class="n">t</span> <span class="k">can</span> <span class="kt">Fail</span><span class="p">,</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L578">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L671">source</a></p>
 <hr>
 <h2 id="from_c_string">from_c_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">from_c_string</span> <span class="p">(</span><span class="n">cstr</span><span class="o">:</span> <span class="kt">C</span><span class="o">.</span><span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span> <span class="k">can</span> <span class="kt">Fail</span>
 </code></pre></div><p>Copy a null-terminated C string into a new string.</p>
 <p>Fails if the C string contains invalid UTF-8.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L656">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L749">source</a></p>
 <hr>
 <h2 id="c_string_view">c_string_view</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">c_string_view</span> <span class="p">(</span><span class="n">cstr</span><span class="o">:</span> <span class="kt">C</span><span class="o">.</span><span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
 </code></pre></div><p>A string view of a C string</p>
 <p>Unsafe: It is up to callers to ensure the C string is not freed while this String is still used.
 Unsafe: The input C string is not checked for utf-8 compliance</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L669">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L760">source</a></p>
 <hr>
 <h2 id="to_ascii_lowercase">to_ascii_lowercase</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">to_ascii_lowercase</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
 </code></pre></div><p>Returns the given string with each ASCII letter converted to lowercase.
 The original string is never mutated.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L675">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L766">source</a></p>
 <hr>
 <h2 id="to_ascii_uppercase">to_ascii_uppercase</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">to_ascii_uppercase</span> <span class="p">(</span><span class="n">s</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span>
 </code></pre></div><p>Returns the given string with each ASCII letter converted to uppercase.
 The original string is never mutated.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L688">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L779">source</a></p>
 <hr>
 <h1 id="implicits">Implicits</h1>
 <hr>
@@ -2538,71 +2715,71 @@ The original string is never mutated.</p>
 <summary>Show Implicits</summary>
 <h2 id="eq_string">eq_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">eq_string</span><span class="o">:</span> <span class="kt">Eq</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L103">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L218">source</a></p>
 <hr>
 <h2 id="try_cast_string_i8">try_cast_string_i8</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_i8</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">I8</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L605">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L698">source</a></p>
 <hr>
 <h2 id="try_cast_string_i16">try_cast_string_i16</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_i16</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">I16</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L609">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L702">source</a></p>
 <hr>
 <h2 id="try_cast_string_i32">try_cast_string_i32</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_i32</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">I32</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L613">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L706">source</a></p>
 <hr>
 <h2 id="try_cast_string_i64">try_cast_string_i64</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_i64</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">I64</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L617">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L710">source</a></p>
 <hr>
 <h2 id="try_cast_string_isz">try_cast_string_isz</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_isz</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">Isz</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L621">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L714">source</a></p>
 <hr>
 <h2 id="try_cast_string_u8">try_cast_string_u8</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_u8</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">U8</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L625">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L718">source</a></p>
 <hr>
 <h2 id="try_cast_string_u16">try_cast_string_u16</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_u16</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">U16</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L629">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L722">source</a></p>
 <hr>
 <h2 id="try_cast_string_u32">try_cast_string_u32</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_u32</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">U32</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L633">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L726">source</a></p>
 <hr>
 <h2 id="try_cast_string_u64">try_cast_string_u64</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_u64</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">U64</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L637">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L730">source</a></p>
 <hr>
 <h2 id="try_cast_string_usz">try_cast_string_usz</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_usz</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">Usz</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L641">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L734">source</a></p>
 <hr>
 <h2 id="try_cast_string_f32">try_cast_string_f32</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_f32</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">F32</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L645">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L738">source</a></p>
 <hr>
 <h2 id="try_cast_string_f64">try_cast_string_f64</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">try_cast_string_f64</span><span class="o">:</span> <span class="kt">TryCast</span> <span class="kt">String</span> <span class="kt">F64</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L649">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L742">source</a></p>
 <hr>
 <h2 id="cmp_string">cmp_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">cmp_string</span><span class="o">:</span> <span class="kt">Cmp</span> <span class="kt">String</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L699">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L790">source</a></p>
 <hr>
 <h2 id="append_string">append_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">append_string</span><span class="o">:</span> <span class="kt">Append</span> <span class="kt">String</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L707">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L798">source</a></p>
 <hr>
 <h2 id="clone_string">clone_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">clone_string</span><span class="o">:</span> <span class="kt">Clone</span> <span class="kt">String</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L723">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L809">source</a></p>
 <hr>
 <h2 id="drop_string">drop_string</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">drop_string</span><span class="o">:</span> <span class="kt">Drop</span> <span class="kt">String</span> <span class="n">pure</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L730">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L816">source</a></p>
 </details>
 
                         </div>

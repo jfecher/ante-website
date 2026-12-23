@@ -285,6 +285,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/box/">Std.Box</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/c/">Std.C</a>
             
         </li>
@@ -1026,6 +1032,12 @@
             
         </li>
         
+        
+        <li>
+            <a href="/docs/stdlib/unsafe/">Std.Unsafe</a>
+            
+        </li>
+        
     </ul>
     
 
@@ -1118,20 +1130,20 @@ Return False if the key was not present in the HashSet</p>
 </code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L67">source</a></p>
 <hr>
 <h2 id="stream_ref_hashset">stream_ref_hashset</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_ref_hashset</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span> <span class="kt">HashSet</span> <span class="n">k</span><span class="p">)</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span><span class="o">!</span> <span class="n">k</span><span class="p">)</span> <span class="n">pure</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_ref_hashset</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span> <span class="kt">HashSet</span> <span class="n">k</span><span class="p">)</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span><span class="o">.</span><span class="n">inner</span><span class="o">!</span> <span class="n">k</span><span class="p">)</span> <span class="n">pure</span>
 </code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L71">source</a></p>
 <hr>
 <h2 id="clone_hashset">clone_hashset</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">clone_hashset</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Clone</span> <span class="n">k</span><span class="p">}</span><span class="o">:</span> <span class="kt">Clone</span> <span class="p">(</span><span class="kt">HashSet</span> <span class="n">k</span><span class="p">)</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L80">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L75">source</a></p>
 <hr>
 <h2 id="print_hashset">print_hashset</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">print_hashset</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Display</span> <span class="n">k</span> <span class="n">e</span><span class="p">}</span><span class="o">:</span> <span class="kt">Display</span> <span class="p">(</span><span class="kt">HashSet</span> <span class="n">k</span><span class="p">)</span> <span class="n">e</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L84">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L79">source</a></p>
 <hr>
 <h2 id="drop_hashset">drop_hashset</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">drop_hashset</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">k</span> <span class="n">d</span><span class="p">}</span><span class="o">:</span> <span class="kt">Drop</span> <span class="p">(</span><span class="kt">HashSet</span> <span class="n">k</span> <span class="n">h</span><span class="p">)</span> <span class="n">d</span>
-</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L99">source</a></p>
+</code></pre></div><p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L94">source</a></p>
 </details>
 
                         </div>

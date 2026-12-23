@@ -1,7 +1,7 @@
 +++
 title = "Std.Time.Instant"
 categories = ["docs"]
-weight = 38
+weight = 39
 +++
 
 ```ante

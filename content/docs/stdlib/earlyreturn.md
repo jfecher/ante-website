@@ -1,7 +1,7 @@
 +++
 title = "Std.EarlyReturn"
 categories = ["docs"]
-weight = 15
+weight = 16
 +++
 
 ```ante

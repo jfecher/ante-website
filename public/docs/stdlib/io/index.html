@@ -285,6 +285,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/box/">Std.Box</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/c/">Std.C</a>
             
         </li>
@@ -659,6 +665,12 @@
             
         </li>
         
+        
+        <li>
+            <a href="/docs/stdlib/unsafe/">Std.Unsafe</a>
+            
+        </li>
+        
     </ul>
     
 
@@ -688,25 +700,25 @@
 <h2 id="read_file_bytes">read_file_bytes</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">read_file_bytes</span> <span class="p">(</span><span class="n">path</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Vec</span> <span class="kt">U8</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">,</span> <span class="kt">Fail</span>
 </code></pre></div><p>Read a line from stdin and gives a vector of bytes.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L28">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L19">source</a></p>
 <hr>
 <h2 id="read_file">read_file</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">read_file</span> <span class="p">(</span><span class="n">path</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">String</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">,</span> <span class="kt">Fail</span>
 </code></pre></div><p>Read the entire file at <code>path</code> into a String.
 Fails if the file can&rsquo;t be read or its contents aren&rsquo;t UTF-8.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L48">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L39">source</a></p>
 <hr>
 <h2 id="create_dir">create_dir</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">create_dir</span> <span class="p">(</span><span class="n">path</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">,</span> <span class="kt">Fail</span>
 </code></pre></div><p>Create the directory at <code>path</code>.
 Fails if it cannot be created, unless a directory already exists there.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L59">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L67">source</a></p>
 <hr>
 <h2 id="create_dir_all">create_dir_all</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">create_dir_all</span> <span class="p">(</span><span class="n">path</span><span class="o">:</span> <span class="kt">String</span><span class="p">)</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Fs</span><span class="p">,</span> <span class="kt">Fail</span>
 </code></pre></div><p>Create each directory in <code>path</code> along with any missing parent directories.
 Fails if any of them cannot be created.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L68">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/IO.an#L76">source</a></p>
 
                         </div>
                         

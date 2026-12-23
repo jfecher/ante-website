@@ -1,7 +1,7 @@
 +++
 title = "Std.Print"
 categories = ["docs"]
-weight = 25
+weight = 26
 +++
 
 ```ante
@@ -24,7 +24,7 @@ trait Display t (e: effect) =
     print: fn (ref t) -> Unit can Print, e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L52)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L54)
 
 ---
 
@@ -43,7 +43,7 @@ effect Print =
     write_f64: fn F64 -> Unit
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L2)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L4)
 
 ---
 
@@ -60,7 +60,7 @@ print_to_sink (sink: fn (Ptr Char) Usz [env] -> Unit can Fs) {_: Drop env e} (f:
 Forwards each printed string to the given function expecting a string pointer
 and the length in bytes of that string pointer.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L16)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L18)
 
 ---
 
@@ -72,7 +72,7 @@ print_to_stdout (f: a can Print, e): a can Fs, e
 
 Handles `Print` by piping to stdout
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L27)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L29)
 
 ---
 
@@ -84,7 +84,7 @@ print_to_stderr (f: a can Print, e): a can Fs, e
 
 Handles `Print` by piping to stderr
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L32)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L34)
 
 ---
 
@@ -100,7 +100,7 @@ This function is intended for debugging purposes. Because it
 appears pure to the compiler, there is no guarantee it won't be
 optimized out of the program.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L41)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L43)
 
 ---
 
@@ -110,7 +110,7 @@ optimized out of the program.
 (println: fn (ref 'x t) {Display t e} -> Unit can Print, e) (x: ref 'x t) {(_: Display t e)}
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L56)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L58)
 
 ---
 
@@ -127,7 +127,7 @@ optimized out of the program.
 impl print_i8: Display I8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L61)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L63)
 
 ---
 
@@ -137,7 +137,7 @@ impl print_i8: Display I8 pure
 impl print_i16: Display I16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L64)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L66)
 
 ---
 
@@ -147,7 +147,7 @@ impl print_i16: Display I16 pure
 impl print_i32: Display I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L67)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L69)
 
 ---
 
@@ -157,7 +157,7 @@ impl print_i32: Display I32 pure
 impl print_i64: Display I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L70)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L72)
 
 ---
 
@@ -167,7 +167,7 @@ impl print_i64: Display I64 pure
 impl print_u8: Display U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L74)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L76)
 
 ---
 
@@ -177,7 +177,7 @@ impl print_u8: Display U8 pure
 impl print_u16: Display U16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L77)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L79)
 
 ---
 
@@ -187,7 +187,7 @@ impl print_u16: Display U16 pure
 impl print_u32: Display U32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L80)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L82)
 
 ---
 
@@ -197,7 +197,7 @@ impl print_u32: Display U32 pure
 impl print_u64: Display U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L83)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L85)
 
 ---
 
@@ -207,7 +207,7 @@ impl print_u64: Display U64 pure
 impl print_usz: Display Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L86)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L88)
 
 ---
 
@@ -217,7 +217,7 @@ impl print_usz: Display Usz pure
 impl print_isz: Display Isz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L91)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L93)
 
 ---
 
@@ -227,7 +227,7 @@ impl print_isz: Display Isz pure
 impl print_char: Display Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L95)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L97)
 
 ---
 
@@ -237,7 +237,7 @@ impl print_char: Display Char pure
 impl print_f64: Display F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L99)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L101)
 
 ---
 
@@ -247,7 +247,7 @@ impl print_f64: Display F64 pure
 impl print_f32: Display F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L102)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L104)
 
 ---
 
@@ -257,7 +257,7 @@ impl print_f32: Display F32 pure
 impl print_pair {_: Display a e} {_: Display b e}: Display (a, b) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L106)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L108)
 
 ---
 
@@ -267,7 +267,7 @@ impl print_pair {_: Display a e} {_: Display b e}: Display (a, b) e
 impl print_string: Display String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L114)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L116)
 
 ---
 
@@ -277,7 +277,7 @@ impl print_string: Display String pure
 impl print_maybe {_: Display a e}: Display (Maybe a) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L118)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L120)
 
 ---
 
@@ -287,7 +287,7 @@ impl print_maybe {_: Display a e}: Display (Maybe a) e
 impl print_bool: Display Bool pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L128)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L130)
 
 ---
 
@@ -297,7 +297,7 @@ impl print_bool: Display Bool pure
 impl print_ref {_: Display a e}: Display (ref a) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L134)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L136)
 
 </details>
 

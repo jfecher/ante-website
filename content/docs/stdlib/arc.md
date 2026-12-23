@@ -1,7 +1,7 @@
 +++
 title = "Std.Sync.Arc"
 categories = ["docs"]
-weight = 30
+weight = 31
 +++
 
 ```ante

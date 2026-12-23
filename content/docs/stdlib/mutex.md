@@ -1,7 +1,7 @@
 +++
 title = "Std.Sync.Mutex"
 categories = ["docs"]
-weight = 34
+weight = 35
 +++
 
 ```ante

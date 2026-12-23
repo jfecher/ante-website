@@ -1,7 +1,7 @@
 +++
 title = "Std.Char"
 categories = ["docs"]
-weight = 5
+weight = 6
 +++
 
 ```ante

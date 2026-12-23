@@ -38,6 +38,22 @@ source
     </item>
     
     <item>
+      <title>Std.Box</title>
+      <link>https://antelang.org/docs/stdlib/box/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/box/</guid>
+      <description>import Std.Box Source
+ Types  Box type Box t = ptr: Ptr t An owned pointer to a heap-allocated value
+source
+ Functions  of of (value: t): Box t Create a new Box containing the given value
+source
+ as_ref as_ref (box: ref Box t): ref &amp;#39;box! t Return a reference to the element in the box
+source
+ unbox unbox (box: Box t): t Moves the value out of the box, freeing the box.</description>
+    </item>
+    
+    <item>
       <title>Std.C</title>
       <link>https://antelang.org/docs/stdlib/c/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -108,7 +124,7 @@ source
  Types  HashMap type HashMap k v (h = _) = hasher: Hash k h len: Usz tombstones: Usz capacity: Usz entries: Ptr (Entry k v) A linear-scan mutable HashMap using a resize factor of 2.0
 HashMaps store their Hash impl upon construction to ensure two HashMaps used for merging, equality, etc. use the same impl.
 source
- Entry type Entry k v = key: k value: v occupied: Bool tombstone: Bool This is only pub due to limitations in Ante&amp;rsquo;s visibility control due to it being shared by HashSet</description>
+ Entry type Entry k v = key: k value: v occupied: Bool tombstone: Bool This is only pub since MapEntry refers to it</description>
     </item>
     
     <item>
@@ -134,7 +150,7 @@ source
       <description>import Std.Collections.Heap Source
  Types  MaxHeap type MaxHeap t (cmp = _) = cmp: Cmp t cmp data: Vec t A priority queue where elements are popped from largest to smallest.
 source
- MinHeap type MinHeap t (cmp = _) = MaxHeap t (Std.Num.cmp_reverse (Cmp t cmp)) A priority queue where elements are popped from smallest to largest.
+ MinHeap type MinHeap t (cmp = _) = MaxHeap t (Std.Num.cmp_reverse t cmp) A priority queue where elements are popped from smallest to largest.
 source
  Functions  empty_maxheap empty_maxheap {cmp: Cmp t c}: MaxHeap t c source</description>
     </item>
@@ -391,7 +407,7 @@ source
       <description>import Std.Stream Source
  Traits  Stream trait Stream t a (e: effect) = stream: fn t -&amp;gt; Unit can Emit a, e Stream the contents of t, emitting each element via the Emit a effect
 source
- Effects  Emit effect Emit a = emit: fn a -&amp;gt; Unit Emit a single item of type a. Another name for this is Yield.
+ Effects  Emit effect Emit a = once emit: fn a -&amp;gt; Unit Emit a single item of type a. Another name for this is Yield.
 source
  Loop effect Loop = break: fn Unit -&amp;gt; Never continue: fn Unit -&amp;gt; Never Common control-flow effects for looping</description>
     </item>
@@ -403,11 +419,9 @@ source
       
       <guid>https://antelang.org/docs/stdlib/string/</guid>
       <description>import Std.String Source
- Types  String type String = data: Ptr Char refcount: Ptr U32 length: U32 offset: U32 source
- Functions  from_parts from_parts (pointer: Ptr Char) (length: U32): String Construct a fresh, unaliased string from an owned pointer to characters and a length.
-source
- len len (s: ref String): U32 source
- is_valid_utf8_bytes is_valid_utf8_bytes (data: Ptr U8) (len: Usz): Bool A UTF-8 checker for the bytes of a string.</description>
+ Types  String type String = characters: Ptr Char header: Ptr Header len: U32 A container for working with text.
+String is a persistent data type that is thread-safe with fast appends and substrings. Internally, it is an ArcSeq specialized to Char elements (with all the Drop machinary removed).
+Strings generally own or share their data, but can also refer to read-only memory (string literals). Mutating a string stored in read-only memory will allocate.</description>
     </item>
     
     <item>
@@ -505,9 +519,9 @@ source
       <guid>https://antelang.org/docs/stdlib/throw/</guid>
       <description>import Std.Throw Source
  Effects  Throw effect Throw t = throw: fn t -&amp;gt; Never source
- Functions  catch catch (f: a can Throw e): Result a e source
- catch_or catch_or (f: a can Throw e) (default: a) {_: Drop a d} {_: Drop e d}: a can d source
- catch_or_else catch_or_else (f: a can Throw e) (default: once fn e [env] -&amp;gt; a) {_: Drop env d}: a can d source</description>
+ Functions  catch catch (f: a can Throw t, e): Result a t can e source
+ catch_or catch_or (f: a can Throw t, e) (default: a) {_: Drop a d} {_: Drop t d}: a can e, d source
+ catch_or_else catch_or_else (f: a can Throw t, e) (default: once fn t [env] -&amp;gt; a can e) {_: Drop env d}: a can e, d source</description>
     </item>
     
     <item>
@@ -553,6 +567,16 @@ source
       <description>import Std.Time Source
  Functions  sleep sleep (d: Duration): Unit can Fs Block the current thread for the specified duration.
 source</description>
+    </item>
+    
+    <item>
+      <title>Std.Unsafe</title>
+      <link>https://antelang.org/docs/stdlib/unsafe/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://antelang.org/docs/stdlib/unsafe/</guid>
+      <description>import Std.Unsafe Source
+ Effects  Unsafe effect Unsafe = unsafe: fn Unit -&amp;gt; Unit A marker effect meant to mark functions which may violate some safety constraints and need to ensure careful use by users. The exact nature of what is a safety violation is left to each type&amp;rsquo;s invariants, but one example would be a function constructing a String from a raw pointer buffer without first validating if it is valid UTF-8.</description>
     </item>
     
     <item>

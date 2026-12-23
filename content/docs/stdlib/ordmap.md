@@ -1,7 +1,7 @@
 +++
 title = "Std.Collections.OrdMap"
 categories = ["docs"]
-weight = 10
+weight = 11
 +++
 
 ```ante
@@ -121,7 +121,7 @@ contains (map: ref OrdMap k v) (key: ref k): Bool
 
 Returns true if the key is in the map.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L51)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L50)
 
 ---
 
@@ -135,7 +135,7 @@ Insert a key-value pair into the map.
 If the key exists, keep it, replace its value and return the old value.
 Returns None for a new key.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L57)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L56)
 
 ---
 
@@ -147,7 +147,7 @@ remove (map: mut OrdMap k v) (key: ref k) {_: Drop k d}: Maybe v can d, Mutate '
 
 Remove the key and return its value. Returns None if the key is missing.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L66)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L65)
 
 ---
 
@@ -159,7 +159,7 @@ clear (map: mut OrdMap k v) {_: Drop k d} {_: Drop v d}: Unit can d, Mutate 'map
 
 Remove and drop every entry.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L79)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L78)
 
 ---
 
@@ -171,7 +171,7 @@ Remove and drop every entry.
 
 Emit a reference to each key in sorted order.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L87)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L86)
 
 ---
 
@@ -183,7 +183,7 @@ Emit a reference to each key in sorted order.
 
 Emit a reference to each value in key order.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L95)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L94)
 
 ---
 
@@ -202,7 +202,7 @@ impl stream_ordmap: Stream (OrdMap k v) (k, v) pure
 
 Streams key-value pairs in key order.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L103)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L102)
 
 ---
 
@@ -214,7 +214,7 @@ impl stream_ref_ordmap: Stream (ref 'm OrdMap k v) (ref 'm! k, ref 'm! v) pure
 
 Streams references to keys and values in key order.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L111)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L110)
 
 ---
 
@@ -226,7 +226,7 @@ impl drop_ordmap {_: Drop k d} {_: Drop v d}: Drop (OrdMap k v c) d
 
 Drop all keys and values and free the tree nodes.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L121)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L120)
 
 </details>
 

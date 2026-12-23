@@ -1,7 +1,7 @@
 +++
 title = "Std.IO.File"
 categories = ["docs"]
-weight = 19
+weight = 20
 +++
 
 ```ante
@@ -167,7 +167,7 @@ impl stream_file: Stream File String Fs
 
 Consumes the file, emitting each line. The file is closed when the stream ends.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L108)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L102)
 
 ---
 
@@ -179,7 +179,7 @@ impl stream_file_mut: Stream (mut File) String Fs
 
 Streaming a File emits each line
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L113)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/IO/File.an#L107)
 
 </details>
 

@@ -1,7 +1,7 @@
 +++
 title = "Std.Collections.Heap"
 categories = ["docs"]
-weight = 9
+weight = 10
 +++
 
 ```ante
@@ -34,7 +34,7 @@ A priority queue where elements are popped from largest to smallest.
 ## MinHeap {#MinHeap}
 
 ```ante
-type MinHeap t (cmp = _) = MaxHeap t (Std.Num.cmp_reverse (Cmp t cmp))
+type MinHeap t (cmp = _) = MaxHeap t (Std.Num.cmp_reverse t cmp)
 ```
 
 A priority queue where elements are popped from smallest to largest.
@@ -149,7 +149,7 @@ push (heap: mut MaxHeap t) (elem: t): Unit can Panic, Mutate 'heap
 
 Push an element onto the heap in O(log n) time
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L88)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L87)
 
 ---
 
@@ -162,19 +162,19 @@ pop (heap: mut MaxHeap t): Maybe t can Mutate 'heap
 Remove and return the greatest element in O(log n) time.
 Returns None if the heap is empty.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L95)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L94)
 
 ---
 
 ## peek {#peek}
 
 ```ante
-peek (heap: ref MaxHeap t): ref t can Fail
+peek (heap: ref MaxHeap t): ref! t can Fail
 ```
 
 A reference to the greatest element. Fails if the heap is empty.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L105)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L104)
 
 ---
 
@@ -186,7 +186,7 @@ clear (heap: mut MaxHeap t) {_: Drop t e}: Unit can e, Mutate 'heap
 
 Remove and drop every element
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L111)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L110)
 
 ---
 
@@ -198,7 +198,7 @@ into_vec (heap: MaxHeap t): Vec t
 
 The heap's elements in an unspecified order. Does not allocate.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L116)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L115)
 
 ---
 
@@ -210,7 +210,7 @@ into_sorted_vec (heap: MaxHeap t): Vec t
 
 The heap's elements sorted in ascending order of the heap's `Cmp` impl
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L120)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L119)
 
 ---
 
@@ -227,7 +227,7 @@ The heap's elements sorted in ascending order of the heap's `Cmp` impl
 impl print_heap {_: Display t e}: Display (MaxHeap t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L131)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L130)
 
 ---
 
@@ -239,7 +239,7 @@ impl stream_heap: Stream (MaxHeap a) a pure
 
 Streams elements in an unspecified order
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L136)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L135)
 
 ---
 
@@ -251,7 +251,7 @@ impl stream_ref_heap: Stream (ref 'h MaxHeap a) (ref 'h.data! a) pure
 
 Streams elements in an unspecified order
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L141)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L140)
 
 ---
 
@@ -261,7 +261,7 @@ Streams elements in an unspecified order
 impl clone_heap {_: Clone t}: Clone (MaxHeap t)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L145)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L144)
 
 ---
 
@@ -271,7 +271,7 @@ impl clone_heap {_: Clone t}: Clone (MaxHeap t)
 impl drop_heap {_: Drop t e}: Drop (MaxHeap t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L149)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Heap.an#L148)
 
 </details>
 

@@ -1,7 +1,7 @@
 +++
 title = "Std.Collections.OrdSet"
 categories = ["docs"]
-weight = 11
+weight = 12
 +++
 
 ```ante

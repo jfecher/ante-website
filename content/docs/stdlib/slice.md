@@ -1,7 +1,7 @@
 +++
 title = "Std.Slice"
 categories = ["docs"]
-weight = 27
+weight = 28
 +++
 
 ```ante

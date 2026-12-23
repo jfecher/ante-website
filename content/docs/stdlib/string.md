@@ -1,7 +1,7 @@
 +++
 title = "Std.String"
 categories = ["docs"]
-weight = 29
+weight = 30
 +++
 
 ```ante
@@ -21,13 +21,27 @@ import Std.String
 
 ```ante
 type String =
-    data: Ptr Char
-    refcount: Ptr U32
-    length: U32
-    offset: U32
+    characters: Ptr Char
+    header: Ptr Header
+    len: U32
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L15)
+A container for working with text.
+
+String is a persistent data type that is thread-safe with fast appends and substrings.
+Internally, it is an ArcSeq specialized to Char elements (with all the Drop machinary removed).
+
+Strings generally own or share their data, but can also refer to read-only memory (string literals).
+Mutating a string stored in read-only memory will allocate.
+
+Common operations:
+- clone: O(1)
+- substr: O(1), sharing the original string's characters
+- `l ++ r`: amortized O(len r) when repeatedly appending to the same l
+- chars: O(n), stream the characters in the string
+- lines: O(n), stream a substring of each line in the original string, excluding the newline character itself.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L30)
 
 ---
 
@@ -35,25 +49,91 @@ type String =
 
 ---
 
-## from_parts {#from_parts}
+## uninitialized {#uninitialized}
 
 ```ante
-from_parts (pointer: Ptr Char) (length: U32): String
+uninitialized (length: Usz): String
 ```
 
-Construct a fresh, unaliased string from an owned pointer to characters and a length.
+Construct a fresh, unaliased string whose characters are not yet initialized.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L24)
+Unsafe: Each character must be written through `characters` before the string is read or shared.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L68)
+
+---
+
+## copy_from {#copy_from}
+
+```ante
+copy_from (pointer: Ptr Char) (length: Usz): String
+```
+
+Construct a fresh, unaliased string by copying `length` characters from the given pointer.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L74)
+
+---
+
+## with_capacity {#with_capacity}
+
+```ante
+with_capacity (capacity: Usz): String
+```
+
+Construct an empty string with room to append at least `capacity` characters without reallocating.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L81)
+
+---
+
+## push {#push}
+
+```ante
+push (s: String) (c: Char): String
+```
+
+Append a character to the end of the string.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L87)
+
+---
+
+## extend_uninitialized {#extend_uninitialized}
+
+```ante
+extend_uninitialized (var s: String) (extra: Usz): String
+```
+
+Lengthen `s` by `extra` uninitialized characters which only the returned string can access.
+
+Unsafe: Each new character must be written through `characters` before the string is read or shared.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L101)
 
 ---
 
 ## len {#len}
 
 ```ante
-len (s: ref String): U32
+len (s: ref String): Usz
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L30)
+Returns the length of the string in bytes
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L143)
+
+---
+
+## is_empty {#is_empty}
+
+```ante
+is_empty (s: ref String): Bool
+```
+
+True if the string is the empty string ""
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L147)
 
 ---
 
@@ -67,21 +147,21 @@ A UTF-8 checker for the bytes of a string.
 
 This is based on the https://bjoern.hoehrmann.de/utf-8/decoder/dfa algorithm
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L62)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L179)
 
 ---
 
 ## is_valid_utf8 {#is_valid_utf8}
 
 ```ante
-is_valid_utf8 (s: String): Bool
+is_valid_utf8 (s: ref String): Bool
 ```
 
 A UTF-8 checker for a string.
 
 This is based on the https://bjoern.hoehrmann.de/utf-8/decoder/dfa algorithm
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L97)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L214)
 
 ---
 
@@ -91,7 +171,7 @@ This is based on the https://bjoern.hoehrmann.de/utf-8/decoder/dfa algorithm
 reverse (var s: String): String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L109)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L224)
 
 ---
 
@@ -107,7 +187,7 @@ separated by the given character.
 For example `split "foo bar  baz "` will emit all of:
 ["foo", "bar", "", "baz", ""]
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L136)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L250)
 
 ---
 
@@ -117,7 +197,7 @@ For example `split "foo bar  baz "` will emit all of:
 (split_str: fn String String -> (once fn Unit [String, String] -> Unit can Emit String) is pure) (s: String) (separator: String)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L149)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L263)
 
 ---
 
@@ -132,7 +212,7 @@ Empty lines are emitted as empty strings.
 
 Shorthand for `s.split '\n'`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L170)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L284)
 
 ---
 
@@ -149,21 +229,21 @@ of the substring to create.
 This function does not allocate - the resulting substring
 increments the reference count of the original string.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L180)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L294)
 
 ---
 
 ## string_of {#string_of}
 
 ```ante
-string_of (stream: s) {_: Stream s Char e}: String can Panic, Fail, e
+string_of (stream: s) {_: Stream s Char e}: String can Fail, e
 ```
 
 Collect each character from the given stream into a String
 
 This fails if all bytes are not valid UTF-8
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L194)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L308)
 
 ---
 
@@ -173,7 +253,7 @@ This fails if all bytes are not valid UTF-8
 from_utf8 (v: Vec Char): String can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L199)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L314)
 
 ---
 
@@ -183,7 +263,7 @@ from_utf8 (v: Vec Char): String can Fail
 from_bytes (v: Vec U8): String can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L204)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L319)
 
 ---
 
@@ -193,7 +273,7 @@ from_bytes (v: Vec U8): String can Fail
 from_utf8_unchecked (v: Vec Char): String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L209)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L324)
 
 ---
 
@@ -203,7 +283,7 @@ from_utf8_unchecked (v: Vec Char): String
 from_bytes_unchecked (v: Vec U8): String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L217)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L328)
 
 ---
 
@@ -218,7 +298,7 @@ Join each string from the stream into one string.
 If a separator is desired between each string, use this
 in combination with `intersperse`, e.g. `join <| intersperse my_stream (fn () -> "")`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L229)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L336)
 
 ---
 
@@ -230,67 +310,67 @@ in combination with `intersperse`, e.g. `join <| intersperse my_stream (fn () ->
 
 Emits each byte in this string
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L234)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L341)
 
 ---
 
 ## chars {#chars}
 
 ```ante
-(chars: fn String -> (once fn Unit [(fn Unit [String] -> Unit can Emit U8), ((Stream (fn Unit [String] -> Unit can Emit U8) U8 pure (stream_fn (Drop String pure drop_string))), ((fn U8 -> Char is pure), (Drop NoClosureEnv pure Unit)))] -> Unit can Emit Char) is pure) (s: String)
+(chars: fn String -> (once fn Unit [(fn Unit [String] -> Unit can Emit U8), ((Stream (fn Unit [String] -> Unit can Emit U8) U8 pure (stream_fn String pure drop_string U8)), ((fn U8 -> Char is pure), (Drop NoClosureEnv pure Unit)))] -> Unit can Emit Char) is pure) (s: String)
 ```
 
 Emits each character in this string
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L240)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L347)
 
 ---
 
 ## byte_at_unchecked {#byte_at_unchecked}
 
 ```ante
-byte_at_unchecked (s: ref String) (i: U32): U8
+byte_at_unchecked (s: ref String) (i: Usz): U8
 ```
 
 Accesses the byte at the `i` index of this string. This is an unchecked version of `byte_at` and should be avoided unless you can verify that `i` does not go out of bounds. This can cause UB if the invariant was not followed.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L245)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L352)
 
 ---
 
 ## byte_at {#byte_at}
 
 ```ante
-byte_at (s: ref String) (i: U32): U8 can Panic
+byte_at (s: ref String) (i: Usz): U8 can Panic
 ```
 
 Accesses the byte at the `i` index of this string. Panics if `i` is out of bounds. `byte_at_unchecked` is the unchecked version of this function
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L253)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L357)
 
 ---
 
 ## char_at {#char_at}
 
 ```ante
-char_at (s: ref String) (i: U32): Char can Panic
+char_at (s: ref String) (i: Usz): Char can Panic
 ```
 
 Accesses the character at the `i` index of this string. This is an unchecked version of `char_at` and should be avoided unless you can verify that `i` does not go out of bounds. This can cause UB if the invariant was not followed.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L261)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L365)
 
 ---
 
 ## char_at_unchecked {#char_at_unchecked}
 
 ```ante
-char_at_unchecked (s: ref String) (i: U32): Char
+char_at_unchecked (s: ref String) (i: Usz): Char
 ```
 
 Accesses the character at the `i` index of this string. Panics if `i` is out of bounds. `char_at_unchecked` is the unchecked version of this function
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L267)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L371)
 
 ---
 
@@ -304,35 +384,35 @@ Replaces every `target` inside of the string provided with the replacement and r
 
 Example: `replace "Hello, Arnold!" "Arnold" "Roger" // Hello, Roger!`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L275)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L379)
 
 ---
 
 ## octal {#octal}
 
 ```ante
-octal (var n: U64): String can Panic
+octal (n: U64): String
 ```
 
 Converts the number provided to a string that contains the octal representation of `n`.
 
 Example: `octal 8 // The result: octal 8 == "10"`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L287)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L391)
 
 ---
 
 ## hex {#hex}
 
 ```ante
-hex (var n: U64): String can Panic
+hex (n: U64): String
 ```
 
 Converts the number provided to a string that contains the hex representation of the number provided.
 
 Example: `hex 15 // The result: hex 15 == "F"`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L308)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L398)
 
 ---
 
@@ -344,7 +424,7 @@ starts_with (s: ref String) (prefix: ref String): Bool
 
 True if `s` begins with `prefix`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L329)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L422)
 
 ---
 
@@ -356,7 +436,7 @@ ends_with (s: ref String) (suffix: ref String): Bool
 
 True if `s` ends with `suffix`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L335)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L428)
 
 ---
 
@@ -368,19 +448,19 @@ contains (s: ref String) (needle: ref String): Bool
 
 True if `needle` appears anywhere in `s`. O(n*m) naive scan.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L343)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L436)
 
 ---
 
 ## index_of {#index_of}
 
 ```ante
-index_of (s: ref String) (needle: ref String): Maybe U32
+index_of (s: ref String) (needle: ref String): Maybe Usz
 ```
 
 Returns the index of the first letter that matches the first letter of `needle` if `needle` appears anywhere in `s`. O(n*m) naive scan.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L348)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L441)
 
 ---
 
@@ -392,7 +472,7 @@ trim_start (s: String): String
 
 Return a substring with leading ASCII whitespace removed.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L369)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L462)
 
 ---
 
@@ -404,7 +484,7 @@ trim_end (s: String): String
 
 Return a substring with trailing ASCII whitespace removed.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L379)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L472)
 
 ---
 
@@ -416,7 +496,7 @@ trim (s: String): String
 
 Return a substring with both leading and trailing ASCII whitespace removed.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L391)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L484)
 
 ---
 
@@ -426,7 +506,7 @@ Return a substring with both leading and trailing ASCII whitespace removed.
 parse_i8 (s: String): I8 can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L395)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L488)
 
 ---
 
@@ -436,7 +516,7 @@ parse_i8 (s: String): I8 can Fail
 parse_i16 (s: String): I16 can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L399)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L492)
 
 ---
 
@@ -450,7 +530,7 @@ Parse a base-10 I32 from a string.
 
 Fails for empty strings, sign-only strings, non-digits, or overflow.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L406)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L499)
 
 ---
 
@@ -460,7 +540,7 @@ Fails for empty strings, sign-only strings, non-digits, or overflow.
 parse_i64 (s: String): I64 can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L410)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L503)
 
 ---
 
@@ -470,7 +550,7 @@ parse_i64 (s: String): I64 can Fail
 parse_isz (s: String): Isz can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L414)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L507)
 
 ---
 
@@ -480,7 +560,7 @@ parse_isz (s: String): Isz can Fail
 parse_u8 (s: String): U8 can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L418)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L511)
 
 ---
 
@@ -490,7 +570,7 @@ parse_u8 (s: String): U8 can Fail
 parse_u16 (s: String): U16 can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L422)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L515)
 
 ---
 
@@ -500,7 +580,7 @@ parse_u16 (s: String): U16 can Fail
 parse_u32 (s: String): U32 can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L426)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L519)
 
 ---
 
@@ -510,7 +590,7 @@ parse_u32 (s: String): U32 can Fail
 parse_u64 (s: String): U64 can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L430)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L523)
 
 ---
 
@@ -520,7 +600,7 @@ parse_u64 (s: String): U64 can Fail
 parse_usz (s: String): Usz can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L434)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L527)
 
 ---
 
@@ -530,7 +610,7 @@ parse_usz (s: String): Usz can Fail
 parse_signed_int (s: String) {n: Num t} {_: CheckedNum t} {_: Cast I32 t e} {_: Copy t}: t can Fail, e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L438)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L531)
 
 ---
 
@@ -540,7 +620,7 @@ parse_signed_int (s: String) {n: Num t} {_: CheckedNum t} {_: Cast I32 t e} {_: 
 parse_f32 (s: String): F32 can Fail
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L474)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L567)
 
 ---
 
@@ -554,7 +634,7 @@ Parse a String to an F64. Will fail if the string is an invalid number.
 
 Supports exponentials and negatives such as -3.2e7, and conversions from `NaN`, `Infinity` and `-Infinity` (case-sensitive)
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L481)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L574)
 
 ---
 
@@ -564,7 +644,7 @@ Supports exponentials and negatives such as -3.2e7, and conversions from `NaN`, 
 parse_unsigned_int (s: String) {n: Num t} {_: CheckedNum t} {_: Cast U8 t e} {_: Copy t}: t can Fail, e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L578)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L671)
 
 ---
 
@@ -578,7 +658,7 @@ Copy a null-terminated C string into a new string.
 
 Fails if the C string contains invalid UTF-8.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L656)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L749)
 
 ---
 
@@ -593,7 +673,7 @@ A string view of a C string
 Unsafe: It is up to callers to ensure the C string is not freed while this String is still used.
 Unsafe: The input C string is not checked for utf-8 compliance
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L669)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L760)
 
 ---
 
@@ -606,7 +686,7 @@ to_ascii_lowercase (s: ref String): String
 Returns the given string with each ASCII letter converted to lowercase.
 The original string is never mutated.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L675)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L766)
 
 ---
 
@@ -619,7 +699,7 @@ to_ascii_uppercase (s: ref String): String
 Returns the given string with each ASCII letter converted to uppercase.
 The original string is never mutated.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L688)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L779)
 
 ---
 
@@ -636,7 +716,7 @@ The original string is never mutated.
 impl eq_string: Eq String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L103)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L218)
 
 ---
 
@@ -646,7 +726,7 @@ impl eq_string: Eq String pure
 impl try_cast_string_i8: TryCast String I8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L605)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L698)
 
 ---
 
@@ -656,7 +736,7 @@ impl try_cast_string_i8: TryCast String I8 pure
 impl try_cast_string_i16: TryCast String I16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L609)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L702)
 
 ---
 
@@ -666,7 +746,7 @@ impl try_cast_string_i16: TryCast String I16 pure
 impl try_cast_string_i32: TryCast String I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L613)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L706)
 
 ---
 
@@ -676,7 +756,7 @@ impl try_cast_string_i32: TryCast String I32 pure
 impl try_cast_string_i64: TryCast String I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L617)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L710)
 
 ---
 
@@ -686,7 +766,7 @@ impl try_cast_string_i64: TryCast String I64 pure
 impl try_cast_string_isz: TryCast String Isz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L621)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L714)
 
 ---
 
@@ -696,7 +776,7 @@ impl try_cast_string_isz: TryCast String Isz pure
 impl try_cast_string_u8: TryCast String U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L625)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L718)
 
 ---
 
@@ -706,7 +786,7 @@ impl try_cast_string_u8: TryCast String U8 pure
 impl try_cast_string_u16: TryCast String U16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L629)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L722)
 
 ---
 
@@ -716,7 +796,7 @@ impl try_cast_string_u16: TryCast String U16 pure
 impl try_cast_string_u32: TryCast String U32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L633)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L726)
 
 ---
 
@@ -726,7 +806,7 @@ impl try_cast_string_u32: TryCast String U32 pure
 impl try_cast_string_u64: TryCast String U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L637)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L730)
 
 ---
 
@@ -736,7 +816,7 @@ impl try_cast_string_u64: TryCast String U64 pure
 impl try_cast_string_usz: TryCast String Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L641)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L734)
 
 ---
 
@@ -746,7 +826,7 @@ impl try_cast_string_usz: TryCast String Usz pure
 impl try_cast_string_f32: TryCast String F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L645)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L738)
 
 ---
 
@@ -756,7 +836,7 @@ impl try_cast_string_f32: TryCast String F32 pure
 impl try_cast_string_f64: TryCast String F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L649)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L742)
 
 ---
 
@@ -766,7 +846,7 @@ impl try_cast_string_f64: TryCast String F64 pure
 impl cmp_string: Cmp String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L699)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L790)
 
 ---
 
@@ -776,7 +856,7 @@ impl cmp_string: Cmp String
 impl append_string: Append String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L707)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L798)
 
 ---
 
@@ -786,7 +866,7 @@ impl append_string: Append String
 impl clone_string: Clone String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L723)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L809)
 
 ---
 
@@ -796,7 +876,7 @@ impl clone_string: Clone String
 impl drop_string: Drop String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L730)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L816)
 
 </details>
 

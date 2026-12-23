@@ -1,7 +1,7 @@
 +++
 title = "Std.Sync.MaybeAtomic"
 categories = ["docs"]
-weight = 33
+weight = 34
 +++
 
 ```ante

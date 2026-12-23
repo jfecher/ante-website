@@ -1,7 +1,7 @@
 +++
 title = "Std.Collections.HashSet"
 categories = ["docs"]
-weight = 8
+weight = 9
 +++
 
 ```ante
@@ -182,7 +182,7 @@ impl stream_set: Stream (HashSet k) k pure
 ## stream_ref_hashset {#stream_ref_hashset}
 
 ```ante
-impl stream_ref_hashset: Stream (ref 'm HashSet k) (ref 'm! k) pure
+impl stream_ref_hashset: Stream (ref 'm HashSet k) (ref 'm.inner! k) pure
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L71)
@@ -195,7 +195,7 @@ impl stream_ref_hashset: Stream (ref 'm HashSet k) (ref 'm! k) pure
 impl clone_hashset {_: Clone k}: Clone (HashSet k)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L80)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L75)
 
 ---
 
@@ -205,7 +205,7 @@ impl clone_hashset {_: Clone k}: Clone (HashSet k)
 impl print_hashset {_: Display k e}: Display (HashSet k) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L84)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L79)
 
 ---
 
@@ -215,7 +215,7 @@ impl print_hashset {_: Display k e}: Display (HashSet k) e
 impl drop_hashset {_: Drop k d}: Drop (HashSet k h) d
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L99)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/HashSet.an#L94)
 
 </details>
 

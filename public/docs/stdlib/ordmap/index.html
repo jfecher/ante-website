@@ -285,6 +285,12 @@
         
         
         <li>
+            <a href="/docs/stdlib/box/">Std.Box</a>
+            
+        </li>
+        
+        
+        <li>
             <a href="/docs/stdlib/c/">Std.C</a>
             
         </li>
@@ -976,6 +982,12 @@
             
         </li>
         
+        
+        <li>
+            <a href="/docs/stdlib/unsafe/">Std.Unsafe</a>
+            
+        </li>
+        
     </ul>
     
 
@@ -1044,34 +1056,34 @@ Keep the first key and last value for equal keys.</p>
 <h2 id="contains">contains</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">contains</span> <span class="p">(</span><span class="n">map</span><span class="o">:</span> <span class="k">ref</span> <span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">)</span> <span class="p">(</span><span class="n">key</span><span class="o">:</span> <span class="k">ref</span> <span class="n">k</span><span class="p">)</span><span class="o">:</span> <span class="kt">Bool</span>
 </code></pre></div><p>Returns true if the key is in the map.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L51">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L50">source</a></p>
 <hr>
 <h2 id="insert">insert</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">insert</span> <span class="p">(</span><span class="n">map</span><span class="o">:</span> <span class="k">mut</span> <span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">)</span> <span class="p">(</span><span class="n">key</span><span class="o">:</span> <span class="n">k</span><span class="p">)</span> <span class="p">(</span><span class="n">value</span><span class="o">:</span> <span class="n">v</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">k</span> <span class="n">d</span><span class="p">}</span><span class="o">:</span> <span class="kt">Maybe</span> <span class="n">v</span> <span class="k">can</span> <span class="kt">Panic</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="kt">Mutate</span> <span class="n">&#39;map</span>
 </code></pre></div><p>Insert a key-value pair into the map.
 If the key exists, keep it, replace its value and return the old value.
 Returns None for a new key.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L57">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L56">source</a></p>
 <hr>
 <h2 id="remove">remove</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">remove</span> <span class="p">(</span><span class="n">map</span><span class="o">:</span> <span class="k">mut</span> <span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">)</span> <span class="p">(</span><span class="n">key</span><span class="o">:</span> <span class="k">ref</span> <span class="n">k</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">k</span> <span class="n">d</span><span class="p">}</span><span class="o">:</span> <span class="kt">Maybe</span> <span class="n">v</span> <span class="k">can</span> <span class="n">d</span><span class="p">,</span> <span class="kt">Mutate</span> <span class="n">&#39;map</span>
 </code></pre></div><p>Remove the key and return its value. Returns None if the key is missing.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L66">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L65">source</a></p>
 <hr>
 <h2 id="clear">clear</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="nf">clear</span> <span class="p">(</span><span class="n">map</span><span class="o">:</span> <span class="k">mut</span> <span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">)</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">k</span> <span class="n">d</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">v</span> <span class="n">d</span><span class="p">}</span><span class="o">:</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="n">d</span><span class="p">,</span> <span class="kt">Mutate</span> <span class="n">&#39;map</span>
 </code></pre></div><p>Remove and drop every entry.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L79">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L78">source</a></p>
 <hr>
 <h2 id="keys">keys</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="p">(</span><span class="n">keys</span><span class="o">:</span> <span class="k">fn</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span> <span class="p">(</span><span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">))</span> <span class="ow">-&gt;</span> <span class="p">(</span><span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="k">ref</span> <span class="n">&#39;m</span> <span class="p">(</span><span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">)]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span><span class="o">!</span> <span class="n">k</span><span class="p">))</span> <span class="k">is</span> <span class="n">pure</span><span class="p">)</span> <span class="p">(</span><span class="n">map</span><span class="o">:</span> <span class="k">ref</span> <span class="n">&#39;m</span> <span class="p">(</span><span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">))</span>
 </code></pre></div><p>Emit a reference to each key in sorted order.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L87">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L86">source</a></p>
 <hr>
 <h2 id="values">values</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="p">(</span><span class="n">values</span><span class="o">:</span> <span class="k">fn</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span> <span class="p">(</span><span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">))</span> <span class="ow">-&gt;</span> <span class="p">(</span><span class="k">fn</span> <span class="kt">Unit</span> <span class="p">[</span><span class="k">ref</span> <span class="n">&#39;m</span> <span class="p">(</span><span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">)]</span> <span class="ow">-&gt;</span> <span class="kt">Unit</span> <span class="k">can</span> <span class="kt">Emit</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span><span class="o">!</span> <span class="n">v</span><span class="p">))</span> <span class="k">is</span> <span class="n">pure</span><span class="p">)</span> <span class="p">(</span><span class="n">map</span><span class="o">:</span> <span class="k">ref</span> <span class="n">&#39;m</span> <span class="p">(</span><span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">))</span>
 </code></pre></div><p>Emit a reference to each value in key order.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L95">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L94">source</a></p>
 <hr>
 <h1 id="implicits">Implicits</h1>
 <hr>
@@ -1080,17 +1092,17 @@ Returns None for a new key.</p>
 <h2 id="stream_ordmap">stream_ordmap</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_ordmap</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">)</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="n">pure</span>
 </code></pre></div><p>Streams key-value pairs in key order.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L103">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L102">source</a></p>
 <hr>
 <h2 id="stream_ref_ordmap">stream_ref_ordmap</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">stream_ref_ordmap</span><span class="o">:</span> <span class="kt">Stream</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span> <span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span><span class="p">)</span> <span class="p">(</span><span class="k">ref</span> <span class="n">&#39;m</span><span class="o">!</span> <span class="n">k</span><span class="p">,</span> <span class="k">ref</span> <span class="n">&#39;m</span><span class="o">!</span> <span class="n">v</span><span class="p">)</span> <span class="n">pure</span>
 </code></pre></div><p>Streams references to keys and values in key order.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L111">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L110">source</a></p>
 <hr>
 <h2 id="drop_ordmap">drop_ordmap</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ante" data-lang="ante"><span class="k">impl</span> <span class="n">drop_ordmap</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">k</span> <span class="n">d</span><span class="p">}</span> <span class="p">{</span><span class="n">_</span><span class="o">:</span> <span class="kt">Drop</span> <span class="n">v</span> <span class="n">d</span><span class="p">}</span><span class="o">:</span> <span class="kt">Drop</span> <span class="p">(</span><span class="kt">OrdMap</span> <span class="n">k</span> <span class="n">v</span> <span class="n">c</span><span class="p">)</span> <span class="n">d</span>
 </code></pre></div><p>Drop all keys and values and free the tree nodes.</p>
-<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L121">source</a></p>
+<p><a href="https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/OrdMap.an#L120">source</a></p>
 </details>
 
                         </div>

@@ -6,6 +6,8 @@
   </url><url>
     <loc>https://antelang.org/docs/stdlib/bitwise/</loc>
   </url><url>
+    <loc>https://antelang.org/docs/stdlib/box/</loc>
+  </url><url>
     <loc>https://antelang.org/docs/stdlib/c/</loc>
   </url><url>
     <loc>https://antelang.org/docs/stdlib/cast/</loc>
@@ -79,6 +81,8 @@
     <loc>https://antelang.org/docs/stdlib/instant/</loc>
   </url><url>
     <loc>https://antelang.org/docs/stdlib/time/</loc>
+  </url><url>
+    <loc>https://antelang.org/docs/stdlib/unsafe/</loc>
   </url><url>
     <loc>https://antelang.org/</loc>
     <lastmod>2026-10-19T00:00:00+00:00</lastmod>

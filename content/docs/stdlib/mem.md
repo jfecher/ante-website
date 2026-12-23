@@ -1,7 +1,7 @@
 +++
 title = "Std.Mem"
 categories = ["docs"]
-weight = 22
+weight = 23
 +++
 
 ```ante
@@ -58,7 +58,7 @@ offset (ptr: Ptr t) (index: Usz): Ptr t
 offset_bytes (ptr: Ptr t) (index: Usz): Ptr t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L17)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L15)
 
 ---
 
@@ -68,7 +68,7 @@ offset_bytes (ptr: Ptr t) (index: Usz): Ptr t
 offset_negative (ptr: Ptr t) (index: Usz): Ptr t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L22)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L19)
 
 ---
 
@@ -78,7 +78,7 @@ offset_negative (ptr: Ptr t) (index: Usz): Ptr t
 deref_ptr (p: Ptr t): t
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L27)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L24)
 
 ---
 
@@ -88,7 +88,22 @@ deref_ptr (p: Ptr t): t
 ptr_store (p: Ptr a) (value: a): Unit
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L31)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L28)
+
+---
+
+## replace {#replace}
+
+```ante
+replace (slot: mut t) (value: t): t
+```
+
+Store `value` in `slot`, returning the previous value in the slot.
+
+This is identical to `slot.* := value` except it returns the previous
+value in the reference instead of dropping it.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L36)
 
 ---
 
@@ -98,7 +113,7 @@ ptr_store (p: Ptr a) (value: a): Unit
 array_insert (p: Ptr a) (index: Usz) (value: a): Unit
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L35)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L42)
 
 ---
 
@@ -108,7 +123,7 @@ array_insert (p: Ptr a) (index: Usz) (value: a): Unit
 ptr_to_ref: fn (Ptr a) -> ref a
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L39)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L46)
 
 ---
 
@@ -118,7 +133,7 @@ ptr_to_ref: fn (Ptr a) -> ref a
 ref_to_ptr: fn (ref a) -> Ptr a
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L41)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L48)
 
 ---
 
@@ -128,7 +143,7 @@ ref_to_ptr: fn (ref a) -> Ptr a
 null (): Ptr a
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L44)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L51)
 
 ---
 
@@ -138,7 +153,7 @@ null (): Ptr a
 dangling (): Ptr a
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L47)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L54)
 
 ---
 
@@ -148,7 +163,7 @@ dangling (): Ptr a
 forget (x: a): Unit
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L50)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L57)
 
 ---
 
@@ -158,7 +173,7 @@ forget (x: a): Unit
 transmute (x: a): b
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L54)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Mem.an#L61)
 
 ---
 

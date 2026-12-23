@@ -1,7 +1,7 @@
 +++
 title = "Std.Throw"
 categories = ["docs"]
-weight = 36
+weight = 37
 +++
 
 ```ante
@@ -35,7 +35,7 @@ effect Throw t =
 ## catch {#catch}
 
 ```ante
-catch (f: a can Throw e): Result a e
+catch (f: a can Throw t, e): Result a t can e
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/Throw.an#L6)
@@ -45,7 +45,7 @@ catch (f: a can Throw e): Result a e
 ## catch_or {#catch_or}
 
 ```ante
-catch_or (f: a can Throw e) (default: a) {_: Drop a d} {_: Drop e d}: a can d
+catch_or (f: a can Throw t, e) (default: a) {_: Drop a d} {_: Drop t d}: a can e, d
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/Throw.an#L11)
@@ -55,7 +55,7 @@ catch_or (f: a can Throw e) (default: a) {_: Drop a d} {_: Drop e d}: a can d
 ## catch_or_else {#catch_or_else}
 
 ```ante
-catch_or_else (f: a can Throw e) (default: once fn e [env] -> a) {_: Drop env d}: a can d
+catch_or_else (f: a can Throw t, e) (default: once fn t [env] -> a can e) {_: Drop env d}: a can e, d
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/Throw.an#L16)
@@ -65,7 +65,7 @@ catch_or_else (f: a can Throw e) (default: once fn e [env] -> a) {_: Drop env d}
 ## on_err {#on_err}
 
 ```ante
-on_err (f: a can Throw e) (on_err: once fn e [env] -> Unit) {_: Drop a d} {_: Drop env d}: Unit can d
+on_err (f: a can Throw t, e) (on_err: once fn t [env] -> Unit can e) {_: Drop a d} {_: Drop env d}: Unit can e, d
 ```
 
 [source](https://github.com/jfecher/ante/blob/master/stdlib/src/Throw.an#L21)
@@ -75,7 +75,7 @@ on_err (f: a can Throw e) (on_err: once fn e [env] -> Unit) {_: Drop a d} {_: Dr
 ## map_err {#map_err}
 
 ```ante
-map_err (f: t can Throw e1) (f2: once fn e1 [env] -> e2) {_: Drop env d}: t can Throw e2, d
+map_err (f: a can Throw t1, e) (f2: once fn t1 [env] -> t2 can e) {_: Drop env d}: a can Throw t2, e, d
 ```
 
 Apply the given function to the thrown value and re-throw it
@@ -87,7 +87,7 @@ Apply the given function to the thrown value and re-throw it
 ## unwrap_err {#unwrap_err}
 
 ```ante
-unwrap_err (f: t can Throw e) {_: Drop t d}: e can Fail, d
+unwrap_err (f: a can Throw t, e) {_: Drop a d}: t can Fail, e, d
 ```
 
 Returns the error when thrown or fails if the operation finishes without throwing.

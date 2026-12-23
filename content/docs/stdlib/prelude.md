@@ -1,7 +1,7 @@
 +++
 title = "Std.Prelude"
 categories = ["docs"]
-weight = 24
+weight = 25
 +++
 
 The prelude is imported automatically into every Ante file
@@ -169,13 +169,27 @@ Defined in [`Std.String`](../string/)
 
 ```ante
 type String =
-    data: Ptr Char
-    refcount: Ptr U32
-    length: U32
-    offset: U32
+    characters: Ptr Char
+    header: Ptr Header
+    len: U32
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L15)
+A container for working with text.
+
+String is a persistent data type that is thread-safe with fast appends and substrings.
+Internally, it is an ArcSeq specialized to Char elements (with all the Drop machinary removed).
+
+Strings generally own or share their data, but can also refer to read-only memory (string literals).
+Mutating a string stored in read-only memory will allocate.
+
+Common operations:
+- clone: O(1)
+- substr: O(1), sharing the original string's characters
+- `l ++ r`: amortized O(len r) when repeatedly appending to the same l
+- chars: O(n), stream the characters in the string
+- lines: O(n), stream a substring of each line in the original string, excluding the newline character itself.
+
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L30)
 
 ---
 
@@ -262,7 +276,7 @@ trait Cast a b (e: effect) =
 
 A type conversion from a to b
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L7)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L6)
 
 ---
 
@@ -277,7 +291,7 @@ trait TryCast a b (e: effect) =
 
 Represents a failable type cast from a to b
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L336)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L335)
 
 ---
 
@@ -442,7 +456,7 @@ trait Display t (e: effect) =
     print: fn (ref t) -> Unit can Print, e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L52)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L54)
 
 ---
 
@@ -457,7 +471,7 @@ trait Stream t a (e: effect) =
 
 Stream the contents of `t`, emitting each element via the `Emit a` effect
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L19)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L18)
 
 ---
 
@@ -535,7 +549,7 @@ effect Print =
     write_f64: fn F64 -> Unit
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L2)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L4)
 
 ---
 
@@ -545,12 +559,12 @@ Defined in [`Std.Stream`](../stream/)
 
 ```ante
 effect Emit a =
-    emit: fn a -> Unit
+    once emit: fn a -> Unit
 ```
 
 Emit a single item of type `a`. Another name for this is `Yield`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L6)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L5)
 
 ---
 
@@ -568,7 +582,7 @@ Common control-flow effects for looping
 - break: ends the loop early
 - continue: ends the current iteration of the loop early
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L13)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L12)
 
 ---
 
@@ -982,7 +996,7 @@ print_to_sink (sink: fn (Ptr Char) Usz [env] -> Unit can Fs) {_: Drop env e} (f:
 Forwards each printed string to the given function expecting a string pointer
 and the length in bytes of that string pointer.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L16)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L18)
 
 ---
 
@@ -996,7 +1010,7 @@ print_to_stdout (f: a can Print, e): a can Fs, e
 
 Handles `Print` by piping to stdout
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L27)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L29)
 
 ---
 
@@ -1010,7 +1024,7 @@ print_to_stderr (f: a can Print, e): a can Fs, e
 
 Handles `Print` by piping to stderr
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L32)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L34)
 
 ---
 
@@ -1028,7 +1042,7 @@ This function is intended for debugging purposes. Because it
 appears pure to the compiler, there is no guarantee it won't be
 optimized out of the program.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L41)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L43)
 
 ---
 
@@ -1040,7 +1054,7 @@ Defined in [`Std.Print`](../print/)
 (println: fn (ref 'x t) {Display t e} -> Unit can Print, e) (x: ref 'x t) {(_: Display t e)}
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L56)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L58)
 
 ---
 
@@ -1056,7 +1070,7 @@ Consumes the given stream, applying `f` to each element
 
 E.g. `iter (iota 5) print` will print `01234`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L57)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L56)
 
 ---
 
@@ -1079,7 +1093,7 @@ for i in iota 5 do
     print i
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L74)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L73)
 
 ---
 
@@ -1091,7 +1105,7 @@ Defined in [`Std.Stream`](../stream/)
 while (condition: fn Unit [c] -> Bool can e) {_: Drop c e} (body: fn Unit [b] -> Unit can Loop, e) {_: Drop b e}: Unit can e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L86)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L85)
 
 ---
 
@@ -1107,7 +1121,7 @@ Applies `f` to each element from the stream, re-emitting each result.
 
 Given `a1, a2, .., aN`, emit `f a1, f a2, .., f aN`
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L97)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L96)
 
 ---
 
@@ -1123,7 +1137,7 @@ Re-emits only the elements from the original stream for which `f elem` is true
 
 E.g. `filter (iota 5) (_ > 2)` will emit `3` and `4`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L107)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L106)
 
 ---
 
@@ -1140,7 +1154,7 @@ Given `a1, a2, .., aN` and an initial value `initial`, return `f (.. (f (f initi
 Unlike `foldr`, `foldl` is tail-resumptive and thus more efficient. If `f` is commutative, prefer
 `foldl` over `foldr`.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L140)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L139)
 
 ---
 
@@ -1841,7 +1855,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_same: Cast a a pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L11)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L10)
 
 ---
 
@@ -1853,7 +1867,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_ptr_usz: Cast (Ptr a) Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L15)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L14)
 
 ---
 
@@ -1865,7 +1879,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_usz_ptr: Cast Usz (Ptr a) pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L19)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L18)
 
 ---
 
@@ -1877,7 +1891,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u8_u16: Cast U8 U16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L25)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L24)
 
 ---
 
@@ -1889,7 +1903,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u8_u32: Cast U8 U32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L27)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L26)
 
 ---
 
@@ -1901,7 +1915,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u8_u64: Cast U8 U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L29)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L28)
 
 ---
 
@@ -1913,7 +1927,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u8_usz: Cast U8 Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L31)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L30)
 
 ---
 
@@ -1925,7 +1939,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u16_u8: Cast U16 U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L34)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L33)
 
 ---
 
@@ -1937,7 +1951,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u16_u32: Cast U16 U32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L36)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L35)
 
 ---
 
@@ -1949,7 +1963,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u16_u64: Cast U16 U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L38)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L37)
 
 ---
 
@@ -1961,7 +1975,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u16_usz: Cast U16 Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L40)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L39)
 
 ---
 
@@ -1973,7 +1987,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u32_u8: Cast U32 U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L43)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L42)
 
 ---
 
@@ -1985,7 +1999,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u32_u16: Cast U32 U16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L45)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L44)
 
 ---
 
@@ -1997,7 +2011,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u32_u64: Cast U32 U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L47)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L46)
 
 ---
 
@@ -2009,7 +2023,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u32_usz: Cast U32 Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L49)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L48)
 
 ---
 
@@ -2021,7 +2035,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u64_u8: Cast U64 U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L52)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L51)
 
 ---
 
@@ -2033,7 +2047,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u64_u16: Cast U64 U16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L54)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L53)
 
 ---
 
@@ -2045,7 +2059,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u64_u32: Cast U64 U32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L56)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L55)
 
 ---
 
@@ -2057,7 +2071,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u64_usz: Cast U64 Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L58)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L57)
 
 ---
 
@@ -2069,7 +2083,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_usz_u8: Cast Usz U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L61)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L60)
 
 ---
 
@@ -2081,7 +2095,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_usz_u16: Cast Usz U16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L63)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L62)
 
 ---
 
@@ -2093,7 +2107,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_usz_u32: Cast Usz U32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L65)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L64)
 
 ---
 
@@ -2105,7 +2119,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_usz_u64: Cast Usz U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L67)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L66)
 
 ---
 
@@ -2117,7 +2131,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u8_i32: Cast U8 I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L70)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L69)
 
 ---
 
@@ -2129,7 +2143,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i8_i16: Cast I8 I16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L74)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L73)
 
 ---
 
@@ -2141,7 +2155,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i8_i32: Cast I8 I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L76)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L75)
 
 ---
 
@@ -2153,7 +2167,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i8_i64: Cast I8 I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L78)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L77)
 
 ---
 
@@ -2165,7 +2179,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i8_isz: Cast I8 Isz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L80)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L79)
 
 ---
 
@@ -2177,7 +2191,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i16_i8: Cast I16 I8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L83)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L82)
 
 ---
 
@@ -2189,7 +2203,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i16_i32: Cast I16 I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L85)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L84)
 
 ---
 
@@ -2201,7 +2215,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i16_i64: Cast I16 I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L87)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L86)
 
 ---
 
@@ -2213,7 +2227,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i16_isz: Cast I16 Isz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L89)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L88)
 
 ---
 
@@ -2225,7 +2239,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i32_i8: Cast I32 I8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L92)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L91)
 
 ---
 
@@ -2237,7 +2251,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i32_i16: Cast I32 I16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L94)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L93)
 
 ---
 
@@ -2249,7 +2263,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i32_i64: Cast I32 I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L96)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L95)
 
 ---
 
@@ -2261,7 +2275,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i32_isz: Cast I32 Isz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L98)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L97)
 
 ---
 
@@ -2273,7 +2287,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i64_i8: Cast I64 I8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L101)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L100)
 
 ---
 
@@ -2285,7 +2299,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i64_i16: Cast I64 I16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L103)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L102)
 
 ---
 
@@ -2297,7 +2311,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i64_i32: Cast I64 I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L105)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L104)
 
 ---
 
@@ -2309,7 +2323,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i64_isz: Cast I64 Isz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L107)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L106)
 
 ---
 
@@ -2321,7 +2335,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_isz_i8: Cast Isz I8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L110)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L109)
 
 ---
 
@@ -2333,7 +2347,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_isz_i16: Cast Isz I16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L112)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L111)
 
 ---
 
@@ -2345,7 +2359,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_isz_i32: Cast Isz I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L114)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L113)
 
 ---
 
@@ -2357,7 +2371,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_isz_i64: Cast Isz I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L116)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L115)
 
 ---
 
@@ -2369,7 +2383,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i8_f32: Cast I8 F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L120)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L119)
 
 ---
 
@@ -2381,7 +2395,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i16_f32: Cast I16 F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L122)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L121)
 
 ---
 
@@ -2393,7 +2407,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i32_f32: Cast I32 F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L124)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L123)
 
 ---
 
@@ -2405,7 +2419,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i64_f32: Cast I64 F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L126)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L125)
 
 ---
 
@@ -2417,7 +2431,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_isz_f32: Cast Isz F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L128)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L127)
 
 ---
 
@@ -2429,7 +2443,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i8_f64: Cast I8 F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L130)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L129)
 
 ---
 
@@ -2441,7 +2455,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i16_f64: Cast I16 F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L132)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L131)
 
 ---
 
@@ -2453,7 +2467,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i32_f64: Cast I32 F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L134)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L133)
 
 ---
 
@@ -2465,7 +2479,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i64_f64: Cast I64 F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L136)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L135)
 
 ---
 
@@ -2477,7 +2491,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_isz_f64: Cast Isz F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L138)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L137)
 
 ---
 
@@ -2489,7 +2503,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u8_f32: Cast U8 F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L141)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L140)
 
 ---
 
@@ -2501,7 +2515,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u16_f32: Cast U16 F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L143)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L142)
 
 ---
 
@@ -2513,7 +2527,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u32_f32: Cast U32 F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L145)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L144)
 
 ---
 
@@ -2525,7 +2539,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u64_f32: Cast U64 F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L147)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L146)
 
 ---
 
@@ -2537,7 +2551,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_usz_f32: Cast Usz F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L149)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L148)
 
 ---
 
@@ -2549,7 +2563,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u8_f64: Cast U8 F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L151)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L150)
 
 ---
 
@@ -2561,7 +2575,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u16_f64: Cast U16 F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L153)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L152)
 
 ---
 
@@ -2573,7 +2587,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u32_f64: Cast U32 F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L155)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L154)
 
 ---
 
@@ -2585,7 +2599,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u64_f64: Cast U64 F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L157)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L156)
 
 ---
 
@@ -2597,7 +2611,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_usz_f64: Cast Usz F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L159)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L158)
 
 ---
 
@@ -2609,7 +2623,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_i8: Cast F32 I8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L162)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L161)
 
 ---
 
@@ -2621,7 +2635,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_i16: Cast F32 I16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L164)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L163)
 
 ---
 
@@ -2633,7 +2647,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_i32: Cast F32 I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L166)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L165)
 
 ---
 
@@ -2645,7 +2659,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_i64: Cast F32 I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L168)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L167)
 
 ---
 
@@ -2657,7 +2671,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_isz: Cast F32 Isz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L170)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L169)
 
 ---
 
@@ -2669,7 +2683,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_i8: Cast F64 I8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L172)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L171)
 
 ---
 
@@ -2681,7 +2695,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_i16: Cast F64 I16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L174)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L173)
 
 ---
 
@@ -2693,7 +2707,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_i32: Cast F64 I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L176)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L175)
 
 ---
 
@@ -2705,7 +2719,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_i64: Cast F64 I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L178)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L177)
 
 ---
 
@@ -2717,7 +2731,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_isz: Cast F64 Isz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L180)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L179)
 
 ---
 
@@ -2729,7 +2743,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_u8: Cast F32 U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L183)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L182)
 
 ---
 
@@ -2741,7 +2755,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_u16: Cast F32 U16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L185)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L184)
 
 ---
 
@@ -2753,7 +2767,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_u32: Cast F32 U32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L187)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L186)
 
 ---
 
@@ -2765,7 +2779,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_u64: Cast F32 U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L189)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L188)
 
 ---
 
@@ -2777,7 +2791,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_usz: Cast F32 Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L191)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L190)
 
 ---
 
@@ -2789,7 +2803,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_u8: Cast F64 U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L193)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L192)
 
 ---
 
@@ -2801,7 +2815,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_u16: Cast F64 U16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L195)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L194)
 
 ---
 
@@ -2813,7 +2827,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_u32: Cast F64 U32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L197)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L196)
 
 ---
 
@@ -2825,7 +2839,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_u64: Cast F64 U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L199)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L198)
 
 ---
 
@@ -2837,7 +2851,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_usz: Cast F64 Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L201)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L200)
 
 ---
 
@@ -2849,7 +2863,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_f32: Cast F64 F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L204)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L203)
 
 ---
 
@@ -2861,7 +2875,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_f64: Cast F32 F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L206)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L205)
 
 ---
 
@@ -2873,7 +2887,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i8_char: Cast I8 Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L210)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L209)
 
 ---
 
@@ -2885,7 +2899,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i16_char: Cast I16 Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L212)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L211)
 
 ---
 
@@ -2897,7 +2911,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i32_char: Cast I32 Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L214)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L213)
 
 ---
 
@@ -2909,7 +2923,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i64_char: Cast I64 Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L216)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L215)
 
 ---
 
@@ -2921,7 +2935,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_isz_char: Cast Isz Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L218)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L217)
 
 ---
 
@@ -2933,7 +2947,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u8_char: Cast U8 Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L221)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L220)
 
 ---
 
@@ -2945,7 +2959,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u16_char: Cast U16 Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L223)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L222)
 
 ---
 
@@ -2957,7 +2971,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u32_char: Cast U32 Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L225)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L224)
 
 ---
 
@@ -2969,7 +2983,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u64_char: Cast U64 Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L227)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L226)
 
 ---
 
@@ -2981,7 +2995,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_usz_char: Cast Usz Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L229)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L228)
 
 ---
 
@@ -2993,7 +3007,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i32_usz: Cast I32 Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L233)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L232)
 
 ---
 
@@ -3005,7 +3019,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_usz_i64: Cast Usz I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L239)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L238)
 
 ---
 
@@ -3017,7 +3031,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i64_usz: Cast I64 Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L241)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L240)
 
 ---
 
@@ -3029,7 +3043,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_char_u8: Cast Char U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L245)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L244)
 
 ---
 
@@ -3041,7 +3055,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_char_i32: Cast Char I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L247)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L246)
 
 ---
 
@@ -3053,7 +3067,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_char_u64: Cast Char U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L249)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L248)
 
 ---
 
@@ -3065,7 +3079,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_bool_i32: Cast Bool I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L252)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L251)
 
 ---
 
@@ -3077,7 +3091,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_bool_u8: Cast Bool U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L254)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L253)
 
 ---
 
@@ -3089,7 +3103,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u8_string: Cast U8 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L287)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L286)
 
 ---
 
@@ -3101,7 +3115,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u16_string: Cast U16 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L289)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L288)
 
 ---
 
@@ -3113,7 +3127,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u32_string: Cast U32 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L291)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L290)
 
 ---
 
@@ -3125,7 +3139,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_u64_string: Cast U64 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L293)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L292)
 
 ---
 
@@ -3137,7 +3151,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_usz_string: Cast Usz String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L295)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L294)
 
 ---
 
@@ -3149,7 +3163,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i8_string: Cast I8 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L297)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L296)
 
 ---
 
@@ -3161,7 +3175,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i16_string: Cast I16 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L299)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L298)
 
 ---
 
@@ -3173,7 +3187,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i32_string: Cast I32 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L301)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L300)
 
 ---
 
@@ -3185,7 +3199,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_i64_string: Cast I64 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L303)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L302)
 
 ---
 
@@ -3197,7 +3211,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_isz_string: Cast Isz String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L305)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L304)
 
 ---
 
@@ -3209,7 +3223,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_char_string: Cast Char String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L308)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L307)
 
 ---
 
@@ -3221,7 +3235,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_bool_string: Cast Bool String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L315)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L314)
 
 ---
 
@@ -3233,7 +3247,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f32_string: Cast F32 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L327)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L326)
 
 ---
 
@@ -3245,7 +3259,7 @@ Defined in [`Std.Cast`](../cast/)
 impl cast_f64_string: Cast F64 String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L331)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L330)
 
 ---
 
@@ -3257,7 +3271,7 @@ Defined in [`Std.Cast`](../cast/)
 impl try_cast_from_cast {_: Cast a b e}: TryCast a b e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L340)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L339)
 
 ---
 
@@ -3269,7 +3283,7 @@ Defined in [`Std.Cast`](../cast/)
 impl try_cast_i64_u64: TryCast I64 U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L344)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L343)
 
 ---
 
@@ -3281,7 +3295,7 @@ Defined in [`Std.Cast`](../cast/)
 impl try_cast_u64: TryCast U64 I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L350)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Cast.an#L349)
 
 ---
 
@@ -3290,10 +3304,10 @@ impl try_cast_u64: TryCast U64 I64 pure
 Defined in [`Std.Collections.Seq`](../seq/)
 
 ```ante
-impl extract_seq: Extract (ref 's Seq t mode) U32 (ref (imm 's!) t) Panic
+impl extract_seq: Extract (ref 's Seq t mode) Usz (imm 's! t) Panic
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L302)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L307)
 
 ---
 
@@ -3305,7 +3319,7 @@ Defined in [`Std.Collections.Seq`](../seq/)
 impl print_seq {p: Display t e}: Display (Seq t mode) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L309)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L314)
 
 ---
 
@@ -3317,7 +3331,7 @@ Defined in [`Std.Collections.Seq`](../seq/)
 impl clone_seq: Clone (Seq t mode)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L329)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L333)
 
 ---
 
@@ -3329,7 +3343,7 @@ Defined in [`Std.Collections.Seq`](../seq/)
 impl drop_seq {_: Drop t e}: Drop (Seq t mode) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L340)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L344)
 
 ---
 
@@ -3341,7 +3355,7 @@ Defined in [`Std.Collections.Seq`](../seq/)
 impl stream_seq: Stream (ref Seq a mode) (ref a) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L408)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L412)
 
 ---
 
@@ -3353,7 +3367,7 @@ Defined in [`Std.Collections.Seq`](../seq/)
 impl eq_seq {_: Eq t e}: Eq (Seq t mode) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L415)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L418)
 
 ---
 
@@ -3365,7 +3379,7 @@ Defined in [`Std.Collections.Seq`](../seq/)
 impl cmp_seq {_: Cmp t}: Cmp (Seq t mode)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L428)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Seq.an#L429)
 
 ---
 
@@ -3377,7 +3391,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl print_vec {p: Display t e}: Display (Vec t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L355)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L353)
 
 ---
 
@@ -3389,7 +3403,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl extract_vec: Extract (ref 'v Vec t) Usz (ref 'v! t) Panic
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L366)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L364)
 
 ---
 
@@ -3406,7 +3420,7 @@ insert will insert into a slot, moving the previous element and each
 element after to the right. This `Insert` implementation will instead
 directly mutate the element at the given index to the new element.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L377)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L375)
 
 ---
 
@@ -3418,7 +3432,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl stream_vec: Stream (Vec a) a pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L383)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L381)
 
 ---
 
@@ -3430,7 +3444,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl stream_ref_vec: Stream (ref 'v Vec a) (ref 'v! a) pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L394)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L392)
 
 ---
 
@@ -3442,7 +3456,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl clone_vec {_: Clone t}: Clone (Vec t)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L400)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L398)
 
 ---
 
@@ -3454,7 +3468,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl drop_vec {_: Drop t e}: Drop (Vec t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L411)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L409)
 
 ---
 
@@ -3466,7 +3480,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl eq_vec {_: Eq t e}: Eq (Vec t) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L420)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L417)
 
 ---
 
@@ -3478,7 +3492,7 @@ Defined in [`Std.Collections.Vec`](../vec/)
 impl cmp_vec {_: Cmp t}: Cmp (Vec t)
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L433)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Collections/Vec.an#L428)
 
 ---
 
@@ -5093,7 +5107,7 @@ Defined in [`Std.Print`](../print/)
 impl print_i8: Display I8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L61)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L63)
 
 ---
 
@@ -5105,7 +5119,7 @@ Defined in [`Std.Print`](../print/)
 impl print_i16: Display I16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L64)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L66)
 
 ---
 
@@ -5117,7 +5131,7 @@ Defined in [`Std.Print`](../print/)
 impl print_i32: Display I32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L67)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L69)
 
 ---
 
@@ -5129,7 +5143,7 @@ Defined in [`Std.Print`](../print/)
 impl print_i64: Display I64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L70)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L72)
 
 ---
 
@@ -5141,7 +5155,7 @@ Defined in [`Std.Print`](../print/)
 impl print_u8: Display U8 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L74)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L76)
 
 ---
 
@@ -5153,7 +5167,7 @@ Defined in [`Std.Print`](../print/)
 impl print_u16: Display U16 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L77)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L79)
 
 ---
 
@@ -5165,7 +5179,7 @@ Defined in [`Std.Print`](../print/)
 impl print_u32: Display U32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L80)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L82)
 
 ---
 
@@ -5177,7 +5191,7 @@ Defined in [`Std.Print`](../print/)
 impl print_u64: Display U64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L83)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L85)
 
 ---
 
@@ -5189,7 +5203,7 @@ Defined in [`Std.Print`](../print/)
 impl print_usz: Display Usz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L86)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L88)
 
 ---
 
@@ -5201,7 +5215,7 @@ Defined in [`Std.Print`](../print/)
 impl print_isz: Display Isz pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L91)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L93)
 
 ---
 
@@ -5213,7 +5227,7 @@ Defined in [`Std.Print`](../print/)
 impl print_char: Display Char pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L95)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L97)
 
 ---
 
@@ -5225,7 +5239,7 @@ Defined in [`Std.Print`](../print/)
 impl print_f64: Display F64 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L99)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L101)
 
 ---
 
@@ -5237,7 +5251,7 @@ Defined in [`Std.Print`](../print/)
 impl print_f32: Display F32 pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L102)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L104)
 
 ---
 
@@ -5249,7 +5263,7 @@ Defined in [`Std.Print`](../print/)
 impl print_pair {_: Display a e} {_: Display b e}: Display (a, b) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L106)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L108)
 
 ---
 
@@ -5261,7 +5275,7 @@ Defined in [`Std.Print`](../print/)
 impl print_string: Display String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L114)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L116)
 
 ---
 
@@ -5273,7 +5287,7 @@ Defined in [`Std.Print`](../print/)
 impl print_maybe {_: Display a e}: Display (Maybe a) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L118)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L120)
 
 ---
 
@@ -5285,7 +5299,7 @@ Defined in [`Std.Print`](../print/)
 impl print_bool: Display Bool pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L128)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L130)
 
 ---
 
@@ -5297,7 +5311,7 @@ Defined in [`Std.Print`](../print/)
 impl print_ref {_: Display a e}: Display (ref a) e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L134)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Print.an#L136)
 
 ---
 
@@ -5397,7 +5411,7 @@ This is the most common stream impl. Most streams will just be thunks
 that emit. This impl is most common in the middle of stream chains since
 functions like `map` and `filter` return such thunks.
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L26)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L25)
 
 ---
 
@@ -5409,7 +5423,7 @@ Defined in [`Std.Stream`](../stream/)
 impl stream_once_fn: Stream (once fn Unit [env] -> Unit can Emit a, e) a e
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L30)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L29)
 
 ---
 
@@ -5423,7 +5437,7 @@ impl stream_array: Stream (Array n t) t pure
 
 Emits each element in the array
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L35)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L34)
 
 ---
 
@@ -5435,7 +5449,7 @@ Defined in [`Std.Stream`](../stream/)
 impl stream_range {n: Num t} {_: Copy t}: Stream (Range t) t pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L43)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/Stream.an#L42)
 
 ---
 
@@ -5447,7 +5461,7 @@ Defined in [`Std.String`](../string/)
 impl eq_string: Eq String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L103)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L218)
 
 ---
 
@@ -5459,7 +5473,7 @@ Defined in [`Std.String`](../string/)
 impl cmp_string: Cmp String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L699)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L790)
 
 ---
 
@@ -5471,7 +5485,7 @@ Defined in [`Std.String`](../string/)
 impl append_string: Append String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L707)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L798)
 
 ---
 
@@ -5483,7 +5497,7 @@ Defined in [`Std.String`](../string/)
 impl clone_string: Clone String
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L723)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L809)
 
 ---
 
@@ -5495,7 +5509,7 @@ Defined in [`Std.String`](../string/)
 impl drop_string: Drop String pure
 ```
 
-[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L730)
+[source](https://github.com/jfecher/ante/blob/master/stdlib/src/String.an#L816)
 
 ---
 
